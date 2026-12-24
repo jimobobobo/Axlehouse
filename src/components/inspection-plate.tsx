@@ -79,15 +79,19 @@ export function InspectionPlate({
   done,
   usage,
   face,
+  lastDates = {},
+  asOf,
 }: {
   vehicle: Vehicle;
   mods: Mods;
   done: Record<string, number>;
   usage: number;
   face: Face;
+  lastDates?: Record<string, string>;
+  asOf?: Date;
 }) {
   const kind = vehicle.id === "elantra" ? "car" : vehicle.id === "4runner" || vehicle.id === "tacoma" ? "truck" : "other";
-  const items = stations(vehicle, mods, done, usage, face);
+  const items = stations(vehicle, mods, done, usage, face, lastDates, asOf);
   return (
     <div className="grid h-full grid-cols-1 overflow-hidden bg-black/35 sm:grid-cols-[1.3fr_0.9fr]">
       <svg viewBox="0 0 640 360" className="h-full min-h-40 w-full" role="img" aria-label={`${FACE_LABEL[face]} of the ${vehicle.short}`}>
