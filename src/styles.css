@@ -21,6 +21,7 @@
   body {
     background: var(--color-ink);
     color: var(--color-bone);
+    color-scheme: dark;
   }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
