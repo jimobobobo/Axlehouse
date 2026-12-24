@@ -29,17 +29,18 @@
 }
 
 .lot-shell {
-  background:
-    radial-gradient(120% 60% at 50% -10%, rgba(240, 180, 41, 0.08), transparent 42%),
-    #07080c;
+  background: #07080c;
+}
+
+.home-column {
+  width: min(100%, 32rem);
+  margin-inline: auto;
 }
 
 .hero-card {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(240, 180, 41, 0.22);
   background: #07080c;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
 }
 
 .hero-vignette {
@@ -47,8 +48,12 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(7, 8, 12, 0.28) 0%, transparent 28%, transparent 62%, rgba(7, 8, 12, 0.72) 100%),
-    radial-gradient(120% 90% at 50% 40%, transparent 40%, rgba(7, 8, 12, 0.45) 100%);
+    linear-gradient(180deg, rgba(7, 8, 12, 0.42) 0%, transparent 26%, transparent 58%, rgba(7, 8, 12, 0.88) 100%),
+    radial-gradient(120% 90% at 50% 42%, transparent 46%, rgba(7, 8, 12, 0.38) 100%);
+}
+
+.health-ring {
+  background: transparent;
 }
 
 .home-card {
@@ -75,10 +80,10 @@
 
 @media (max-width: 640px) {
   .pill {
-    min-height: 2.4rem;
-    padding: 0.25rem 0.65rem;
-    font-size: 0.8rem;
-    letter-spacing: 0.1em;
+    min-height: 2.25rem;
+    padding: 0.2rem 0.52rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -122,8 +127,8 @@
 }
 
 .tab-bar {
-  background: rgba(7, 8, 12, 0.94);
-  border-top: 1px solid rgba(42, 49, 64, 0.95);
+  background: rgba(7, 8, 12, 0.96);
+  border-top: 1px solid rgba(240, 180, 41, 0.18);
   backdrop-filter: blur(18px);
 }
 

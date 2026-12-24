@@ -67,12 +67,6 @@ function paintName(mods: Mods): string {
   return `${PAINTS.find((paint) => paint.id === mods.paint)?.label ?? "Custom"} paint`;
 }
 
-function toneLabel(tone: "due" | "soon" | "ok"): string {
-  if (tone === "due") return "Due now";
-  if (tone === "soon") return "Due soon";
-  return "On schedule";
-}
-
 export function GarageApp() {
   const [vehicleId, setVehicleId] = useState(fleet[0]?.id ?? "4runner");
   const [modsById, setModsById] = useState<Record<string, Mods>>({});
@@ -86,6 +80,7 @@ export function GarageApp() {
   const [hits, setHits] = useState<PlaceHit[]>([]);
   const [finding, setFinding] = useState(false);
   const [tab, setTab] = useState<TabId>("home");
+  const [inspectOpen, setInspectOpen] = useState(false);
   const [shell, setShell] = useState<"out" | "in">("out");
   const [outside, setOutside] = useState<Face>("side");
   const [inside, setInside] = useState<Face>("cabin");
@@ -190,6 +185,7 @@ export function GarageApp() {
     setVehicleId(project.vehicleId);
     setEditingUsage(false);
     if (project.face) {
+      setInspectOpen(true);
       if (INSIDE.includes(project.face)) {
         setShell("in");
         setInside(project.face);
@@ -199,6 +195,7 @@ export function GarageApp() {
       }
     }
     setTab(project.panel === "health" ? "maintenance" : "accessories");
+    window.scrollTo(0, 0);
   }
 
   function saveUsage(event: FormEvent) {
@@ -238,29 +235,33 @@ export function GarageApp() {
 
   return (
     <main className="lot-shell min-h-[100svh] pb-28 text-bone">
-      <div className="mx-auto w-full max-w-4xl px-4 pt-3 sm:px-6 sm:pt-5">
-        <header className="mb-3 flex items-start justify-between gap-3">
-          <div>
-            <p className="font-condensed text-[11px] tracking-[0.42em] text-gold uppercase">Axlehouse</p>
-            <h1 className="mt-1 font-display text-[2.15rem] leading-none tracking-wide uppercase sm:text-5xl">{vehicle.name}</h1>
-            <p className="mt-1 font-condensed text-sm tracking-[0.16em] text-mute uppercase">{paintName(mods)}</p>
-            {look !== "Stock" && look !== paintName(mods) ? (
-              <p className="mt-1 max-w-xl font-condensed text-xs tracking-[0.12em] text-gold uppercase">{look}</p>
-            ) : null}
-          </div>
-          <div className="shrink-0 text-right">
-            <div className="flex items-center justify-end gap-2 text-sm">
-              {weatherIcon(weather)}
-              <span>{weather.label}</span>
+      <div className="home-column px-4 pt-4 sm:px-5 sm:pt-6">
+        <header className="mb-3">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="font-condensed text-[11px] tracking-[0.42em] text-gold uppercase">Axlehouse</p>
+              <h1 className="mt-1 font-display text-[2.35rem] leading-[0.9] tracking-wide uppercase sm:text-5xl">{vehicle.name}</h1>
+              <p className="mt-2 font-condensed text-sm tracking-[0.18em] text-mute uppercase">{paintName(mods)}</p>
+              {look !== "Stock" && look !== paintName(mods) ? (
+                <p className="mt-1 font-condensed text-xs tracking-[0.12em] text-gold uppercase">{look}</p>
+              ) : null}
             </div>
-            <p className="mt-1 flex items-center justify-end gap-1 text-xs text-mute">
-              <MapPin className="size-3" />
-              {weather.place}
-            </p>
+            {weather.live ? (
+              <div className="shrink-0 pt-1 text-right">
+                <div className="flex items-center justify-end gap-2 text-sm">
+                  {weatherIcon(weather)}
+                  <span>{weather.label}</span>
+                </div>
+                <p className="mt-1 flex items-center justify-end gap-1 text-xs text-mute">
+                  <MapPin className="size-3" />
+                  {weather.place}
+                </p>
+              </div>
+            ) : null}
           </div>
         </header>
 
-        <div className="hud-scroll mb-2 flex gap-2" role="group" aria-label="Vehicles">
+        <div className="hud-scroll mb-3 flex gap-1.5" role="group" aria-label="Vehicles">
           {fleet.map((item) => (
             <button
               key={item.id}
@@ -269,6 +270,7 @@ export function GarageApp() {
               onClick={() => {
                 setVehicleId(item.id);
                 setEditingUsage(false);
+                window.scrollTo(0, 0);
               }}
               className="pill"
             >
@@ -276,17 +278,27 @@ export function GarageApp() {
             </button>
           ))}
         </div>
+      </div>
 
-        <section className="hero-card h-48 sm:h-64" aria-label="Vehicle showcase">
-          <GarageStage vehicle={vehicle} mods={mods} weather={weather} hero />
-          {face === "side" ? null : (
-            <InspectionPlate vehicle={vehicle} mods={mods} done={done} usage={usage} face={face} hero />
-          )}
-          <div className="hero-vignette" />
-        </section>
+      <section className="hero-card mx-auto h-56 w-full max-w-[32rem] sm:h-72" aria-label="Vehicle showcase">
+        <GarageStage vehicle={vehicle} mods={mods} weather={weather} hero />
+        {face === "side" ? null : (
+          <InspectionPlate vehicle={vehicle} mods={mods} done={done} usage={usage} face={face} hero />
+        )}
+        <div className="hero-vignette" />
+        <button
+          type="button"
+          aria-expanded={inspectOpen}
+          onClick={() => setInspectOpen((open) => !open)}
+          className="pill absolute bottom-3 left-3 z-10 bg-ink/70"
+        >
+          {inspectOpen ? "Hide inspect" : "Inspect"}
+        </button>
+      </section>
 
-        <div className="mt-2 flex items-end justify-between gap-3 border-b border-line pb-2">
-          <p className="font-condensed text-sm tracking-[0.12em] text-mute uppercase">
+      <div className="home-column px-4 sm:px-5">
+        <div className="mt-3 flex items-end justify-between gap-3 border-b border-line pb-3">
+          <p className="max-w-[14rem] font-condensed text-sm leading-snug tracking-[0.12em] text-mute uppercase">
             {vehicle.year} {vehicle.make} · {vehicle.mpg} · {vehicle.fuel}
           </p>
           {editingUsage ? (
@@ -312,42 +324,48 @@ export function GarageApp() {
                 setUsageDraft(String(usage));
                 setEditingUsage(true);
               }}
-              className="min-h-11 text-right"
+              className="min-h-11 shrink-0 text-right"
             >
-              <span className="block font-display text-2xl leading-none text-gold sm:text-3xl">{formatUsage(usage, vehicle.unit)}</span>
+              <span className="block whitespace-nowrap font-display text-[1.85rem] leading-none text-gold">{formatUsage(usage, vehicle.unit)}</span>
               <span className="mt-1 block font-condensed text-[11px] tracking-[0.16em] text-mute uppercase">Update {vehicle.unit}</span>
             </button>
           )}
         </div>
 
-        <div className="hud-scroll mt-2 flex gap-2" role="group" aria-label="Inside or outside">
-          <button type="button" aria-pressed={shell === "out"} onClick={() => setShell("out")} className="pill">
-            Outside
-          </button>
-          <button type="button" aria-pressed={shell === "in"} onClick={() => setShell("in")} className="pill">
-            Inside
-          </button>
-          {shell === "out" ? (
-            <button
-              type="button"
-              onClick={() => setOutside(OUTSIDE[(OUTSIDE.indexOf(outside) + 1) % OUTSIDE.length] ?? "side")}
-              className="pill"
-            >
-              Rotate
+        {face !== "side" ? (
+          <p className="mt-3 font-condensed text-xs tracking-[0.16em] text-gold uppercase">{FACE_LABEL[face]}</p>
+        ) : null}
+
+        {inspectOpen ? (
+          <div className="hud-scroll mt-2 flex gap-2" role="group" aria-label="Inside or outside">
+            <button type="button" aria-pressed={shell === "out"} onClick={() => setShell("out")} className="pill">
+              Outside
             </button>
-          ) : null}
-          {(shell === "out" ? OUTSIDE : INSIDE).map((id) => (
-            <button
-              key={id}
-              type="button"
-              aria-pressed={face === id}
-              onClick={() => (shell === "out" ? setOutside(id) : setInside(id))}
-              className="pill"
-            >
-              {FACE_LABEL[id]}
+            <button type="button" aria-pressed={shell === "in"} onClick={() => setShell("in")} className="pill">
+              Inside
             </button>
-          ))}
-        </div>
+            {shell === "out" ? (
+              <button
+                type="button"
+                onClick={() => setOutside(OUTSIDE[(OUTSIDE.indexOf(outside) + 1) % OUTSIDE.length] ?? "side")}
+                className="pill"
+              >
+                Rotate
+              </button>
+            ) : null}
+            {(shell === "out" ? OUTSIDE : INSIDE).map((id) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={face === id}
+                onClick={() => (shell === "out" ? setOutside(id) : setInside(id))}
+                className="pill"
+              >
+                {FACE_LABEL[id]}
+              </button>
+            ))}
+          </div>
+        ) : null}
 
         {tab === "home" ? (
           <div className="mt-4 space-y-4">
@@ -603,7 +621,7 @@ export function GarageApp() {
       </div>
 
       <nav className="tab-bar fixed inset-x-0 bottom-0 z-30" aria-label="Garage tabs">
-        <div className="mx-auto grid max-w-4xl grid-cols-4" role="tablist">
+        <div className="home-column grid grid-cols-4" role="tablist">
           {tabs.map((item) => (
             <button
               key={item.id}
@@ -646,10 +664,10 @@ function HealthRing({
         : `${vehicleName} is on schedule.`;
 
   return (
-    <section className="home-card flex flex-col items-center px-4 py-4" aria-label="Vehicle health score">
+    <section className="health-ring flex flex-col items-center px-2 py-2" aria-label="Vehicle health score">
       <p className="font-condensed text-xs tracking-[0.28em] text-gold uppercase">Vehicle health score</p>
-      <div className="relative mt-2 size-32 sm:size-36">
-        <svg viewBox="0 0 140 140" className="size-32 sm:size-36" aria-hidden="true">
+      <div className="relative mt-2 size-36">
+        <svg viewBox="0 0 140 140" className="size-36" aria-hidden="true">
           <circle cx="70" cy="70" r={radius} fill="none" stroke="#2a3140" strokeWidth="8" />
           <circle
             cx="70"
@@ -693,12 +711,12 @@ function ServiceRow({
   const tone = serviceTone(left, interval);
   const unitLabel = unit === "hours" ? "hr" : "mi";
   return (
-    <div className="flex items-center gap-3 border border-line bg-ink/40 px-3 py-2">
+    <div className="flex items-center gap-3 border border-line bg-ink/40 px-3 py-2.5">
       <Wrench className={tone === "due" ? "size-4 text-amber" : "size-4 text-gold"} />
       <div className="min-w-0 flex-1">
         <p className="font-condensed text-base tracking-[0.08em] uppercase">{name}</p>
         <p className="text-xs text-mute">
-          {toneLabel(tone)} · {Math.abs(Math.round(left)).toLocaleString()} {unitLabel} {left >= 0 ? "left" : "over"}
+          {tone === "due" ? "Due now" : tone === "soon" ? "Due soon" : "On schedule"} · {Math.abs(Math.round(left)).toLocaleString()} {unitLabel} {left >= 0 ? "left" : "over"}
         </p>
       </div>
       <p className={"hidden font-condensed text-sm tracking-[0.1em] uppercase sm:block " + (tone === "due" ? "text-amber" : "text-gold")}>

@@ -286,7 +286,8 @@ export function GarageStage({
       ctx.fillStyle = "#07080c";
       ctx.fillRect(0, 0, w, h);
       if (lot) drawCover(ctx, lot, w, h);
-      grade(ctx, w, h, weather);
+      if (!hero) grade(ctx, w, h, weather);
+      else if (weather.live) grade(ctx, w, h, weather);
       precip(ctx, w, h, weather.kind, drops, dt * 60, false);
 
       if (cutout && box) {
