@@ -20,7 +20,6 @@ import { GarageStage } from "@/components/garage-stage";
 import { InspectionPlate } from "@/components/inspection-plate";
 import { FACE_LABEL, INSIDE, OUTSIDE, type Face } from "@/lib/faces";
 import {
-  DEFAULT_MODS,
   PAINTS,
   WHEELS,
   boltLabels,
@@ -31,6 +30,7 @@ import {
   partsFor,
   remain,
   serviceTone,
+  startingMods,
   type Mods,
   type PartSource,
   type Stance,
@@ -73,12 +73,16 @@ function lookLine(vehicle: Vehicle, mods: Mods): string {
   if (mods.stance === "lifted") bits.push("lifted");
   if (mods.stance === "slammed") bits.push("slammed");
   const wheel = WHEELS.find((w) => w.id === mods.wheels);
-  if (mods.wheels !== "stock" && wheel) bits.push(`${wheel.label.toLowerCase()} wheels`);
+  if (vehicle.id === "tacoma") bits.push("black wheels, Mickey Thompson Baja Boss A/T");
+  else if (mods.wheels !== "stock" && wheel) bits.push(`${wheel.label.toLowerCase()} wheels`);
   if (mods.lights) bits.push("light bar");
   if (mods.rack) bits.push(mods.rackKind === "basket" ? "basket rack" : bolts.rack.toLowerCase());
   if (mods.awning) bits.push("awning");
   if (mods.bed) bits.push("bed extender");
-  if (mods.armor) {
+  if (vehicle.id === "tacoma") {
+    bits.push("Rhino Liner tube sliders");
+    bits.push("Bilstein 5100, 2 inch lift, Eibach springs");
+  } else if (mods.armor) {
     const angle = mods.sliderAngle ? ` ${mods.sliderAngle}°` : "";
     bits.push(`${bolts.armor.toLowerCase()}${angle}`);
   }
@@ -125,8 +129,13 @@ function lookPills(vehicle: Vehicle, mods: Mods): string[] {
   const wheel = WHEELS.find((item) => item.id === mods.wheels);
   const pills = [
     mods.paint === "stock" || !paint ? "Stock paint" : `${paint.label} paint`,
-    mods.wheels === "stock" || !wheel ? "Stock wheels" : `${wheel.label} wheels`,
+    vehicle.id === "tacoma"
+      ? "Black wheels"
+      : mods.wheels === "stock" || !wheel
+        ? "Stock wheels"
+        : `${wheel.label} wheels`,
   ];
+  if (vehicle.id === "tacoma") pills.push("Mickey Thompson Baja Boss A/T");
   if (mods.tint === 0.45) pills.push("Tint");
   else if (mods.tint === 0.75) pills.push("Limo tint");
   else if (mods.stance !== "stock") pills.push(mods.stance === "lifted" ? "Lifted" : "Slammed");
@@ -158,7 +167,7 @@ export function GarageApp() {
   const vehicle = fleet.find((v) => v.id === vehicleId) ?? fleet[0]!;
   const usage = usageById[vehicle.id] ?? vehicle.usage;
   const live = { ...vehicle, usage };
-  const mods = { ...DEFAULT_MODS, ...(modsById[vehicle.id] ?? {}) };
+  const mods = { ...startingMods(vehicle.id), ...(modsById[vehicle.id] ?? {}) };
   const bolts = boltLabels(vehicle.id);
   const score = healthScore(live, done);
   const street = vehicle.scene === "street";
@@ -230,7 +239,7 @@ export function GarageApp() {
   function patch(partial: Partial<Mods>) {
     setModsById((current) => ({
       ...current,
-      [vehicle.id]: { ...DEFAULT_MODS, ...(current[vehicle.id] ?? {}), ...partial },
+      [vehicle.id]: { ...startingMods(vehicle.id), ...(current[vehicle.id] ?? {}), ...partial },
     }));
   }
 
@@ -335,7 +344,7 @@ export function GarageApp() {
         {tab === "home" ? (
           <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
             <section>
-              <div className="relative h-56 overflow-hidden rounded-3xl border border-white/15 sm:h-80 lg:h-[28rem]">
+              <div className={"relative overflow-hidden rounded-3xl border border-white/15 sm:h-80 lg:h-[28rem] " + (vehicle.id === "tacoma" && face !== "side" ? "h-72" : "h-56")}>
                 {face === "side" ? (
                   <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
                 ) : (
@@ -479,7 +488,7 @@ export function GarageApp() {
             bolts={bolts}
             accent={accent}
             patch={patch}
-            onReset={() => setModsById((current) => ({ ...current, [vehicle.id]: DEFAULT_MODS }))}
+            onReset={() => setModsById((current) => ({ ...current, [vehicle.id]: startingMods(vehicle.id) }))}
           />
         ) : null}
 
@@ -769,7 +778,11 @@ function AccessoriesPanel({
             onChange={(event) => patch({ sliderAngle: Number(event.target.value) })}
             className="h-11 w-full accent-brass"
           />
-          <p className="text-xs text-mute">0° is the Toyota step. Trail tuck is {vehicle.trailAngle}° on this truck.</p>
+          <p className="text-xs text-mute">
+            {vehicle.id === "tacoma"
+              ? "0° is the Rhino Liner tube slider, straight along the rocker."
+              : `0° is the Toyota step. Trail tuck is ${vehicle.trailAngle}° on this truck.`}
+          </p>
         </div>
       ) : null}
       <p className="text-xs text-mute">

@@ -180,6 +180,9 @@ function drawBolts(
     ctx.strokeRect(x, y, dw * 0.1, dh * 0.16);
   }
 
+  // The Tacoma build photo already shows the Rhino Liner tube sliders.
+  if (vehicle.id === "tacoma") return;
+
   if (!mods.armor) return;
 
   if (vehicle.id === "mower" || vehicle.id === "moped") {
@@ -296,7 +299,7 @@ export function GarageStage({
       if (showVehicle && cutout && box) {
         const key = JSON.stringify(mods);
         if (!styled || key !== styleKey) {
-          styled = bakeLook(cutout, box, mods);
+          styled = bakeLook(cutout, box, mods, vehicle.id);
           styleKey = key;
         }
         const wide = w / h > 1.15;
@@ -306,7 +309,8 @@ export function GarageStage({
         const dw = box.w * scale;
         const dh = box.h * scale;
         const dx = (w - dw) / 2;
-        const lift = mods.stance === "lifted" ? -h * 0.03 : mods.stance === "slammed" ? h * 0.018 : 0;
+        const lift =
+          vehicle.id === "tacoma" ? 0 : mods.stance === "lifted" ? -h * 0.03 : mods.stance === "slammed" ? h * 0.018 : 0;
         const ground = h * (wide ? 0.9 : 0.9);
         const dy = ground - dh + lift;
 

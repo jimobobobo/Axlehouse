@@ -35,9 +35,13 @@ function job(vehicle: Vehicle, done: Record<string, number>, usage: number, patt
 export function stations(vehicle: Vehicle, mods: Mods, done: Record<string, number>, usage: number, face: Face): Station[] {
   const bolts = boltLabels(vehicle.id);
   const rock =
-    !mods.armor
-      ? `Stock ${bolts.armor.toLowerCase()}`
-      : `${bolts.armor}${vehicle.id === "4runner" || vehicle.id === "tacoma" ? `, ${mods.sliderStyle}, ${mods.sliderAngle}°` : ""}`;
+    vehicle.id === "tacoma"
+      ? "Rhino Liner tube sliders"
+      : !mods.armor
+        ? `Stock ${bolts.armor.toLowerCase()}`
+        : `${bolts.armor}${vehicle.id === "4runner" ? `, ${mods.sliderStyle}, ${mods.sliderAngle}°` : ""}`;
+  const tacomaSuspension = "Bilstein 5100, 2 inch lift, Eibach springs";
+  const tacomaWheels = "Black wheels, Mickey Thompson Baja Boss A/T";
   const roof = !mods.rack ? "Bare roof" : mods.rackKind === "basket" ? "Basket rack loaded" : "Cross bars loaded";
   const skid =
     mods.skid === "full"
@@ -54,8 +58,19 @@ export function stations(vehicle: Vehicle, mods: Mods, done: Record<string, numb
     add("nose-skid", "Front skid", skid, mods.skid === "off" ? "stock" : "on");
   }
   if (face === "side") {
-    add("rocker", "Rocker", rock, mods.armor ? "on" : "stock");
-    add("stance", "Suspension", mods.stance === "stock" ? "Stock ride height" : mods.stance === "lifted" ? "Lifted" : "Slammed", mods.stance === "stock" ? "stock" : "on");
+    add("rocker", "Rocker", rock, vehicle.id === "tacoma" || mods.armor ? "on" : "stock");
+    add(
+      "stance",
+      "Suspension",
+      vehicle.id === "tacoma"
+        ? tacomaSuspension
+        : mods.stance === "stock"
+          ? "Stock ride height"
+          : mods.stance === "lifted"
+            ? "Lifted"
+            : "Slammed",
+      vehicle.id === "tacoma" || mods.stance !== "stock" ? "on" : "stock",
+    );
     add("glass", "Glass", mods.tint === 0 ? "Clear" : mods.tint === 0.45 ? "Tint" : "Limo tint", mods.tint ? "on" : "stock");
   }
   if (face === "rear") {
@@ -71,8 +86,18 @@ export function stations(vehicle: Vehicle, mods: Mods, done: Record<string, numb
   }
   if (face === "bottom") {
     add("skids", "Skid plates", skid, mods.skid === "off" ? "stock" : "on");
-    add("wheels", "Wheels", mods.wheels === "stock" ? "Stock wheels" : `${mods.wheels} wheels`, mods.wheels === "stock" ? "stock" : "on");
-    add("under-susp", "Suspension", mods.stance === "lifted" ? "Lifted" : mods.stance === "slammed" ? "Lowered" : "Stock", mods.stance === "stock" ? "stock" : "on");
+    add(
+      "wheels",
+      "Wheels",
+      vehicle.id === "tacoma" ? tacomaWheels : mods.wheels === "stock" ? "Stock wheels" : `${mods.wheels} wheels`,
+      vehicle.id === "tacoma" || mods.wheels !== "stock" ? "on" : "stock",
+    );
+    add(
+      "under-susp",
+      "Suspension",
+      vehicle.id === "tacoma" ? tacomaSuspension : mods.stance === "lifted" ? "Lifted" : mods.stance === "slammed" ? "Lowered" : "Stock",
+      vehicle.id === "tacoma" || mods.stance !== "stock" ? "on" : "stock",
+    );
   }
   if (face === "cabin") {
     add("radio", "Radio", mods.radio ? "Aftermarket head unit" : "Stock radio", mods.radio ? "on" : "stock");
@@ -100,8 +125,13 @@ export function stations(vehicle: Vehicle, mods: Mods, done: Record<string, numb
       if (!tone) continue;
       add(id, label, tone === "stock" ? "On schedule" : tone === "due" ? "Due" : "Due soon", tone);
     }
-    add("frame", "Frame", rock, mods.armor ? "on" : "stock");
-    add("shocks", "Shocks", mods.stance === "lifted" ? "Lifted suspension" : "Stock suspension", mods.stance === "lifted" ? "on" : "stock");
+    add("frame", "Frame", rock, vehicle.id === "tacoma" || mods.armor ? "on" : "stock");
+    add(
+      "shocks",
+      "Shocks",
+      vehicle.id === "tacoma" ? tacomaSuspension : mods.stance === "lifted" ? "Lifted suspension" : "Stock suspension",
+      vehicle.id === "tacoma" || mods.stance === "lifted" ? "on" : "stock",
+    );
   }
   return list;
 }

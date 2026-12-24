@@ -74,6 +74,20 @@ export const DEFAULT_MODS: Mods = {
   speakers: false,
 };
 
+/** Photo-matched starting look. The Tacoma shot already shows this build. */
+export const TACOMA_BUILD_MODS: Mods = {
+  ...DEFAULT_MODS,
+  stance: "lifted",
+  wheels: "black",
+  armor: true,
+  sliderStyle: "tube",
+  sliderAngle: 0,
+};
+
+export function startingMods(id: string): Mods {
+  return id === "tacoma" ? TACOMA_BUILD_MODS : DEFAULT_MODS;
+}
+
 export const SLIDER_STYLES: { id: SliderStyle; label: string }[] = [
   { id: "tube", label: "Tube" },
   { id: "plate", label: "Plate" },
@@ -274,6 +288,7 @@ export function boltLabels(id: string): { rack: string; armor: string } {
   if (id === "elantra") return { rack: "Rear wing", armor: "Side skirts" };
   if (id === "mower") return { rack: "Cargo rack", armor: "Brush guard" };
   if (id === "moped") return { rack: "Rear rack", armor: "Crash bars" };
+  if (id === "tacoma") return { rack: "Roof rack", armor: "Rhino Liner tube sliders" };
   return { rack: "Roof rack", armor: "Rock sliders" };
 }
 
@@ -343,8 +358,8 @@ export const PARTS: Part[] = [
     id: "tube-steps",
     vehicles: ["tacoma"],
     source: "Toyota form",
-    label: "Predator steps",
-    detail: "2016 Tacoma accessory guide: Predator tube steps.",
+    label: "Rhino Liner tube sliders",
+    detail: "Rhino Liner coated tube rock sliders, straight along the rocker.",
     isOn: (mods) => mods.armor && mods.sliderStyle === "tube" && mods.sliderAngle === 0,
     on: { armor: true, sliderStyle: "tube", sliderAngle: 0 },
     off: { armor: false },

@@ -99,9 +99,9 @@ export function InspectionPlate({
         <ul className="absolute inset-x-0 bottom-0 space-y-1 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 pt-10 pb-2">
           <li className="font-label text-[10px] tracking-[0.22em] text-brass uppercase">{FACE_LABEL[face]}</li>
           {items.map((item) => (
-            <li key={item.id} className="flex items-baseline justify-between gap-3">
-              <p className={"text-xs " + toneClass(item.tone)}>{item.label}</p>
-              <p className="truncate text-right text-[11px] text-white/80">{item.detail}</p>
+            <li key={item.id} className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-3">
+              <p className={"shrink-0 text-xs " + toneClass(item.tone)}>{item.label}</p>
+              <p className="text-[11px] leading-snug text-white/80 sm:max-w-[70%] sm:text-right">{item.detail}</p>
             </li>
           ))}
         </ul>

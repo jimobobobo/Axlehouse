@@ -28,7 +28,7 @@ export const DESK_PROJECTS: DeskProject[] = [
     id: "tacoma-form",
     group: "Outlanders",
     title: "Tacoma from the Toyota form",
-    note: "Bed extender, Predator steps, cross bars, and the 25° trail angle.",
+    note: "Rhino Liner tube sliders, Bilstein 5100 lift, black wheels, and Baja Boss A/T tires.",
     vehicleId: "tacoma",
     panel: "lot",
     face: "rear",
