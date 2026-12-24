@@ -21,116 +21,52 @@ function seedDrops(kind: WeatherKind, count: number): Drop[] {
   return drops;
 }
 
-function sky(ctx: CanvasRenderingContext2D, w: number, h: number, weather: WeatherNow, t: number) {
-  const g = ctx.createLinearGradient(0, 0, 0, h);
-  const kind = weather.kind;
-  if (kind === "ice") {
-    g.addColorStop(0, "#8e9aa3");
-    g.addColorStop(0.45, "#c5d0d6");
-    g.addColorStop(0.72, "#d5dde2");
-  } else if (kind === "snow") {
-    g.addColorStop(0, "#8fa4b6");
-    g.addColorStop(0.6, "#d5e0e8");
-    g.addColorStop(1, "#e7eef2");
-  } else if (kind === "rain" || kind === "storm") {
-    g.addColorStop(0, "#2c3842");
-    g.addColorStop(0.7, "#4d5c66");
-    g.addColorStop(1, "#6a767c");
-  } else if (kind === "fog") {
-    g.addColorStop(0, "#b7c0c4");
-    g.addColorStop(1, "#d5dbd8");
-  } else if (kind === "night") {
-    g.addColorStop(0, "#121820");
-    g.addColorStop(0.7, "#24303a");
-    g.addColorStop(1, "#3a4650");
-  } else if (kind === "clear" && weather.isDay) {
-    g.addColorStop(0, "#7ea4c4");
-    g.addColorStop(0.55, "#d7c7a4");
-    g.addColorStop(1, "#e6d3ae");
-  } else {
-    g.addColorStop(0, "#8ea0ae");
-    g.addColorStop(1, "#c9d0d4");
-  }
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, w, h);
-
-  if (kind === "clear" || kind === "ice" || kind === "cloud") {
-    const sunX = w * 0.18;
-    const sunY = h * (kind === "ice" ? 0.28 : 0.22);
-    const glow = ctx.createRadialGradient(sunX, sunY, 4, sunX, sunY, w * 0.22);
-    glow.addColorStop(0, kind === "ice" ? "rgba(255,244,220,0.9)" : "rgba(255,236,190,0.85)");
-    glow.addColorStop(1, "rgba(255,236,190,0)");
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(sunX, sunY, w * 0.22, 0, Math.PI * 2);
-    ctx.fill();
-  }
-  if (kind === "night") {
-    ctx.fillStyle = "rgba(232, 228, 214, 0.85)";
-    ctx.beginPath();
-    ctx.arc(w * 0.78, h * 0.18, Math.max(6, w * 0.012), 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  const cloudAlpha = kind === "storm" ? 0.45 : kind === "ice" || kind === "snow" || kind === "cloud" || kind === "fog" ? 0.28 : 0.12;
-  ctx.fillStyle = `rgba(255,255,255,${cloudAlpha})`;
-  const drift = ((t / 8000) % 1) * w;
-  for (let i = 0; i < 4; i++) {
-    const x = ((i * w * 0.28 + drift) % (w + 200)) - 100;
-    const y = h * (0.12 + (i % 3) * 0.06);
-    ctx.beginPath();
-    ctx.ellipse(x, y, w * 0.16, h * 0.05, 0, 0, Math.PI * 2);
-    ctx.ellipse(x + w * 0.08, y + 6, w * 0.1, h * 0.04, 0, 0, Math.PI * 2);
-    ctx.fill();
-  }
+function sceneFor(vehicle: Vehicle): string {
+  return vehicle.scene === "street" ? "/scenes/bg-sports.jpg" : "/scenes/bg-overland.jpg";
 }
 
-function ground(ctx: CanvasRenderingContext2D, w: number, h: number, kind: WeatherKind) {
-  const floor = h * 0.72;
-  const g = ctx.createLinearGradient(0, floor, 0, h);
-  if (kind === "ice" || kind === "snow") {
-    g.addColorStop(0, "#9aa8ae");
-    g.addColorStop(0.18, "#6d7878");
-    g.addColorStop(1, "#2a3332");
-  } else if (kind === "rain" || kind === "storm") {
-    g.addColorStop(0, "#3e4a4e");
-    g.addColorStop(1, "#1b2224");
-  } else if (kind === "night") {
-    g.addColorStop(0, "#2a3338");
-    g.addColorStop(1, "#121614");
+function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, w: number, h: number) {
+  const ir = img.naturalWidth / img.naturalHeight;
+  const cr = w / h;
+  let dw = w;
+  let dh = h;
+  let dx = 0;
+  let dy = 0;
+  if (ir > cr) {
+    dh = h;
+    dw = h * ir;
+    dx = (w - dw) / 2;
   } else {
-    g.addColorStop(0, "#6d6454");
-    g.addColorStop(1, "#242820");
+    dw = w;
+    dh = w / ir;
+    dy = (h - dh) * 0.42;
   }
-  ctx.fillStyle = g;
-  ctx.fillRect(0, floor, w, h - floor);
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
 
-  ctx.strokeStyle = kind === "ice" || kind === "snow" ? "rgba(255,255,255,0.35)" : "rgba(255,255,255,0.08)";
-  ctx.lineWidth = 1;
-  for (let i = 0; i < 18; i++) {
-    const y = floor + ((i * 47) % (h - floor));
-    ctx.beginPath();
-    ctx.moveTo(0, y);
-    ctx.lineTo(w, y + (i % 3) * 2);
-    ctx.stroke();
-  }
-  if (kind === "ice") {
-    ctx.strokeStyle = "rgba(220, 236, 242, 0.45)";
-    ctx.lineWidth = 1.5;
-    for (let i = 0; i < 7; i++) {
-      const x = ((i * 173) % w) + 20;
-      ctx.beginPath();
-      ctx.moveTo(x, floor + 18);
-      ctx.lineTo(x + 30, floor + 46);
-      ctx.lineTo(x + 8, floor + 70);
-      ctx.stroke();
-    }
+function weatherGrade(ctx: CanvasRenderingContext2D, w: number, h: number, weather: WeatherNow) {
+  if (!weather.live) return;
+  const kind = weather.kind;
+  if (kind === "night") {
+    ctx.fillStyle = "rgba(6, 10, 22, 0.42)";
+    ctx.fillRect(0, 0, w, h);
+  } else if (kind === "rain" || kind === "storm") {
+    ctx.fillStyle = "rgba(12, 18, 28, 0.34)";
+    ctx.fillRect(0, 0, w, h);
+  } else if (kind === "snow" || kind === "ice") {
+    ctx.fillStyle = "rgba(186, 206, 220, 0.18)";
+    ctx.fillRect(0, 0, w, h);
+  } else if (kind === "fog") {
+    ctx.fillStyle = "rgba(210, 214, 216, 0.28)";
+    ctx.fillRect(0, 0, w, h);
+  } else if (kind === "cloud") {
+    ctx.fillStyle = "rgba(20, 16, 18, 0.12)";
+    ctx.fillRect(0, 0, w, h);
   }
 }
 
 function precip(ctx: CanvasRenderingContext2D, w: number, h: number, kind: WeatherKind, drops: Drop[], dt: number, near: boolean) {
   if (kind !== "ice" && kind !== "snow" && kind !== "rain" && kind !== "storm") return;
-  const floor = h * 0.72;
   ctx.strokeStyle = kind === "snow" ? "rgba(255,255,255,0.85)" : kind === "ice" ? "rgba(226,240,246,0.75)" : "rgba(190,210,220,0.55)";
   ctx.fillStyle = ctx.strokeStyle;
   for (const drop of drops) {
@@ -144,7 +80,7 @@ function precip(ctx: CanvasRenderingContext2D, w: number, h: number, kind: Weath
     if (drop.x < -0.05) drop.x = 1;
     if (drop.x > 1.05) drop.x = 0;
     const x = drop.x * w;
-    const y = drop.y * floor;
+    const y = drop.y * h;
     if (kind === "snow") {
       ctx.beginPath();
       ctx.arc(x, y, drop.len * 0.45, 0, Math.PI * 2);
@@ -181,7 +117,7 @@ function drawBolts(
     ctx.restore();
   };
 
-  ctx.fillStyle = mods.lights ? "rgba(255, 214, 150, 0.7)" : "rgba(255, 226, 186, 0.28)";
+  ctx.fillStyle = mods.lights ? "rgba(255, 214, 150, 0.7)" : "rgba(255, 226, 186, 0.22)";
   ctx.beginPath();
   ctx.ellipse(dx + dw * fit.lamp.x, dy + dh * fit.lamp.y, dw * 0.045, dh * 0.03, 0, 0, Math.PI * 2);
   ctx.fill();
@@ -292,41 +228,16 @@ function drawBolts(
   });
 }
 
-function drawAction(ctx: CanvasRenderingContext2D, w: number, h: number, scene: Vehicle["scene"]) {
-  if (scene === "crawl") {
-    ctx.fillStyle = "rgba(70, 78, 80, 0.95)";
-    ctx.beginPath();
-    ctx.moveTo(w * 0.06, h * 0.8);
-    ctx.lineTo(w * 0.22, h * 0.6);
-    ctx.lineTo(w * 0.4, h * 0.64);
-    ctx.lineTo(w * 0.34, h * 0.82);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = "rgba(230, 240, 244, 0.45)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(w * 0.12, h * 0.74);
-    ctx.lineTo(w * 0.28, h * 0.66);
-    ctx.stroke();
-  }
-  if (scene === "street") {
-    ctx.fillStyle = "rgba(16, 20, 26, 0.72)";
-    const tops = [0.22, 0.08, 0.16, 0.05, 0.18];
-    for (let i = 0; i < tops.length; i++) {
-      const bw = w / tops.length;
-      ctx.fillRect(i * bw, h * tops[i]!, bw - 3, h * 0.62 - h * tops[i]!);
-    }
-  }
-}
-
 export function GarageStage({
   vehicle,
   mods,
   weather,
+  showVehicle = true,
 }: {
   vehicle: Vehicle;
   mods: Mods;
   weather: WeatherNow;
+  showVehicle?: boolean;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -342,9 +253,11 @@ export function GarageStage({
     let box: BBox | null = null;
     let styled: HTMLCanvasElement | null = null;
     let styleKey = "";
+    let backdrop: HTMLImageElement | null = null;
     const drops = seedDrops(weather.kind, weather.kind === "snow" ? 70 : 110);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let last = performance.now();
+    const liveWeather = weather.live;
 
     const img = new Image();
     img.onload = () => {
@@ -353,6 +266,13 @@ export function GarageStage({
       box = boundsOf(cutout);
     };
     img.src = vehicle.image;
+
+    const bg = new Image();
+    bg.onload = () => {
+      if (!alive) return;
+      backdrop = bg;
+    };
+    bg.src = sceneFor(vehicle);
 
     const tick = (now: number) => {
       if (!alive) return;
@@ -366,44 +286,42 @@ export function GarageStage({
         canvas.width = w;
         canvas.height = h;
       }
-      sky(ctx, w, h, weather, now);
-      precip(ctx, w, h, weather.kind, drops, dt * 60, false);
-      ground(ctx, w, h, weather.kind);
-      drawAction(ctx, w, h, vehicle.scene);
 
-      if (cutout && box) {
+      ctx.fillStyle = "#120c0c";
+      ctx.fillRect(0, 0, w, h);
+      if (backdrop) drawCover(ctx, backdrop, w, h);
+      weatherGrade(ctx, w, h, weather);
+      if (liveWeather) precip(ctx, w, h, weather.kind, drops, dt * 60, false);
+
+      if (showVehicle && cutout && box) {
         const key = JSON.stringify(mods);
         if (!styled || key !== styleKey) {
           styled = bakeLook(cutout, box, mods);
           styleKey = key;
         }
-        const maxW = w * 0.84;
-        const maxH = h * 0.58;
+        const wide = w / h > 1.15;
+        const maxW = w * (wide ? 0.92 : 1.08);
+        const maxH = h * (wide ? 0.78 : 0.82);
         const scale = Math.min(maxW / box.w, maxH / box.h);
         const dw = box.w * scale;
         const dh = box.h * scale;
         const dx = (w - dw) / 2;
-        const lift = mods.stance === "lifted" ? -h * 0.035 : mods.stance === "slammed" ? h * 0.02 : 0;
-        const dy = h * 0.74 - dh + lift;
-
-        if (weather.kind === "ice" || weather.kind === "rain" || weather.kind === "storm") {
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, h * 0.74, w, h);
-          ctx.clip();
-          ctx.translate(0, h * 0.74);
-          ctx.scale(1, -0.32);
-          ctx.translate(0, -h * 0.74);
-          ctx.globalAlpha = weather.kind === "ice" ? 0.28 : 0.16;
-          ctx.drawImage(styled, box.x, box.y, box.w, box.h, dx, dy, dw, dh);
-          ctx.restore();
-        }
+        const lift = mods.stance === "lifted" ? -h * 0.03 : mods.stance === "slammed" ? h * 0.018 : 0;
+        const ground = h * (wide ? 0.9 : 0.9);
+        const dy = ground - dh + lift;
 
         ctx.save();
-        if (weather.kind === "ice" || weather.kind === "snow" || weather.kind === "fog") {
-          ctx.filter = "saturate(0.78) brightness(1.05)";
-        } else if (weather.kind === "night" || weather.kind === "storm") {
-          ctx.filter = "saturate(0.85) brightness(0.92)";
+        ctx.fillStyle = "rgba(8, 6, 5, 0.28)";
+        ctx.beginPath();
+        ctx.ellipse(dx + dw * 0.5, ground + h * 0.006, dw * 0.4, h * 0.018, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        ctx.save();
+        if (liveWeather && (weather.kind === "ice" || weather.kind === "snow" || weather.kind === "fog")) {
+          ctx.filter = "saturate(0.86) brightness(1.04)";
+        } else if (liveWeather && (weather.kind === "night" || weather.kind === "storm")) {
+          ctx.filter = "saturate(0.9) brightness(0.92)";
         }
         ctx.drawImage(styled, box.x, box.y, box.w, box.h, dx, dy, dw, dh);
         ctx.filter = "none";
@@ -411,17 +329,22 @@ export function GarageStage({
         drawBolts(ctx, vehicle, mods, dx, dy, dw, dh);
       }
 
-      precip(ctx, w, h, weather.kind, drops, dt * 60, true);
+      if (liveWeather) precip(ctx, w, h, weather.kind, drops, dt * 60, true);
 
-      if (weather.kind === "ice" || weather.kind === "fog") {
-        const vig = ctx.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, h * 0.75);
-        vig.addColorStop(0, "rgba(255,255,255,0)");
-        vig.addColorStop(1, "rgba(210, 226, 232, 0.28)");
-        ctx.fillStyle = vig;
-        ctx.fillRect(0, 0, w, h);
-      }
+      const topFade = ctx.createLinearGradient(0, 0, 0, h * 0.18);
+      topFade.addColorStop(0, "rgba(8, 6, 8, 0.28)");
+      topFade.addColorStop(1, "rgba(8, 6, 8, 0)");
+      ctx.fillStyle = topFade;
+      ctx.fillRect(0, 0, w, h * 0.18);
 
-      if (!reduce) raf = requestAnimationFrame(tick);
+      const bottomFade = ctx.createLinearGradient(0, h * 0.72, 0, h);
+      bottomFade.addColorStop(0, "rgba(6, 4, 6, 0)");
+      bottomFade.addColorStop(1, "rgba(4, 3, 4, 0.55)");
+      ctx.fillStyle = bottomFade;
+      ctx.fillRect(0, h * 0.72, w, h * 0.28);
+
+      const painted = Boolean(backdrop && (!showVehicle || (cutout && box)));
+      if (!reduce || !painted) raf = requestAnimationFrame(tick);
     };
 
     raf = requestAnimationFrame(tick);
@@ -429,10 +352,10 @@ export function GarageStage({
       alive = false;
       cancelAnimationFrame(raf);
     };
-  }, [vehicle, mods, weather]);
+  }, [vehicle, mods, weather, showVehicle]);
 
   return (
-    <div className="relative h-80 overflow-hidden bg-ice sm:h-96">
+    <div className="relative h-full w-full overflow-hidden bg-ink">
       <canvas ref={ref} className="absolute inset-0 h-full w-full" aria-hidden="true" />
     </div>
   );
