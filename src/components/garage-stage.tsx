@@ -246,6 +246,9 @@ function drawBolts(
 
   if (!mods.armor) return;
 
+  // The Tacoma photo already shows the Cali Raised step sliders.
+  if (vehicle.id === "tacoma" && mods.sliderStyle === "step" && mods.sliderAngle === 0) return;
+
   if (vehicle.id === "mower" || vehicle.id === "moped") {
     along(fit.rocker, 0, (len) => {
       ctx.strokeStyle = "#1c201c";
