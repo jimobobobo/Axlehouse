@@ -1,4 +1,4 @@
-import { boltLabels, remain, serviceTone, type Mods, type Vehicle } from "@/lib/fleet";
+import { activeInterval, boltLabels, lastReading, remain, serviceTone, type Mods, type Vehicle } from "@/lib/fleet";
 
 export type Face = "front" | "side" | "rear" | "top" | "bottom" | "cabin" | "engine" | "chassis";
 
@@ -26,8 +26,9 @@ export type Station = {
 function job(vehicle: Vehicle, done: Record<string, number>, usage: number, pattern: RegExp): Station["tone"] | null {
   const service = vehicle.services.find((item) => pattern.test(item.name));
   if (!service) return null;
-  const left = remain(service, usage, done[service.id]);
-  const tone = serviceTone(left, service.interval);
+  const last = lastReading(service, done[service.id]);
+  const left = remain(service, usage, last);
+  const tone = serviceTone(left, activeInterval(service, last));
   if (tone === "ok") return "stock";
   return tone;
 }

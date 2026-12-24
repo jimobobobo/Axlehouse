@@ -1,6 +1,17 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { Pencil, Trash2, Wrench } from "lucide-react";
-import { formatUsage, remain, serviceTone, type Vehicle } from "@/lib/fleet";
+import {
+  activeInterval,
+  formatUsage,
+  lastReading,
+  nextDueReading,
+  remain,
+  serviceTone,
+  timeTone,
+  worseTone,
+  type Service,
+  type Vehicle,
+} from "@/lib/fleet";
 import {
   buildLog,
   draftFromLog,
@@ -15,17 +26,28 @@ import {
   type MaintenanceLog,
 } from "@/lib/logs";
 
-function dueLine(left: number, unit: Vehicle["unit"], tone: "due" | "soon" | "ok"): string {
-  const amount = Math.abs(Math.round(left)).toLocaleString();
+function dueLine(left: number, unit: Vehicle["unit"], tone: "due" | "soon" | "ok", service: Service, last: number): string {
+  if (service.once && typeof service.firstDue === "number" && last >= service.firstDue) {
+    return "On schedule · initial service logged";
+  }
+  const amount = unit === "hours" ? Math.abs(left).toLocaleString(undefined, { maximumFractionDigits: 1 }) : Math.abs(Math.round(left)).toLocaleString();
   const suffix = unit === "hours" ? "hr" : "mi";
   const status = tone === "due" ? "Due now" : tone === "soon" ? "Due soon" : "On schedule";
   return `${status} · ${amount} ${suffix} ${left >= 0 ? "left" : "over"}`;
+}
+
+function itemTone(service: Service, usage: number, lastDone: Record<string, number>, lastDates: Record<string, string>) {
+  const last = lastReading(service, lastDone[service.id]);
+  const left = remain(service, usage, last);
+  const tone = worseTone(serviceTone(left, activeInterval(service, last)), timeTone(service, lastDates[service.id], last));
+  return { last, left, tone };
 }
 
 export function MaintenancePanel({
   vehicle,
   usage,
   lastDone,
+  lastDates,
   logs,
   score,
   dueCount,
@@ -38,6 +60,7 @@ export function MaintenancePanel({
   vehicle: Vehicle;
   usage: number;
   lastDone: Record<string, number>;
+  lastDates: Record<string, string>;
   logs: MaintenanceLog[];
   score: number;
   dueCount: number;
@@ -117,8 +140,7 @@ export function MaintenancePanel({
 
   const careNotes = vehicle.services
     .map((service) => {
-      const left = remain(service, usage, lastDone[service.id]);
-      const tone = serviceTone(left, service.interval);
+      const { left, tone } = itemTone(service, usage, lastDone, lastDates);
       return { service, left, tone };
     })
     .filter((item) => item.tone !== "ok")
@@ -293,11 +315,25 @@ export function MaintenancePanel({
       </div>
 
       <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
+        <p className="mb-2 font-label text-sm tracking-[0.18em] text-white uppercase">Manufacturer schedule</p>
+        <p className="text-sm text-white">{vehicle.schedule.title}</p>
+        <p className="mt-1 text-xs text-mute">
+          {vehicle.name}
+          {vehicle.engine ? ` · ${vehicle.engine}` : ""}
+        </p>
+        <p className="mt-2 text-sm text-mute">{vehicle.schedule.detail}</p>
+        {vehicle.schedule.url ? (
+          <a className={"mt-2 inline-flex min-h-11 items-center text-sm " + accent} href={vehicle.schedule.url} target="_blank" rel="noreferrer">
+            Open the source
+          </a>
+        ) : null}
+      </div>
+
+      <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
         <p className="mb-3 font-label text-sm tracking-[0.18em] text-white uppercase">Upcoming service</p>
         <ul className="space-y-2">
           {vehicle.services.map((service) => {
-            const left = remain(service, usage, lastDone[service.id]);
-            const tone = serviceTone(left, service.interval);
+            const { last, left, tone } = itemTone(service, usage, lastDone, lastDates);
             const latest = latestLogForService(vehicle, logs, service);
             return (
               <li key={service.id} className="rounded-2xl border border-white/10 bg-white/5 p-3">
@@ -305,14 +341,20 @@ export function MaintenancePanel({
                   <Wrench className={"mt-1 size-4 shrink-0 " + (tone === "due" ? "text-amber" : accent)} />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm">{service.name}</p>
-                    <p className="text-xs text-mute">{dueLine(left, vehicle.unit, tone)}</p>
+                    <p className="text-xs text-mute">{service.intervalLabel}</p>
+                    <p className="text-xs text-mute">{dueLine(left, vehicle.unit, tone, service, last)}</p>
+                    {service.once && last >= (service.firstDue ?? service.interval) ? (
+                      <p className="text-xs text-mute">This first-hour service is complete.</p>
+                    ) : (
+                      <p className="text-xs text-mute">Next due at {formatUsage(nextDueReading(service, last), vehicle.unit)}</p>
+                    )}
                     {latest ? (
                       <p className="text-xs text-mute">
                         Last logged {formatLogDate(latest.date)} at {formatUsage(latest.mileage, vehicle.unit)}
                       </p>
                     ) : (
                       <p className="text-xs text-mute">
-                        No log yet for this item. Interval is {service.interval.toLocaleString()} {vehicle.unit}.
+                        No log yet for this item. Last reading on file is {formatUsage(last, vehicle.unit)}.
                       </p>
                     )}
                   </div>
@@ -364,7 +406,9 @@ export function MaintenancePanel({
             ))}
           </ul>
         )}
-        <p className="mt-3 text-xs text-mute">Upcoming windows use this rig’s current reading, the service intervals already on file, and the logs you add.</p>
+        <p className="mt-3 text-xs text-mute">
+          Upcoming windows use this rig’s current reading, the manufacturer intervals above, and the logs you add. A logged date also counts the month limit when the factory lists one.
+        </p>
       </div>
     </section>
   );

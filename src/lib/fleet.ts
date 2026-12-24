@@ -8,6 +8,18 @@ export type Service = {
   name: string;
   interval: number;
   lastDone: number;
+  months?: number;
+  firstDue?: number;
+  firstMonths?: number;
+  once?: boolean;
+  intervalLabel: string;
+};
+
+export type ScheduleSource = {
+  found: boolean;
+  title: string;
+  detail: string;
+  url: string | null;
 };
 
 export type Vehicle = {
@@ -17,6 +29,7 @@ export type Vehicle = {
   year: number;
   make: string;
   model: string;
+  engine: string | null;
   usage: number;
   unit: Unit;
   image: string;
@@ -26,6 +39,7 @@ export type Vehicle = {
   mpg: string;
   fuel: string;
   rockauto: string | null;
+  schedule: ScheduleSource;
   services: Service[];
 };
 
@@ -114,12 +128,32 @@ export const fleet: Vehicle[] = [
     trailAngle: 20,
     mpg: "17 combined",
     fuel: "Regular",
+    engine: "4.0L 1GR-FE V6",
     rockauto: "https://www.rockauto.com/en/catalog/toyota,2023,4runner",
+    schedule: {
+      found: true,
+      title: "2023 Toyota 4Runner Warranty & Maintenance Guide",
+      detail:
+        "Normal schedule. Toyota lists service every 5,000 miles or 6 months. Oil is 10,000 miles or 12 months with 0W-20; dirt, towing, or short cold trips move oil to 5,000 miles or 6 months.",
+      url: "https://www.toyota.com/content/dam/toyota/brochures/pdf/2023/T-MMS-234Runner.pdf",
+    },
     services: [
-      { id: "4r-oil", name: "Oil change", interval: 5000, lastDone: 31800 },
-      { id: "4r-tire", name: "Tire rotation", interval: 5000, lastDone: 33000 },
-      { id: "4r-brake", name: "Brake inspection", interval: 15000, lastDone: 28000 },
-      { id: "4r-cabin", name: "Cabin filter", interval: 15000, lastDone: 25000 },
+      { id: "4r-oil", name: "Oil change", interval: 10000, lastDone: 31800, months: 12, intervalLabel: "Every 10,000 miles or 12 months" },
+      { id: "4r-tire", name: "Tire rotation", interval: 5000, lastDone: 33000, months: 6, intervalLabel: "Every 5,000 miles or 6 months" },
+      { id: "4r-brake", name: "Brake inspection", interval: 5000, lastDone: 28000, months: 6, intervalLabel: "Every 5,000 miles or 6 months" },
+      { id: "4r-cabin", name: "Cabin filter", interval: 30000, lastDone: 25000, months: 36, intervalLabel: "Every 30,000 miles or 36 months" },
+      { id: "4r-air", name: "Engine air filter", interval: 30000, lastDone: 0, months: 36, intervalLabel: "Every 30,000 miles or 36 months" },
+      {
+        id: "4r-coolant",
+        name: "Coolant replacement",
+        interval: 50000,
+        lastDone: 0,
+        months: 60,
+        firstDue: 100000,
+        firstMonths: 120,
+        intervalLabel: "First at 100,000 miles or 120 months, then every 50,000 miles or 60 months",
+      },
+      { id: "4r-spark", name: "Spark plugs", interval: 120000, lastDone: 0, months: 144, intervalLabel: "Every 120,000 miles or 144 months" },
     ],
   },
   {
@@ -137,12 +171,32 @@ export const fleet: Vehicle[] = [
     trailAngle: 25,
     mpg: "20 combined",
     fuel: "Regular",
+    engine: "3.5L 2GR-FKS V6",
     rockauto: "https://www.rockauto.com/en/catalog/toyota,2016,tacoma",
+    schedule: {
+      found: true,
+      title: "2016 Toyota Tacoma Warranty & Maintenance Guide",
+      detail:
+        "Normal schedule for the 3.5L 2GR-FKS V6 used on the TRD Off-Road. Oil is 10,000 miles or 12 months with 0W-20; dirt, towing, or short cold trips move oil to 5,000 miles or 6 months.",
+      url: "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-16Tacoma/pdf/T-MMS-16Tacoma.pdf",
+    },
     services: [
-      { id: "ta-oil", name: "Oil change", interval: 5000, lastDone: 173200 },
-      { id: "ta-tire", name: "Tire rotation", interval: 5000, lastDone: 174200 },
-      { id: "ta-brake", name: "Brake inspection", interval: 10000, lastDone: 170000 },
-      { id: "ta-coolant", name: "Coolant flush", interval: 30000, lastDone: 155000 },
+      { id: "ta-oil", name: "Oil change", interval: 10000, lastDone: 173200, months: 12, intervalLabel: "Every 10,000 miles or 12 months" },
+      { id: "ta-tire", name: "Tire rotation", interval: 5000, lastDone: 174200, months: 6, intervalLabel: "Every 5,000 miles or 6 months" },
+      { id: "ta-brake", name: "Brake inspection", interval: 5000, lastDone: 170000, months: 6, intervalLabel: "Every 5,000 miles or 6 months" },
+      { id: "ta-cabin", name: "Cabin filter", interval: 20000, lastDone: 0, months: 24, intervalLabel: "Every 20,000 miles or 24 months" },
+      { id: "ta-air", name: "Engine air filter", interval: 30000, lastDone: 0, months: 36, intervalLabel: "Every 30,000 miles or 36 months" },
+      {
+        id: "ta-coolant",
+        name: "Coolant replacement",
+        interval: 50000,
+        lastDone: 155000,
+        months: 60,
+        firstDue: 100000,
+        firstMonths: 120,
+        intervalLabel: "First at 100,000 miles or 120 months, then every 50,000 miles or 60 months",
+      },
+      { id: "ta-spark", name: "Spark plugs", interval: 60000, lastDone: 0, months: 72, intervalLabel: "Every 60,000 miles or 72 months" },
     ],
   },
   {
@@ -160,11 +214,40 @@ export const fleet: Vehicle[] = [
     trailAngle: 0,
     mpg: "23–24 combined",
     fuel: "Premium",
+    engine: "2.0L turbo",
     rockauto: "https://www.rockauto.com/en/catalog/hyundai,2026,elantra",
+    schedule: {
+      found: true,
+      title: "2026 Hyundai Elantra N Owner's Manual",
+      detail:
+        "Normal Maintenance Schedule for the U.S. Elantra N. Severe use, including frequent high speed or rapid acceleration, shortens oil to 3,000 miles or 6 months.",
+      url: "https://ownersmanual.hyundai.com/full_pdf/CN7N/2026/en_US",
+    },
     services: [
-      { id: "el-oil", name: "Oil change", interval: 5000, lastDone: 2200 },
-      { id: "el-tire", name: "Tire rotation", interval: 5000, lastDone: 3400 },
-      { id: "el-brake", name: "Brake inspection", interval: 15000, lastDone: 0 },
+      { id: "el-oil", name: "Oil change", interval: 6000, lastDone: 2200, months: 12, intervalLabel: "Every 6,000 miles or 12 months" },
+      { id: "el-tire", name: "Tire rotation", interval: 6000, lastDone: 3400, months: 12, intervalLabel: "Every 6,000 miles or 12 months" },
+      { id: "el-brake", name: "Brake inspection", interval: 6000, lastDone: 0, months: 12, intervalLabel: "Every 6,000 miles or 12 months" },
+      { id: "el-cabin", name: "Cabin filter", interval: 12000, lastDone: 0, months: 24, intervalLabel: "Every 12,000 miles or 24 months" },
+      { id: "el-air", name: "Engine air filter", interval: 24000, lastDone: 0, months: 48, intervalLabel: "Replace every 24,000 miles or 48 months" },
+      { id: "el-spark", name: "Spark plugs", interval: 42000, lastDone: 0, intervalLabel: "Every 42,000 miles" },
+      {
+        id: "el-coolant",
+        name: "Coolant replacement",
+        interval: 24000,
+        lastDone: 0,
+        months: 24,
+        firstDue: 120000,
+        firstMonths: 120,
+        intervalLabel: "First at 120,000 miles or 120 months, then every 24,000 miles or 24 months",
+      },
+      {
+        id: "el-fluid",
+        name: "Brake fluid",
+        interval: 48000,
+        lastDone: 0,
+        months: 48,
+        intervalLabel: "Replace every 48,000 miles or 48 months",
+      },
     ],
   },
   {
@@ -182,11 +265,24 @@ export const fleet: Vehicle[] = [
     trailAngle: 0,
     mpg: "1.1–1.9 gal/hr",
     fuel: "Gasoline",
+    engine: null,
     rockauto: null,
+    schedule: {
+      found: true,
+      title: "John Deere 100 Series operator's manual",
+      detail:
+        "The garage lists a 2026 John Deere mower and the photos match a 100 Series lawn tractor, but the exact model is not recorded. Intervals below are the shared 100 Series schedule: 8-hour initial service, 25-hour lubrication, then yearly or every 50 hours.",
+      url: "https://pdf.lowes.com/productdocuments/8f733691-ca43-4721-b7d6-33c9201c9807/82368983.pdf",
+    },
     services: [
-      { id: "mo-oil", name: "Oil change", interval: 50, lastDone: 0 },
-      { id: "mo-blade", name: "Blade sharpening", interval: 25, lastDone: 0 },
-      { id: "mo-air", name: "Air filter", interval: 100, lastDone: 0 },
+      { id: "mo-lube8", name: "Initial lubrication", interval: 8, lastDone: 0, firstDue: 8, once: true, intervalLabel: "Initial service at 8 hours" },
+      { id: "mo-lube", name: "Deck and axle lubrication", interval: 25, lastDone: 0, intervalLabel: "Every 25 hours" },
+      { id: "mo-oil", name: "Oil change", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-blade", name: "Blade sharpening", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-air", name: "Air filter", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-fuel", name: "Fuel filter", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-spark", name: "Spark plug", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-valve", name: "Valve clearance", interval: 200, lastDone: 0, intervalLabel: "Every 200 hours" },
     ],
   },
   {
@@ -204,11 +300,19 @@ export const fleet: Vehicle[] = [
     trailAngle: 0,
     mpg: "80–120+",
     fuel: "Gasoline",
+    engine: null,
     rockauto: null,
+    schedule: {
+      found: false,
+      title: "Manufacturer schedule not found",
+      detail:
+        "This 2019 used moped has no make, model, or engine on file, and the garage photos do not identify one machine. A factory schedule cannot be applied. The hour items below are the previous Axlehouse shop intervals, not a manufacturer recommendation.",
+      url: null,
+    },
     services: [
-      { id: "mp-oil", name: "Oil change", interval: 10, lastDone: 0 },
-      { id: "mp-brake", name: "Brake check", interval: 15, lastDone: 2 },
-      { id: "mp-tire", name: "Tire inspection", interval: 20, lastDone: 0 },
+      { id: "mp-oil", name: "Oil change", interval: 10, lastDone: 0, intervalLabel: "Shop interval: every 10 hours" },
+      { id: "mp-brake", name: "Brake check", interval: 15, lastDone: 2, intervalLabel: "Shop interval: every 15 hours" },
+      { id: "mp-tire", name: "Tire inspection", interval: 20, lastDone: 0, intervalLabel: "Shop interval: every 20 hours" },
     ],
   },
 ];
@@ -500,9 +604,27 @@ export function formatUsage(value: number, unit: Unit): string {
   return `${shown} ${unit}`;
 }
 
+export function lastReading(service: Service, lastOverride?: number): number {
+  return lastOverride ?? service.lastDone;
+}
+
+export function activeInterval(service: Service, last: number): number {
+  if (typeof service.firstDue === "number" && last < service.firstDue) return service.firstDue;
+  return service.interval;
+}
+
+export function nextDueReading(service: Service, last: number): number {
+  if (service.once && typeof service.firstDue === "number" && last >= service.firstDue) return last;
+  if (typeof service.firstDue === "number" && last < service.firstDue) return service.firstDue;
+  return last + service.interval;
+}
+
 export function remain(service: Service, usage: number, lastOverride?: number): number {
-  const last = lastOverride ?? service.lastDone;
-  return service.interval - (usage - last);
+  const last = lastReading(service, lastOverride);
+  if (service.once && typeof service.firstDue === "number" && last >= service.firstDue) {
+    return service.interval;
+  }
+  return nextDueReading(service, last) - usage;
 }
 
 export function serviceTone(left: number, interval: number): "due" | "soon" | "ok" {
@@ -511,11 +633,40 @@ export function serviceTone(left: number, interval: number): "due" | "soon" | "o
   return "ok";
 }
 
-export function healthScore(vehicle: Vehicle, overrides: Record<string, number>): number {
+export function monthsBetween(fromIso: string, to = new Date()): number {
+  const [year, month, day] = fromIso.split("-").map(Number);
+  if (!year || !month || !day) return 0;
+  const start = new Date(year, month - 1, day);
+  let months = (to.getFullYear() - start.getFullYear()) * 12 + (to.getMonth() - start.getMonth());
+  if (to.getDate() < start.getDate()) months -= 1;
+  return Math.max(0, months);
+}
+
+export function timeTone(service: Service, lastDate: string | undefined, last: number): "due" | "soon" | "ok" | null {
+  if (!lastDate) return null;
+  const span = typeof service.firstMonths === "number" && last < (service.firstDue ?? 0) ? service.firstMonths : service.months;
+  if (!span) return null;
+  const used = monthsBetween(lastDate);
+  const left = span - used;
+  return serviceTone(left, span);
+}
+
+export function worseTone(a: "due" | "soon" | "ok", b: "due" | "soon" | "ok" | null): "due" | "soon" | "ok" {
+  if (a === "due" || b === "due") return "due";
+  if (a === "soon" || b === "soon") return "soon";
+  return "ok";
+}
+
+export function healthScore(
+  vehicle: Vehicle,
+  overrides: Record<string, number>,
+  lastDates: Record<string, string> = {},
+): number {
   let penalty = 0;
   for (const service of vehicle.services) {
-    const left = remain(service, vehicle.usage, overrides[service.id]);
-    const tone = serviceTone(left, service.interval);
+    const last = lastReading(service, overrides[service.id]);
+    const left = remain(service, vehicle.usage, last);
+    const tone = worseTone(serviceTone(left, activeInterval(service, last)), timeTone(service, lastDates[service.id], last));
     if (tone === "due") penalty += 12;
     else if (tone === "soon") penalty += 5;
   }
