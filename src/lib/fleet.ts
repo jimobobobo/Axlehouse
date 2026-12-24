@@ -263,7 +263,7 @@ export function fitFor(id: string): Fit {
     };
   }
   return {
-    rocker: { x0: 0.26, y0: 0.64, x1: 0.62, y1: 0.73 },
+    rocker: { x0: 0.25, y0: 0.585, x1: 0.63, y1: 0.668 },
     roof: { x0: 0.4, y0: 0.02, x1: 0.78, y1: 0.12 },
     lamp: { x: 0.1, y: 0.3 },
     bar: { x: 0.4, y: 0.08 },
@@ -325,7 +325,7 @@ export const PARTS: Part[] = [
     source: "Toyota form",
     label: "Rock rails",
     detail: "Genuine Toyota rock rails, steel, black powder coat.",
-    isOn: (mods) => mods.armor && mods.sliderStyle === "tube" && mods.sliderAngle === 0,
+    isOn: (mods) => mods.armor && mods.sliderStyle === "tube",
     on: { armor: true, sliderStyle: "tube", sliderAngle: 0 },
     off: { armor: false, sliderAngle: 0 },
   },

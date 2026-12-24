@@ -192,21 +192,23 @@ function drawBolts(
   }
 
   along(fit.rocker, mods.sliderAngle, (len) => {
-    const drop = dh * 0.045;
-    ctx.strokeStyle = "#141816";
-    ctx.fillStyle = "#141816";
+    const drop = vehicle.id === "4runner" ? dh * 0.016 : dh * 0.045;
+    const tube = Math.max(6, dh * 0.03);
+    ctx.strokeStyle = "#101412";
+    ctx.fillStyle = "#101412";
     ctx.lineCap = "round";
-    ctx.lineWidth = Math.max(2, dh * 0.01);
-    for (const x of [-len * 0.32, len * 0.28]) {
+    ctx.lineJoin = "round";
+    ctx.lineWidth = Math.max(2.5, dh * 0.012);
+    for (const x of [-len * 0.34, -len * 0.02, len * 0.3]) {
       ctx.beginPath();
-      ctx.moveTo(x, 0);
+      ctx.moveTo(x, -dh * 0.012);
       ctx.lineTo(x, drop);
       ctx.stroke();
     }
     if (mods.sliderStyle === "step" || mods.sliderStyle === "plate" || vehicle.id === "elantra") {
-      const h = mods.sliderStyle === "step" ? dh * 0.04 : dh * 0.028;
+      const h = mods.sliderStyle === "step" ? dh * 0.048 : dh * 0.032;
       ctx.fillRect(-len / 2, drop - h / 2, len, h);
-      ctx.fillStyle = "#8d9288";
+      ctx.fillStyle = "#9aa094";
       for (let i = -3; i <= 3; i++) {
         ctx.beginPath();
         ctx.arc((i * len) / 8, drop, Math.max(1.5, dh * 0.006), 0, Math.PI * 2);
@@ -214,15 +216,24 @@ function drawBolts(
       }
       return;
     }
-    ctx.lineWidth = Math.max(4, dh * 0.018);
+    ctx.strokeStyle = "#0c0e0d";
+    ctx.lineWidth = tube;
     ctx.beginPath();
     ctx.moveTo(-len / 2, drop);
     ctx.lineTo(len / 2, drop);
     ctx.stroke();
+    ctx.strokeStyle = "rgba(198, 204, 196, 0.72)";
+    ctx.lineWidth = Math.max(1.6, tube * 0.28);
+    ctx.beginPath();
+    ctx.moveTo(-len / 2 + tube * 0.2, drop - tube * 0.22);
+    ctx.lineTo(len / 2 - tube * 0.2, drop - tube * 0.22);
+    ctx.stroke();
     if (mods.sliderStyle === "kickout") {
+      ctx.strokeStyle = "#0c0e0d";
+      ctx.lineWidth = tube;
       ctx.beginPath();
       ctx.moveTo(len * 0.22, drop);
-      ctx.lineTo(len * 0.55, drop + dh * 0.05);
+      ctx.lineTo(len * 0.55, drop + dh * 0.055);
       ctx.stroke();
     }
   });

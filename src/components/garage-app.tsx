@@ -22,6 +22,7 @@ import { FACE_LABEL, INSIDE, OUTSIDE, type Face } from "@/lib/faces";
 import {
   DEFAULT_MODS,
   PAINTS,
+  SLIDER_STYLES,
   WHEELS,
   boltLabels,
   fleet,
@@ -131,6 +132,7 @@ function lookPills(vehicle: Vehicle, mods: Mods): string[] {
   else if (mods.tint === 0.75) pills.push("Limo tint");
   else if (mods.stance !== "stock") pills.push(mods.stance === "lifted" ? "Lifted" : "Slammed");
   else pills.push(vehicle.mpg);
+  if (mods.armor) pills.push(boltLabels(vehicle.id).armor);
   return pills;
 }
 
@@ -331,7 +333,7 @@ export function GarageApp() {
         </button>
       </header>
 
-      <div className="flex-1 overflow-y-auto px-4 pt-4 pb-28 sm:px-8">
+      <div className="flex-1 overflow-y-auto px-4 pt-4 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:px-8">
         {tab === "home" ? (
           <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
             <section>
@@ -476,6 +478,7 @@ export function GarageApp() {
           <AccessoriesPanel
             vehicle={vehicle}
             mods={mods}
+            weather={weather}
             bolts={bolts}
             accent={accent}
             patch={patch}
@@ -506,7 +509,7 @@ export function GarageApp() {
         ) : null}
       </div>
 
-      <nav className="fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-6xl border-t border-white/15 bg-black/85 px-2 py-2 backdrop-blur-md" aria-label="Garage">
+      <nav className="fixed inset-x-0 bottom-0 z-20 mx-auto flex max-w-6xl border-t border-white/15 bg-black/85 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur-md" aria-label="Garage">
         {(
           [
             ["home", "Home", Home],
@@ -677,6 +680,7 @@ function MaintenancePanel({
 function AccessoriesPanel({
   vehicle,
   mods,
+  weather,
   bolts,
   accent,
   patch,
@@ -684,14 +688,67 @@ function AccessoriesPanel({
 }: {
   vehicle: Vehicle;
   mods: Mods;
+  weather: WeatherNow;
   bolts: { rack: string; armor: string };
   accent: string;
   patch: (partial: Partial<Mods>) => void;
   onReset: () => void;
 }) {
+  const truck = vehicle.id === "4runner" || vehicle.id === "tacoma";
   return (
     <section className="space-y-4" aria-label="Modifications">
       <p className={"font-label text-sm tracking-[0.18em] uppercase " + accent}>Accessories</p>
+      <div className="relative h-40 overflow-hidden rounded-3xl border border-white/15 sm:h-52">
+        <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
+      </div>
+      <p className="text-xs text-mute">{lookLine(vehicle, mods)}</p>
+      {truck ? (
+        <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <p className="font-label text-xs tracking-[0.16em] text-brass uppercase">{bolts.armor}</p>
+            <Chip
+              pressed={mods.armor}
+              onClick={() =>
+                patch(
+                  mods.armor
+                    ? { armor: false, sliderAngle: 0 }
+                    : { armor: true, sliderStyle: mods.sliderStyle, sliderAngle: mods.sliderAngle },
+                )
+              }
+            >
+              {mods.armor ? "On" : "Off"}
+            </Chip>
+          </div>
+          {mods.armor ? (
+            <>
+              <ModRow label="Slider style">
+                {SLIDER_STYLES.map((style) => (
+                  <Chip
+                    key={style.id}
+                    pressed={mods.sliderStyle === style.id}
+                    onClick={() => patch({ armor: true, sliderStyle: style.id })}
+                  >
+                    {style.label}
+                  </Chip>
+                ))}
+              </ModRow>
+              <p className="mt-3 mb-2 font-label text-xs tracking-[0.16em] text-brass uppercase">Slider angle {mods.sliderAngle}°</p>
+              <input
+                type="range"
+                min={-15}
+                max={35}
+                value={mods.sliderAngle}
+                aria-label="Slider angle"
+                onChange={(event) => patch({ sliderAngle: Number(event.target.value) })}
+                className="h-11 w-full accent-brass"
+              />
+              <p className="text-xs text-mute">0° is the Toyota step. Trail tuck is {vehicle.trailAngle}° on this truck.</p>
+            </>
+          ) : (
+            <p className="text-sm text-mute">Turn rock sliders on to set the style and angle. The preview above updates with the truck.</p>
+          )}
+        </div>
+      ) : null}
       <ModRow label="Paint">
         {PAINTS.map((paint) => (
           <Chip key={paint.id} pressed={mods.paint === paint.id} onClick={() => patch({ paint: paint.id })}>
@@ -739,6 +796,13 @@ function AccessoriesPanel({
               {bolts.armor}
             </Chip>
           </>
+        ) : truck ? (
+          <Chip
+            pressed={mods.armor}
+            onClick={() => patch(mods.armor ? { armor: false, sliderAngle: 0 } : { armor: true, sliderStyle: "tube", sliderAngle: 0 })}
+          >
+            {bolts.armor}
+          </Chip>
         ) : null}
         <button type="button" onClick={onReset} className="min-h-11 shrink-0 rounded-full border border-white/30 px-3 text-sm text-mute">
           Reset look
@@ -757,23 +821,8 @@ function AccessoriesPanel({
           </ModRow>
         );
       })}
-      {mods.armor && (vehicle.id === "4runner" || vehicle.id === "tacoma") ? (
-        <div>
-          <p className="mb-2 font-label text-xs tracking-[0.16em] text-brass uppercase">Slider angle {mods.sliderAngle}°</p>
-          <input
-            type="range"
-            min={-15}
-            max={35}
-            value={mods.sliderAngle}
-            aria-label="Slider angle"
-            onChange={(event) => patch({ sliderAngle: Number(event.target.value) })}
-            className="h-11 w-full accent-brass"
-          />
-          <p className="text-xs text-mute">0° is the Toyota step. Trail tuck is {vehicle.trailAngle}° on this truck.</p>
-        </div>
-      ) : null}
       <p className="text-xs text-mute">
-        {vehicle.mpg} · {vehicle.fuel}. Changes hit the vehicle on Home.
+        {vehicle.mpg} · {vehicle.fuel}. Changes show on the preview and on Home.
       </p>
     </section>
   );
@@ -925,7 +974,7 @@ function ModRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
       <p className="mb-2 font-label text-xs tracking-[0.18em] text-brass uppercase">{label}</p>
-      <div className="flex gap-2 overflow-x-auto pb-1">{children}</div>
+      <div className="flex flex-wrap gap-2">{children}</div>
     </div>
   );
 }
@@ -945,7 +994,7 @@ function Chip({
       aria-pressed={pressed}
       onClick={onClick}
       className={
-        "inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 text-sm " +
+        "inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-sm " +
         (pressed ? "border-brass bg-white/10 text-bone" : "border-white/30 text-mute")
       }
     >
