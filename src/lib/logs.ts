@@ -144,6 +144,15 @@ export function lastDoneByVehicle(
   return next;
 }
 
+export function lastDateMap(vehicle: Vehicle, logs: MaintenanceLog[]): Record<string, string> {
+  const next: Record<string, string> = {};
+  for (const service of vehicle.services) {
+    const latest = latestLogForService(vehicle, logs, service);
+    if (latest) next[service.id] = latest.date;
+  }
+  return next;
+}
+
 export function parseMileage(raw: string, unit: Unit): number | null {
   const next = Number(raw.replace(/,/g, "").trim());
   if (!Number.isFinite(next) || next < 0) return null;

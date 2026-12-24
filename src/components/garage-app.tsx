@@ -25,13 +25,17 @@ import {
   PAINTS,
   WHEELS,
   boltLabels,
+  activeInterval,
   fleet,
   formatUsage,
   healthScore,
+  lastReading,
   partApply,
   partsFor,
   remain,
   serviceTone,
+  timeTone,
+  worseTone,
   type Mods,
   type PartSource,
   type Stance,
@@ -40,6 +44,7 @@ import {
 import { DESK_GROUPS, DESK_PROJECTS, type DeskProject } from "@/lib/desk";
 import {
   formatLogDate,
+  lastDateMap,
   lastDoneByVehicle,
   lastDoneMap,
   latestLogForService,
@@ -173,8 +178,9 @@ export function GarageApp() {
   const mods = { ...DEFAULT_MODS, ...(modsById[vehicle.id] ?? {}) };
   const bolts = boltLabels(vehicle.id);
   const lastDone = useMemo(() => lastDoneMap(vehicle, logs, done), [vehicle, logs, done]);
+  const lastDates = useMemo(() => lastDateMap(vehicle, logs), [vehicle, logs]);
   const lastDoneAll = useMemo(() => lastDoneByVehicle(logs, done), [logs, done]);
-  const score = healthScore(live, lastDone);
+  const score = healthScore(live, lastDone, lastDates);
   const street = vehicle.scene === "street";
   const accent = street ? "text-neon" : "text-brass";
   const condition = conditionCopy(score);
@@ -182,11 +188,18 @@ export function GarageApp() {
     () =>
       vehicle.services
         .map((service) => {
-          const left = remain(service, usage, lastDone[service.id]);
-          return { service, left, tone: serviceTone(left, service.interval), latest: latestLogForService(vehicle, logs, service) };
+          const last = lastReading(service, lastDone[service.id]);
+          const left = remain(service, usage, last);
+          const latest = latestLogForService(vehicle, logs, service);
+          return {
+            service,
+            left,
+            tone: worseTone(serviceTone(left, activeInterval(service, last)), timeTone(service, lastDates[service.id], last)),
+            latest,
+          };
         })
         .sort((a, b) => a.left - b.left),
-    [vehicle, usage, lastDone, logs],
+    [vehicle, usage, lastDone, lastDates, logs],
   );
   const dueCount = rankedServices.filter((item) => item.tone === "due").length;
   const recommended = partsFor(vehicle.id).filter((part) => !part.isOn(mods, vehicle)).slice(0, 4);
@@ -492,6 +505,7 @@ export function GarageApp() {
             usage={usage}
             lastDone={lastDone}
             logs={logs}
+            lastDates={lastDates}
             score={score}
             dueCount={dueCount}
             accent={accent}
@@ -864,7 +878,10 @@ function ProfilePanel({
               const rig = project.vehicleId ? fleet.find((item) => item.id === project.vehicleId) : undefined;
               const rigUsage = rig ? (usageById[rig.id] ?? rig.usage) : 0;
               const due = rig
-                ? rig.services.filter((service) => serviceTone(remain(service, rigUsage, lastDoneAll[rig.id]?.[service.id]), service.interval) === "due").length
+                ? rig.services.filter((service) => {
+                    const last = lastReading(service, lastDoneAll[rig.id]?.[service.id]);
+                    return serviceTone(remain(service, rigUsage, last), activeInterval(service, last)) === "due";
+                  }).length
                 : 0;
               return (
                 <li key={project.id}>
