@@ -108,7 +108,7 @@ export const fleet: Vehicle[] = [
     model: "4runner",
     usage: 36500,
     unit: "miles",
-    image: "/fleet/4runner-climb.jpg",
+    image: "/fleet/4runner-studio.jpg",
     facing: "left",
     scene: "crawl",
     trailAngle: 20,
@@ -131,7 +131,7 @@ export const fleet: Vehicle[] = [
     model: "tacoma",
     usage: 177670,
     unit: "miles",
-    image: "/fleet/tacoma-climb.jpg",
+    image: "/fleet/tacoma-studio.jpg",
     facing: "left",
     scene: "crawl",
     trailAngle: 25,
@@ -154,7 +154,7 @@ export const fleet: Vehicle[] = [
     model: "elantra",
     usage: 6700,
     unit: "miles",
-    image: "/fleet/elantra-black.jpg",
+    image: "/fleet/elantra-studio.jpg",
     facing: "left",
     scene: "street",
     trailAngle: 0,
@@ -176,7 +176,7 @@ export const fleet: Vehicle[] = [
     model: "mower",
     usage: 8.5,
     unit: "hours",
-    image: "/fleet/mower-cut.jpg",
+    image: "/fleet/mower-studio.jpg",
     facing: "left",
     scene: "yard",
     trailAngle: 0,
@@ -198,7 +198,7 @@ export const fleet: Vehicle[] = [
     model: "scooter",
     usage: 8.5,
     unit: "hours",
-    image: "/fleet/moped-lean.jpg",
+    image: "/fleet/moped-studio.jpg",
     facing: "right",
     scene: "corner",
     trailAngle: 0,
@@ -220,6 +220,16 @@ export function sceneLine(scene: Scene): string {
   return "On the obstacle";
 }
 
+export function lotFor(scene: Scene): string {
+  if (scene === "street") return "/lot/night.jpg";
+  if (scene === "yard" || scene === "corner") return "/lot/yard.jpg";
+  return "/lot/trail.jpg";
+}
+
+export function hasGlass(id: string): boolean {
+  return id === "4runner" || id === "tacoma" || id === "elantra";
+}
+
 export type Line = { x0: number; y0: number; x1: number; y1: number };
 
 export type Fit = {
@@ -232,18 +242,18 @@ export type Fit = {
 export function fitFor(id: string): Fit {
   if (id === "tacoma") {
     return {
-      rocker: { x0: 0.24, y0: 0.66, x1: 0.62, y1: 0.74 },
-      roof: { x0: 0.38, y0: 0.02, x1: 0.66, y1: 0.06 },
-      lamp: { x: 0.1, y: 0.32 },
-      bar: { x: 0.4, y: 0.08 },
+      rocker: { x0: 0.26, y0: 0.78, x1: 0.62, y1: 0.8 },
+      roof: { x0: 0.34, y0: 0.08, x1: 0.62, y1: 0.12 },
+      lamp: { x: 0.08, y: 0.4 },
+      bar: { x: 0.36, y: 0.05 },
     };
   }
   if (id === "elantra") {
     return {
-      rocker: { x0: 0.34, y0: 0.78, x1: 0.84, y1: 0.8 },
-      roof: { x0: 0.7, y0: 0.14, x1: 0.94, y1: 0.22 },
-      lamp: { x: 0.16, y: 0.48 },
-      bar: { x: 0.28, y: 0.34 },
+      rocker: { x0: 0.22, y0: 0.82, x1: 0.8, y1: 0.84 },
+      roof: { x0: 0.62, y0: 0.16, x1: 0.9, y1: 0.26 },
+      lamp: { x: 0.08, y: 0.48 },
+      bar: { x: 0.22, y: 0.34 },
     };
   }
   if (id === "mower") {
@@ -256,17 +266,17 @@ export function fitFor(id: string): Fit {
   }
   if (id === "moped") {
     return {
-      rocker: { x0: 0.62, y0: 0.55, x1: 0.9, y1: 0.7 },
-      roof: { x0: 0.18, y0: 0.34, x1: 0.42, y1: 0.4 },
-      lamp: { x: 0.9, y: 0.42 },
-      bar: { x: 0.78, y: 0.4 },
+      rocker: { x0: 0.18, y0: 0.62, x1: 0.48, y1: 0.74 },
+      roof: { x0: 0.58, y0: 0.34, x1: 0.82, y1: 0.4 },
+      lamp: { x: 0.82, y: 0.4 },
+      bar: { x: 0.72, y: 0.36 },
     };
   }
   return {
-    rocker: { x0: 0.26, y0: 0.64, x1: 0.62, y1: 0.73 },
-    roof: { x0: 0.4, y0: 0.02, x1: 0.78, y1: 0.12 },
-    lamp: { x: 0.1, y: 0.3 },
-    bar: { x: 0.4, y: 0.08 },
+    rocker: { x0: 0.27, y0: 0.78, x1: 0.68, y1: 0.81 },
+    roof: { x0: 0.32, y0: 0.06, x1: 0.7, y1: 0.11 },
+    lamp: { x: 0.07, y: 0.42 },
+    bar: { x: 0.32, y: 0.02 },
   };
 }
 
@@ -493,6 +503,32 @@ export const PARTS: Part[] = [
 
 export function partsFor(id: string): Part[] {
   return PARTS.filter((part) => part.vehicles.includes(id));
+}
+
+export function lookLine(vehicle: Vehicle, mods: Mods): string {
+  const bolts = boltLabels(vehicle.id);
+  const bits: string[] = [];
+  const paint = PAINTS.find((p) => p.id === mods.paint);
+  if (mods.paint !== "stock" && paint) bits.push(`${paint.label} paint`);
+  if (mods.tint === 0.45) bits.push("tint");
+  if (mods.tint === 0.75) bits.push("limo tint");
+  if (mods.stance === "lifted") bits.push("lifted");
+  if (mods.stance === "slammed") bits.push("slammed");
+  const wheel = WHEELS.find((w) => w.id === mods.wheels);
+  if (mods.wheels !== "stock" && wheel) bits.push(`${wheel.label.toLowerCase()} wheels`);
+  if (mods.lights) bits.push("light bar");
+  if (mods.rack) bits.push(mods.rackKind === "basket" ? "basket rack" : bolts.rack.toLowerCase());
+  if (mods.awning) bits.push("awning");
+  if (mods.bed) bits.push("bed extender");
+  if (mods.armor) {
+    const angle = mods.sliderAngle ? ` ${mods.sliderAngle}°` : "";
+    bits.push(`${bolts.armor.toLowerCase()}${angle}`);
+  }
+  if (mods.skid === "front") bits.push("front skid");
+  if (mods.skid === "full") bits.push("full skids");
+  if (mods.radio) bits.push("head unit");
+  if (mods.speakers) bits.push("speakers");
+  return bits.length ? bits.join(" · ") : "Stock";
 }
 
 export function formatUsage(value: number, unit: Unit): string {
