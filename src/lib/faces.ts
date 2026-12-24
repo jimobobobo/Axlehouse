@@ -1,0 +1,107 @@
+import { boltLabels, remain, serviceTone, type Mods, type Vehicle } from "@/lib/fleet";
+
+export type Face = "front" | "side" | "rear" | "top" | "bottom" | "cabin" | "engine" | "chassis";
+
+export const OUTSIDE: Face[] = ["front", "side", "rear", "top", "bottom"];
+export const INSIDE: Face[] = ["cabin", "engine", "chassis"];
+
+export const FACE_LABEL: Record<Face, string> = {
+  front: "Front",
+  side: "Side",
+  rear: "Back",
+  top: "Top",
+  bottom: "Bottom",
+  cabin: "Cabin",
+  engine: "Engine bay",
+  chassis: "Chassis",
+};
+
+export type Station = {
+  id: string;
+  label: string;
+  detail: string;
+  tone: "on" | "due" | "soon" | "stock";
+};
+
+function job(vehicle: Vehicle, done: Record<string, number>, usage: number, pattern: RegExp): Station["tone"] | null {
+  const service = vehicle.services.find((item) => pattern.test(item.name));
+  if (!service) return null;
+  const left = remain(service, usage, done[service.id]);
+  const tone = serviceTone(left, service.interval);
+  if (tone === "ok") return "stock";
+  return tone;
+}
+
+export function stations(vehicle: Vehicle, mods: Mods, done: Record<string, number>, usage: number, face: Face): Station[] {
+  const bolts = boltLabels(vehicle.id);
+  const rock =
+    !mods.armor
+      ? `Stock ${bolts.armor.toLowerCase()}`
+      : `${bolts.armor}${vehicle.id === "4runner" || vehicle.id === "tacoma" ? `, ${mods.sliderStyle}, ${mods.sliderAngle}°` : ""}`;
+  const roof = !mods.rack ? "Bare roof" : mods.rackKind === "basket" ? "Basket rack loaded" : "Cross bars loaded";
+  const skid =
+    mods.skid === "full"
+      ? "Full underbody: engine, trans, transfer case, fuel tank"
+      : mods.skid === "front"
+        ? "TRD front skid only"
+        : "No skid plate";
+
+  const list: Station[] = [];
+  const add = (id: string, label: string, detail: string, tone: Station["tone"]) => list.push({ id, label, detail, tone });
+
+  if (face === "front") {
+    add("lamps", "Lighting", mods.lights ? "Light bar loaded" : "Stock lamps", mods.lights ? "on" : "stock");
+    add("nose-skid", "Front skid", skid, mods.skid === "off" ? "stock" : "on");
+  }
+  if (face === "side") {
+    add("rocker", "Rocker", rock, mods.armor ? "on" : "stock");
+    add("stance", "Suspension", mods.stance === "stock" ? "Stock ride height" : mods.stance === "lifted" ? "Lifted" : "Slammed", mods.stance === "stock" ? "stock" : "on");
+    add("glass", "Glass", mods.tint === 0 ? "Clear" : mods.tint === 0.45 ? "Tint" : "Limo tint", mods.tint ? "on" : "stock");
+  }
+  if (face === "rear") {
+    if (vehicle.id === "tacoma") add("bed", "Bed", mods.bed ? "Bed extender loaded, about two feet" : "Stock tailgate", mods.bed ? "on" : "stock");
+    else if (vehicle.id === "elantra") add("wing", "Deck", mods.rack ? "Rear wing loaded" : "Stock deck", mods.rack ? "on" : "stock");
+    else add("tail", "Rear", mods.rack && vehicle.id === "moped" ? "Rear rack loaded" : "Stock rear", mods.rack && vehicle.id === "moped" ? "on" : "stock");
+  }
+  if (face === "top") {
+    add("roof", "Roof", roof, mods.rack ? "on" : "stock");
+    if (vehicle.id === "4runner" || vehicle.id === "tacoma") {
+      add("awning", "Awning", mods.awning ? "Awning loaded" : "No awning", mods.awning ? "on" : "stock");
+    }
+  }
+  if (face === "bottom") {
+    add("skids", "Skid plates", skid, mods.skid === "off" ? "stock" : "on");
+    add("wheels", "Wheels", mods.wheels === "stock" ? "Stock wheels" : `${mods.wheels} wheels`, mods.wheels === "stock" ? "stock" : "on");
+    add("under-susp", "Suspension", mods.stance === "lifted" ? "Lifted" : mods.stance === "slammed" ? "Lowered" : "Stock", mods.stance === "stock" ? "stock" : "on");
+  }
+  if (face === "cabin") {
+    add("radio", "Radio", mods.radio ? "Aftermarket head unit" : "Stock radio", mods.radio ? "on" : "stock");
+    add("speakers", "Speakers", mods.speakers ? "Upgraded speakers" : "Stock speakers", mods.speakers ? "on" : "stock");
+    const cabin = job(vehicle, done, usage, /cabin/i);
+    if (cabin) add("filter", "Cabin filter", cabin === "stock" ? "On schedule" : cabin === "due" ? "Due" : "Due soon", cabin);
+  }
+  if (face === "engine") {
+    for (const [id, pattern, label] of [
+      ["oil", /oil/i, "Oil"],
+      ["air", /air filter/i, "Air filter"],
+      ["cool", /coolant/i, "Coolant"],
+    ] as const) {
+      const tone = job(vehicle, done, usage, pattern);
+      if (!tone) continue;
+      add(id, label, tone === "stock" ? "On schedule" : tone === "due" ? "Due" : "Due soon", tone);
+    }
+  }
+  if (face === "chassis") {
+    for (const [id, pattern, label] of [
+      ["brake", /brake/i, "Brakes"],
+      ["tire", /tire/i, "Tires"],
+    ] as const) {
+      const tone = job(vehicle, done, usage, pattern);
+      if (!tone) continue;
+      add(id, label, tone === "stock" ? "On schedule" : tone === "due" ? "Due" : "Due soon", tone);
+    }
+    add("frame", "Frame", rock, mods.armor ? "on" : "stock");
+    add("shocks", "Shocks", mods.stance === "lifted" ? "Lifted suspension" : "Stock suspension", mods.stance === "lifted" ? "on" : "stock");
+  }
+  return list;
+}

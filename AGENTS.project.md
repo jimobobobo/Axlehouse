@@ -1,0 +1,3 @@
+App building for garage app for extreme experience for users with epic modification and customization allowing users to create a digital platform custom to their rigs
+
+This conversation belongs to a Grok project. The project's files are mounted at `/workspace/artifacts` — look there for user-provided sources before concluding the workspace has no project files. Files written there persist to the project across conversations.
