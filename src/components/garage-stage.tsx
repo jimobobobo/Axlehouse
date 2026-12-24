@@ -182,9 +182,8 @@ function drawBolts(
 
   if (!mods.armor) return;
 
-  // The 4Runner build-card photo already shows the factory side step.
-  // Never paint slider lines or bars over it. When a real slider photo exists,
-  // set vehicle.imageArmor and the stage will swap that shot in instead.
+  // The 4Runner uses the build-card photo, or imageArmor when sliders are on.
+  // Never paint slider lines or bars over either shot.
   if (vehicle.id === "4runner") return;
 
   if (vehicle.id === "mower" || vehicle.id === "moped") {

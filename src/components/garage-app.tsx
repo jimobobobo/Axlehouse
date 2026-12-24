@@ -745,11 +745,7 @@ function AccessoriesPanel({
               <p className="text-xs text-mute">0° is the Toyota step. Trail tuck is {vehicle.trailAngle}° on this truck.</p>
             </>
           ) : (
-            <p className="text-sm text-mute">
-              {vehicle.id === "4runner"
-                ? "Turn rock sliders on to set the style and angle. The 4Runner stays on the build-card photo until a slider photo is added."
-                : "Turn rock sliders on to set the style and angle. The preview above updates with the truck."}
-            </p>
+            <p className="text-sm text-mute">Turn rock sliders on to set the style and angle. The preview above updates with the truck.</p>
           )}
         </div>
       ) : null}
