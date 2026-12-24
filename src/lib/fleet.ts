@@ -20,6 +20,12 @@ export type Vehicle = {
   usage: number;
   unit: Unit;
   image: string;
+  /**
+   * Optional photo used when rock sliders are on. Leave unset until a real
+   * slider photo exists. The 4Runner stage then keeps `image` and never draws
+   * slider lines or bars over the build-card shot.
+   */
+  imageArmor?: string;
   facing: Facing;
   scene: Scene;
   trailAngle: number;
@@ -109,6 +115,7 @@ export const fleet: Vehicle[] = [
     usage: 36500,
     unit: "miles",
     image: "/fleet/4runner-build.png",
+    // Swap in a real rock-slider photo later via imageArmor. Do not draw sliders on this truck.
     facing: "left",
     scene: "crawl",
     trailAngle: 20,
@@ -263,11 +270,16 @@ export function fitFor(id: string): Fit {
     };
   }
   return {
-    rocker: { x0: 0.25, y0: 0.585, x1: 0.63, y1: 0.668 },
+    rocker: { x0: 0.26, y0: 0.64, x1: 0.62, y1: 0.73 },
     roof: { x0: 0.4, y0: 0.02, x1: 0.78, y1: 0.12 },
     lamp: { x: 0.1, y: 0.3 },
     bar: { x: 0.4, y: 0.08 },
   };
+}
+
+export function vehiclePhoto(vehicle: Vehicle, mods: Mods): string {
+  if (mods.armor && vehicle.imageArmor) return vehicle.imageArmor;
+  return vehicle.image;
 }
 
 export function boltLabels(id: string): { rack: string; armor: string } {
