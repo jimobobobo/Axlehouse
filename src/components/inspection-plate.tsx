@@ -1,5 +1,6 @@
 import { FACE_LABEL, stations, type Face, type Station } from "@/lib/faces";
 import type { Mods, Vehicle } from "@/lib/fleet";
+import { viewPhoto } from "@/lib/view-photos";
 
 function toneClass(tone: Station["tone"]): string {
   if (tone === "on") return "text-brass";
@@ -88,9 +89,29 @@ export function InspectionPlate({
 }) {
   const kind = vehicle.id === "elantra" ? "car" : vehicle.id === "4runner" || vehicle.id === "tacoma" ? "truck" : "other";
   const items = stations(vehicle, mods, done, usage, face);
+  const photo = viewPhoto(vehicle.id, face);
+  const label = `${FACE_LABEL[face]} of the ${vehicle.short}`;
+
+  if (photo) {
+    return (
+      <div className="relative h-full overflow-hidden bg-black">
+        <img src={photo} alt={label} className="h-full w-full object-cover" />
+        <ul className="absolute inset-x-0 bottom-0 space-y-1 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-3 pt-10 pb-2">
+          <li className="font-label text-[10px] tracking-[0.22em] text-brass uppercase">{FACE_LABEL[face]}</li>
+          {items.map((item) => (
+            <li key={item.id} className="flex items-baseline justify-between gap-3">
+              <p className={"text-xs " + toneClass(item.tone)}>{item.label}</p>
+              <p className="truncate text-right text-[11px] text-white/80">{item.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <div className="grid h-full grid-cols-1 overflow-hidden bg-black/35 sm:grid-cols-[1.3fr_0.9fr]">
-      <svg viewBox="0 0 640 360" className="h-full min-h-40 w-full" role="img" aria-label={`${FACE_LABEL[face]} of the ${vehicle.short}`}>
+      <svg viewBox="0 0 640 360" className="h-full min-h-40 w-full" role="img" aria-label={label}>
         <Shape face={face} kind={kind} />
       </svg>
       <ul className="space-y-2 overflow-auto px-4 py-4">
