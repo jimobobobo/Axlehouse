@@ -29,6 +29,16 @@ export const ICE_LOT: WeatherNow = {
   live: false,
 };
 
+export const SHOWCASE_LOT: WeatherNow = {
+  kind: "clear",
+  label: "Golden hour",
+  tempF: null,
+  windMph: null,
+  place: "Showcase lot",
+  isDay: true,
+  live: false,
+};
+
 type Current = {
   temperature_2m: number;
   weather_code: number;

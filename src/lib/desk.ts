@@ -82,6 +82,6 @@ export const DESK_PROJECTS: DeskProject[] = [
     id: "name",
     group: "Open",
     title: "Garage name",
-    note: "Still Axlehouse. The brief is a garage for outlanders and sports-car people. The name is not set.",
+    note: "Axlehouse is the night garage. Build the rig, then share the card with family and friends.",
   },
 ];
