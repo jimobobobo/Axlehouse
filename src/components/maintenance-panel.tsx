@@ -1,5 +1,8 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Pencil, Trash2, Wrench } from "lucide-react";
+import { LinkedDocuments, VehicleDocuments } from "@/components/vehicle-documents";
+import { logDocuments, serviceDocuments } from "@/lib/documents";
+import { useVehicleDocuments } from "@/lib/use-vehicle-documents";
 import {
   activeInterval,
   formatUsage,
@@ -77,6 +80,9 @@ export function MaintenancePanel({
   const [error, setError] = useState("");
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const unitLabel = vehicle.unit === "hours" ? "Hours" : "Mileage";
+  const { documents, loadError, save: saveDocument, remove: removeDocument, unlinkLog } = useVehicleDocuments();
+  const [openDocumentId, setOpenDocumentId] = useState<string | null>(null);
+  const clearOpenDocument = useCallback(() => setOpenDocumentId(null), []);
 
   useEffect(() => {
     setDraft(emptyDraft(usage));
@@ -84,6 +90,7 @@ export function MaintenancePanel({
     setFormOpen(false);
     setError("");
     setPendingDelete(null);
+    setOpenDocumentId(null);
   }, [vehicle.id]);
 
   useEffect(() => {
@@ -277,6 +284,7 @@ export function MaintenancePanel({
                       {log.cost !== null ? ` · ${formatCost(log.cost)}` : ""}
                     </p>
                     {log.notes ? <p className="mt-1 text-xs text-mute">{log.notes}</p> : null}
+                    <LinkedDocuments documents={logDocuments(documents, vehicle.id, log.id)} onOpen={setOpenDocumentId} />
                   </div>
                 </div>
                 {pendingDelete === log.id ? (
@@ -285,6 +293,7 @@ export function MaintenancePanel({
                       type="button"
                       onClick={() => {
                         onDelete(log.id);
+                        void unlinkLog(log.id);
                         setPendingDelete(null);
                         if (editingId === log.id) closeForm();
                       }}
@@ -313,6 +322,22 @@ export function MaintenancePanel({
           </ul>
         )}
       </div>
+
+      <VehicleDocuments
+        vehicle={vehicle}
+        logs={logs}
+        documents={documents}
+        loadError={loadError}
+        accent={accent}
+        onSave={saveDocument}
+        onDelete={removeDocument}
+        onApplyLogCost={(logId, cost) => {
+          const log = logs.find((item) => item.id === logId);
+          if (log && log.cost !== cost) onSave({ ...log, cost });
+        }}
+        openId={openDocumentId}
+        onOpenHandled={clearOpenDocument}
+      />
 
       <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
         <p className="mb-2 font-label text-sm tracking-[0.18em] text-white uppercase">Manufacturer schedule</p>
@@ -357,6 +382,7 @@ export function MaintenancePanel({
                         No log yet for this item. Last reading on file is {formatUsage(last, vehicle.unit)}.
                       </p>
                     )}
+                    <LinkedDocuments documents={serviceDocuments(documents, vehicle.id, service.id)} onOpen={setOpenDocumentId} />
                   </div>
                 </div>
                 <div className="mt-3 flex gap-2">
