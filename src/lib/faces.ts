@@ -1,4 +1,4 @@
-import { activeInterval, boltLabels, lastReading, remain, serviceTone, type Mods, type Vehicle } from "@/lib/fleet";
+import { boltLabels, itemStatus, type Mods, type Vehicle } from "@/lib/fleet";
 
 export type Face = "front" | "side" | "rear" | "top" | "bottom" | "cabin" | "engine" | "chassis";
 
@@ -23,17 +23,30 @@ export type Station = {
   tone: "on" | "due" | "soon" | "stock";
 };
 
-function job(vehicle: Vehicle, done: Record<string, number>, usage: number, pattern: RegExp): Station["tone"] | null {
+function job(
+  vehicle: Vehicle,
+  done: Record<string, number>,
+  usage: number,
+  pattern: RegExp,
+  lastDates: Record<string, string> = {},
+  asOf = new Date(),
+): Station["tone"] | null {
   const service = vehicle.services.find((item) => pattern.test(item.name));
   if (!service) return null;
-  const last = lastReading(service, done[service.id]);
-  const left = remain(service, usage, last);
-  const tone = serviceTone(left, activeInterval(service, last));
+  const tone = itemStatus(service, usage, done[service.id], lastDates[service.id], asOf).tone;
   if (tone === "ok") return "stock";
   return tone;
 }
 
-export function stations(vehicle: Vehicle, mods: Mods, done: Record<string, number>, usage: number, face: Face): Station[] {
+export function stations(
+  vehicle: Vehicle,
+  mods: Mods,
+  done: Record<string, number>,
+  usage: number,
+  face: Face,
+  lastDates: Record<string, string> = {},
+  asOf = new Date(),
+): Station[] {
   const bolts = boltLabels(vehicle.id);
   const rock =
     !mods.armor
@@ -78,26 +91,26 @@ export function stations(vehicle: Vehicle, mods: Mods, done: Record<string, numb
   if (face === "cabin") {
     add("radio", "Radio", mods.radio ? "Aftermarket head unit" : "Stock radio", mods.radio ? "on" : "stock");
     add("speakers", "Speakers", mods.speakers ? "Upgraded speakers" : "Stock speakers", mods.speakers ? "on" : "stock");
-    const cabin = job(vehicle, done, usage, /cabin/i);
+    const cabin = job(vehicle, done, usage, /cabin/i, lastDates, asOf);
     if (cabin) add("filter", "Cabin filter", cabin === "stock" ? "On schedule" : cabin === "due" ? "Due" : "Due soon", cabin);
   }
   if (face === "engine") {
     for (const [id, pattern, label] of [
-      ["oil", /oil/i, "Oil"],
-      ["air", /air filter/i, "Air filter"],
+      ["oil", /oil change/i, "Oil"],
+      ["air", /^(engine )?air filter$/i, "Air filter"],
       ["cool", /coolant/i, "Coolant"],
     ] as const) {
-      const tone = job(vehicle, done, usage, pattern);
+      const tone = job(vehicle, done, usage, pattern, lastDates, asOf);
       if (!tone) continue;
       add(id, label, tone === "stock" ? "On schedule" : tone === "due" ? "Due" : "Due soon", tone);
     }
   }
   if (face === "chassis") {
     for (const [id, pattern, label] of [
-      ["brake", /brake/i, "Brakes"],
+      ["brake", /brake pads|brake inspection/i, "Brakes"],
       ["tire", /tire/i, "Tires"],
     ] as const) {
-      const tone = job(vehicle, done, usage, pattern);
+      const tone = job(vehicle, done, usage, pattern, lastDates, asOf);
       if (!tone) continue;
       add(id, label, tone === "stock" ? "On schedule" : tone === "due" ? "Due" : "Due soon", tone);
     }
