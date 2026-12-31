@@ -37,6 +37,8 @@ export type Stance = "slammed" | "stock" | "lifted";
 export type RackKind = "crossbars" | "basket";
 
 export type Skid = "off" | "front" | "full";
+export type TireId = "stock" | "baja-boss" | "wildpeak";
+export type GrilleId = "stock" | "trd-pro";
 
 export type Mods = {
   paint: PaintId;
@@ -52,6 +54,8 @@ export type Mods = {
   bed: boolean;
   awning: boolean;
   skid: Skid;
+  tires: TireId;
+  grille: GrilleId;
   radio: boolean;
   speakers: boolean;
 };
@@ -70,9 +74,39 @@ export const DEFAULT_MODS: Mods = {
   bed: false,
   awning: false,
   skid: "off",
+  tires: "stock",
+  grille: "stock",
   radio: false,
   speakers: false,
 };
+
+export const TIRES: { id: TireId; label: string; vehicles: string[] }[] = [
+  { id: "stock", label: "Stock tires", vehicles: ["4runner", "tacoma"] },
+  { id: "baja-boss", label: "Mickey Thompson Baja Boss", vehicles: ["tacoma"] },
+  { id: "wildpeak", label: "Falken Wildpeak A/T4W", vehicles: ["4runner"] },
+];
+
+export const GRILLES: { id: GrilleId; label: string }[] = [
+  { id: "stock", label: "Stock grille" },
+  { id: "trd-pro", label: "TRD Pro grille" },
+];
+
+export function startingMods(vehicleId: string): Mods {
+  if (vehicleId === "tacoma") {
+    return {
+      ...DEFAULT_MODS,
+      armor: true,
+      sliderStyle: "step",
+      sliderAngle: 0,
+      tires: "baja-boss",
+      grille: "trd-pro",
+    };
+  }
+  if (vehicleId === "4runner") {
+    return { ...DEFAULT_MODS, skid: "front", tires: "wildpeak" };
+  }
+  return { ...DEFAULT_MODS };
+}
 
 export const SLIDER_STYLES: { id: SliderStyle; label: string }[] = [
   { id: "tube", label: "Tube" },
@@ -331,13 +365,23 @@ export const PARTS: Part[] = [
   },
   {
     id: "boards",
-    vehicles: ["4runner", "tacoma"],
+    vehicles: ["4runner"],
     source: "Toyota form",
     label: "Running boards",
-    detail: "4Runner running boards, or Tacoma cast-aluminum boards.",
+    detail: "4Runner running boards.",
     isOn: (mods) => mods.armor && mods.sliderStyle === "step" && mods.sliderAngle === 0,
     on: { armor: true, sliderStyle: "step", sliderAngle: 0 },
     off: { armor: false },
+  },
+  {
+    id: "cali-raised",
+    vehicles: ["tacoma"],
+    source: "Overland",
+    label: "Cali Raised step rock sliders",
+    detail: "Cali Raised step rock sliders on the 2016 Tacoma.",
+    isOn: (mods) => mods.armor && mods.sliderStyle === "step" && mods.sliderAngle === 0,
+    on: { armor: true, sliderStyle: "step", sliderAngle: 0 },
+    off: { armor: false, sliderAngle: 0 },
   },
   {
     id: "tube-steps",
@@ -453,7 +497,7 @@ export const PARTS: Part[] = [
     id: "trd-skid",
     vehicles: ["4runner"],
     source: "Toyota form",
-    label: "TRD skid",
+    label: "TRD front skid plate",
     detail: "TRD-stamped aluminum front skid from the 2023 order sheet.",
     isOn: (mods) => mods.skid === "front",
     on: { skid: "front" },

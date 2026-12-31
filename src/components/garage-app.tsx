@@ -18,10 +18,12 @@ import {
 } from "lucide-react";
 import { GarageStage } from "@/components/garage-stage";
 import { InspectionPlate } from "@/components/inspection-plate";
+import { ShareBuild } from "@/components/share-build";
 import { FACE_LABEL, INSIDE, OUTSIDE, type Face } from "@/lib/faces";
 import {
-  DEFAULT_MODS,
+  GRILLES,
   PAINTS,
+  TIRES,
   WHEELS,
   boltLabels,
   fleet,
@@ -31,6 +33,7 @@ import {
   partsFor,
   remain,
   serviceTone,
+  startingMods,
   type Mods,
   type PartSource,
   type Stance,
@@ -79,9 +82,17 @@ function lookLine(vehicle: Vehicle, mods: Mods): string {
   if (mods.awning) bits.push("awning");
   if (mods.bed) bits.push("bed extender");
   if (mods.armor) {
-    const angle = mods.sliderAngle ? ` ${mods.sliderAngle}°` : "";
-    bits.push(`${bolts.armor.toLowerCase()}${angle}`);
+    if (vehicle.id === "tacoma" && mods.sliderStyle === "step") bits.push("Cali Raised step rock sliders");
+    else {
+      const angle = mods.sliderAngle ? ` ${mods.sliderAngle}°` : "";
+      bits.push(`${bolts.armor.toLowerCase()}${angle}`);
+    }
   }
+  if (mods.skid === "front") bits.push("TRD front skid plate");
+  if (mods.skid === "full") bits.push("underbody skids");
+  if (mods.tires === "baja-boss") bits.push("Mickey Thompson Baja Boss tires");
+  if (mods.tires === "wildpeak") bits.push("Falken Wildpeak A/T4W tires");
+  if (mods.grille === "trd-pro") bits.push("TRD Pro grille");
   return bits.length ? bits.join(" · ") : "Stock, nothing bolted on";
 }
 
@@ -158,7 +169,7 @@ export function GarageApp() {
   const vehicle = fleet.find((v) => v.id === vehicleId) ?? fleet[0]!;
   const usage = usageById[vehicle.id] ?? vehicle.usage;
   const live = { ...vehicle, usage };
-  const mods = { ...DEFAULT_MODS, ...(modsById[vehicle.id] ?? {}) };
+  const mods = { ...startingMods(vehicle.id), ...(modsById[vehicle.id] ?? {}) };
   const bolts = boltLabels(vehicle.id);
   const score = healthScore(live, done);
   const street = vehicle.scene === "street";
@@ -186,7 +197,16 @@ export function GarageApp() {
       saved = null;
     }
     if (saved?.vehicleId && fleet.some((v) => v.id === saved.vehicleId)) setVehicleId(saved.vehicleId);
-    if (saved?.mods) setModsById(saved.mods);
+    if (saved?.mods) {
+      const migrated: Record<string, Mods> = { ...saved.mods };
+      for (const rig of fleet) {
+        const current = migrated[rig.id];
+        if (current && (current.tires == null || current.grille == null)) {
+          migrated[rig.id] = rig.id === "tacoma" || rig.id === "4runner" ? startingMods(rig.id) : { ...startingMods(rig.id), ...current };
+        }
+      }
+      setModsById(migrated);
+    }
     if (saved?.done) setDone(saved.done);
     if (saved?.usage) setUsageById(saved.usage);
     setReady(true);
@@ -230,7 +250,7 @@ export function GarageApp() {
   function patch(partial: Partial<Mods>) {
     setModsById((current) => ({
       ...current,
-      [vehicle.id]: { ...DEFAULT_MODS, ...(current[vehicle.id] ?? {}), ...partial },
+      [vehicle.id]: { ...startingMods(vehicle.id), ...(current[vehicle.id] ?? {}), ...partial },
     }));
   }
 
@@ -388,6 +408,7 @@ export function GarageApp() {
               {lookLine(vehicle, mods) !== "Stock, nothing bolted on" ? (
                 <p className="mt-2 text-xs text-mute">{lookLine(vehicle, mods)}</p>
               ) : null}
+              <ShareBuild vehicle={live} mods={mods} done={done} />
             </section>
 
             <section className="space-y-4">
@@ -479,7 +500,7 @@ export function GarageApp() {
             bolts={bolts}
             accent={accent}
             patch={patch}
-            onReset={() => setModsById((current) => ({ ...current, [vehicle.id]: DEFAULT_MODS }))}
+            onReset={() => setModsById((current) => ({ ...current, [vehicle.id]: startingMods(vehicle.id) }))}
           />
         ) : null}
 
@@ -726,6 +747,24 @@ function AccessoriesPanel({
           </Chip>
         ))}
       </ModRow>
+      {TIRES.some((tire) => tire.vehicles.includes(vehicle.id)) ? (
+        <ModRow label="Tires">
+          {TIRES.filter((tire) => tire.vehicles.includes(vehicle.id)).map((tire) => (
+            <Chip key={tire.id} pressed={mods.tires === tire.id} onClick={() => patch({ tires: tire.id })}>
+              {tire.label}
+            </Chip>
+          ))}
+        </ModRow>
+      ) : null}
+      {vehicle.id === "tacoma" ? (
+        <ModRow label="Grille">
+          {GRILLES.map((grille) => (
+            <Chip key={grille.id} pressed={mods.grille === grille.id} onClick={() => patch({ grille: grille.id })}>
+              {grille.label}
+            </Chip>
+          ))}
+        </ModRow>
+      ) : null}
       <ModRow label="Bolt-ons">
         {partsFor(vehicle.id).length === 0 ? (
           <>
