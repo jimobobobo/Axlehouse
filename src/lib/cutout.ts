@@ -10,6 +10,13 @@ function isKey(r: number, g: number, b: number): boolean {
   return pure || shadow || hot;
 }
 
+function alreadyCutOut(data: Uint8ClampedArray): boolean {
+  for (let i = 3; i < data.length; i += 16) {
+    if ((data[i] ?? 255) < 250) return true;
+  }
+  return false;
+}
+
 export function cutoutFrom(img: HTMLImageElement): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = img.naturalWidth;
@@ -19,6 +26,7 @@ export function cutoutFrom(img: HTMLImageElement): HTMLCanvasElement {
   ctx.drawImage(img, 0, 0);
   const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const d = image.data;
+  if (alreadyCutOut(d)) return canvas;
   for (let i = 0; i < d.length; i += 4) {
     const r = d[i] ?? 0;
     const g = d[i + 1] ?? 0;

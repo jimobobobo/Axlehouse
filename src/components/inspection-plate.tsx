@@ -9,24 +9,24 @@ function toneClass(tone: Station["tone"]): string {
 }
 
 function Shape({ face, kind }: { face: Face; kind: "truck" | "car" | "other" }) {
-  const stroke = "#8a8474";
-  const body = kind === "truck" ? "#2a312c" : kind === "car" ? "#24282c" : "#2c3228";
+  const stroke = "#e0b15a";
+  const body = kind === "truck" ? "#2a2420" : kind === "car" ? "#1c1c20" : "#242820";
   if (face === "top") {
     return (
       <g>
         <rect x="150" y="70" width="340" height="180" rx="36" fill={body} stroke={stroke} />
-        <rect x="230" y="110" width="180" height="90" rx="8" fill="#121614" stroke={stroke} />
+        <rect x="230" y="110" width="180" height="90" rx="8" fill="#12100e" stroke={stroke} />
       </g>
     );
   }
   if (face === "bottom") {
     return (
       <g>
-        <rect x="170" y="60" width="28" height="240" rx="8" fill="#1c221e" stroke={stroke} />
-        <rect x="442" y="60" width="28" height="240" rx="8" fill="#1c221e" stroke={stroke} />
-        <rect x="210" y="90" width="220" height="50" rx="6" fill="#121614" stroke={stroke} />
-        <rect x="210" y="155" width="220" height="40" rx="6" fill="#121614" stroke={stroke} />
-        <rect x="210" y="210" width="220" height="50" rx="6" fill="#121614" stroke={stroke} />
+        <rect x="170" y="60" width="28" height="240" rx="8" fill="#1c1814" stroke={stroke} />
+        <rect x="442" y="60" width="28" height="240" rx="8" fill="#1c1814" stroke={stroke} />
+        <rect x="210" y="90" width="220" height="50" rx="6" fill="#12100e" stroke={stroke} />
+        <rect x="210" y="155" width="220" height="40" rx="6" fill="#12100e" stroke={stroke} />
+        <rect x="210" y="210" width="220" height="50" rx="6" fill="#12100e" stroke={stroke} />
       </g>
     );
   }
@@ -34,9 +34,9 @@ function Shape({ face, kind }: { face: Face; kind: "truck" | "car" | "other" }) 
     return (
       <g>
         <rect x="80" y="70" width="480" height="200" rx="16" fill={body} stroke={stroke} />
-        <rect x="230" y="100" width="180" height="70" rx="8" fill="#0e1210" stroke={stroke} />
-        <circle cx="160" cy="200" r="22" fill="#121614" stroke={stroke} />
-        <circle cx="480" cy="200" r="22" fill="#121614" stroke={stroke} />
+        <rect x="230" y="100" width="180" height="70" rx="8" fill="#0e0c0a" stroke={stroke} />
+        <circle cx="160" cy="200" r="22" fill="#12100e" stroke={stroke} />
+        <circle cx="480" cy="200" r="22" fill="#12100e" stroke={stroke} />
       </g>
     );
   }
@@ -44,19 +44,19 @@ function Shape({ face, kind }: { face: Face; kind: "truck" | "car" | "other" }) 
     return (
       <g>
         <rect x="90" y="50" width="460" height="250" rx="18" fill={body} stroke={stroke} />
-        <rect x="160" y="110" width="140" height="90" rx="10" fill="#121614" stroke={stroke} />
-        <circle cx="420" cy="150" r="36" fill="#121614" stroke={stroke} />
-        <rect x="200" y="230" width="240" height="28" rx="6" fill="#121614" stroke={stroke} />
+        <rect x="160" y="110" width="140" height="90" rx="10" fill="#12100e" stroke={stroke} />
+        <circle cx="420" cy="150" r="36" fill="#12100e" stroke={stroke} />
+        <rect x="200" y="230" width="240" height="28" rx="6" fill="#12100e" stroke={stroke} />
       </g>
     );
   }
   if (face === "chassis") {
     return (
       <g>
-        <rect x="120" y="80" width="400" height="16" rx="6" fill="#1c221e" stroke={stroke} />
-        <rect x="120" y="250" width="400" height="16" rx="6" fill="#1c221e" stroke={stroke} />
-        <rect x="150" y="96" width="14" height="154" fill="#1c221e" stroke={stroke} />
-        <rect x="470" y="96" width="14" height="154" fill="#1c221e" stroke={stroke} />
+        <rect x="120" y="80" width="400" height="16" rx="6" fill="#1c1814" stroke={stroke} />
+        <rect x="120" y="250" width="400" height="16" rx="6" fill="#1c1814" stroke={stroke} />
+        <rect x="150" y="96" width="14" height="154" fill="#1c1814" stroke={stroke} />
+        <rect x="470" y="96" width="14" height="154" fill="#1c1814" stroke={stroke} />
         <circle cx="180" cy="170" r="28" fill="none" stroke={stroke} />
         <circle cx="450" cy="170" r="28" fill="none" stroke={stroke} />
       </g>
@@ -66,9 +66,9 @@ function Shape({ face, kind }: { face: Face; kind: "truck" | "car" | "other" }) 
   return (
     <g>
       <rect x="120" y="90" width="400" height="150" rx={kind === "car" ? 28 : 16} fill={body} stroke={stroke} />
-      <path d={nose ? "M180 90 L250 40 H390 L460 90" : "M180 90 H460 L400 40 H240 Z"} fill="#121614" stroke={stroke} />
-      <circle cx="190" cy="250" r="32" fill="#121614" stroke={stroke} />
-      <circle cx="450" cy="250" r="32" fill="#121614" stroke={stroke} />
+      <path d={nose ? "M180 90 L250 40 H390 L460 90" : "M180 90 H460 L400 40 H240 Z"} fill="#12100e" stroke={stroke} />
+      <circle cx="190" cy="250" r="32" fill="#12100e" stroke={stroke} />
+      <circle cx="450" cy="250" r="32" fill="#12100e" stroke={stroke} />
     </g>
   );
 }
@@ -89,12 +89,12 @@ export function InspectionPlate({
   const kind = vehicle.id === "elantra" ? "car" : vehicle.id === "4runner" || vehicle.id === "tacoma" ? "truck" : "other";
   const items = stations(vehicle, mods, done, usage, face);
   return (
-    <div className="grid h-80 grid-cols-1 bg-[#101412] sm:h-96 sm:grid-cols-[1.3fr_0.9fr]">
-      <svg viewBox="0 0 640 360" className="h-full w-full" role="img" aria-label={`${FACE_LABEL[face]} of the ${vehicle.short}`}>
+    <div className="grid h-full grid-cols-1 overflow-hidden bg-black/35 sm:grid-cols-[1.3fr_0.9fr]">
+      <svg viewBox="0 0 640 360" className="h-full min-h-40 w-full" role="img" aria-label={`${FACE_LABEL[face]} of the ${vehicle.short}`}>
         <Shape face={face} kind={kind} />
       </svg>
       <ul className="space-y-2 overflow-auto px-4 py-4">
-        <li className="text-xs tracking-wide text-mute">{FACE_LABEL[face]}</li>
+        <li className="font-label text-xs tracking-[0.22em] text-brass uppercase">{FACE_LABEL[face]}</li>
         {items.map((item) => (
           <li key={item.id}>
             <p className={"text-sm " + toneClass(item.tone)}>{item.label}</p>
