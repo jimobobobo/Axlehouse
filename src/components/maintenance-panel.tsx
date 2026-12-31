@@ -1,5 +1,8 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Pencil, Trash2, Wrench } from "lucide-react";
+import { LinkedDocuments, VehicleDocuments } from "@/components/vehicle-documents";
+import { logDocuments, serviceDocuments } from "@/lib/documents";
+import { useVehicleDocuments } from "@/lib/use-vehicle-documents";
 import {
   formatUsage,
   itemStatus,
@@ -94,6 +97,9 @@ export function MaintenancePanel({
   const [selectedId, setSelectedId] = useState(vehicle.services[0]?.id ?? "");
   const unitLabel = vehicle.unit === "hours" ? "Hours" : "Mileage";
   const selected = vehicle.services.find((item) => item.id === selectedId) ?? vehicle.services[0];
+  const { documents, loadError, save: saveDocument, remove: removeDocument, unlinkLog } = useVehicleDocuments();
+  const [openDocumentId, setOpenDocumentId] = useState<string | null>(null);
+  const clearOpenDocument = useCallback(() => setOpenDocumentId(null), []);
 
   useEffect(() => {
     setDraft(emptyDraft(usage));
@@ -102,6 +108,7 @@ export function MaintenancePanel({
     setError("");
     setPendingDelete(null);
     setSelectedId(vehicle.services[0]?.id ?? "");
+    setOpenDocumentId(null);
     // Reset the panel when the selected vehicle changes. Usage is read at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [vehicle.id]);
@@ -299,6 +306,7 @@ export function MaintenancePanel({
             ) : (
               <p className="mt-1 text-xs text-mute">No dated log yet. Last reading on file is {formatUsage(selectedStatus.last, vehicle.unit)}.</p>
             )}
+            <LinkedDocuments documents={serviceDocuments(documents, vehicle.id, selected.id)} onOpen={setOpenDocumentId} />
           </div>
         ) : null}
       </div>
@@ -436,6 +444,7 @@ export function MaintenancePanel({
                       {log.cost !== null ? ` · ${formatCost(log.cost)}` : ""}
                     </p>
                     {log.notes ? <p className="mt-1 text-xs text-mute">{log.notes}</p> : null}
+                    <LinkedDocuments documents={logDocuments(documents, vehicle.id, log.id)} onOpen={setOpenDocumentId} />
                   </div>
                 </div>
                 {pendingDelete === log.id ? (
@@ -444,6 +453,7 @@ export function MaintenancePanel({
                       type="button"
                       onClick={() => {
                         onDelete(log.id);
+                        void unlinkLog(log.id);
                         setPendingDelete(null);
                         if (editingId === log.id) closeForm();
                       }}
@@ -472,6 +482,22 @@ export function MaintenancePanel({
           </ul>
         )}
       </div>
+
+      <VehicleDocuments
+        vehicle={vehicle}
+        logs={logs}
+        documents={documents}
+        loadError={loadError}
+        accent={accent}
+        onSave={saveDocument}
+        onDelete={removeDocument}
+        onApplyLogCost={(logId, cost) => {
+          const log = logs.find((item) => item.id === logId);
+          if (log && log.cost !== cost) onSave({ ...log, cost });
+        }}
+        openId={openDocumentId}
+        onOpenHandled={clearOpenDocument}
+      />
 
       <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
         <p className="mb-3 font-label text-sm tracking-[0.18em] text-white uppercase">Care</p>
