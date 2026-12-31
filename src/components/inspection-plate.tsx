@@ -80,15 +80,19 @@ export function InspectionPlate({
   done,
   usage,
   face,
+  lastDates = {},
+  asOf,
 }: {
   vehicle: Vehicle;
   mods: Mods;
   done: Record<string, number>;
   usage: number;
   face: Face;
+  lastDates?: Record<string, string>;
+  asOf?: Date;
 }) {
   const kind = vehicle.id === "elantra" ? "car" : vehicle.id === "4runner" || vehicle.id === "tacoma" ? "truck" : "other";
-  const items = stations(vehicle, mods, done, usage, face);
+  const items = stations(vehicle, mods, done, usage, face, lastDates, asOf);
   const photo = viewPhoto(vehicle.id, face);
   const label = `${FACE_LABEL[face]} of the ${vehicle.short}`;
 

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   Bell,
   Cloud,
@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { GarageStage } from "@/components/garage-stage";
 import { InspectionPlate } from "@/components/inspection-plate";
+import { MaintenancePanel } from "@/components/maintenance-panel";
 import { ShareBuild } from "@/components/share-build";
 import { FACE_LABEL, INSIDE, OUTSIDE, type Face } from "@/lib/faces";
 import {
@@ -27,20 +28,32 @@ import {
   TIRES,
   WHEELS,
   boltLabels,
+  dueCountFor,
   fleet,
   formatUsage,
   healthScore,
+  itemStatus,
   partApply,
   partsFor,
-  remain,
-  serviceTone,
   startingMods,
+  type ItemStatus,
   type Mods,
   type PartSource,
   type Stance,
   type Vehicle,
 } from "@/lib/fleet";
 import { DESK_GROUPS, DESK_PROJECTS, type DeskProject } from "@/lib/desk";
+import {
+  formatLogDate,
+  lastDateByVehicle,
+  lastDateMap,
+  lastDoneByVehicle,
+  lastDoneMap,
+  latestLogForService,
+  parseLogs,
+  todayIso,
+  type MaintenanceLog,
+} from "@/lib/logs";
 import { ICE_LOT, fetchWeather, placeLabel, searchPlaces, type PlaceHit, type WeatherNow } from "@/lib/weather";
 
 const STORE_KEY = "axlehouse-lot";
@@ -50,6 +63,7 @@ type Saved = {
   mods: Record<string, Mods>;
   done: Record<string, number>;
   usage: Record<string, number>;
+  logs: MaintenanceLog[];
   place: { name: string; lat: number; lon: number } | null;
 };
 
@@ -120,16 +134,23 @@ function conditionCopy(score: number): { label: string; note: string } {
   return { label: "Needs attention", note: "One or more items are due now." };
 }
 
-function dueCopy(left: number, unit: Vehicle["unit"], tone: "due" | "soon" | "ok"): string {
-  const amount = Math.abs(Math.round(left)).toLocaleString();
+function dueCopy(status: ItemStatus, unit: Vehicle["unit"]): string {
+  if (status.complete) return "Complete";
+  const amount = Math.abs(Math.round(status.milesLeft)).toLocaleString();
   const suffix = unit === "hours" ? "hr" : "miles";
-  if (tone === "due") {
-    if (left < 0) return `${amount} ${suffix} over`;
-    if (left === 0) return "Due now";
-    return `${amount} ${suffix} left`;
+  const miles = status.milesLeft < 0 ? `${amount} ${suffix} over` : status.milesLeft === 0 ? "Due now" : `${amount} ${suffix} left`;
+  if (status.monthsLeft === null) {
+    return status.lastDate ? miles : `${miles} · date unknown`;
   }
-  if (tone === "soon") return "Due soon";
-  return `${amount} ${suffix} left`;
+  const months = Math.abs(status.monthsLeft);
+  const monthCopy = `${months} month${months === 1 ? "" : "s"} ${status.monthsLeft >= 0 ? "left" : "over"}`;
+  if (status.timeTone === "due" || status.timeTone === "soon") return `${miles} · ${monthCopy}`;
+  return miles;
+}
+
+function msUntilNextDay(now = new Date()): number {
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 1);
+  return Math.max(1000, next.getTime() - now.getTime());
 }
 
 function lookPills(vehicle: Vehicle, mods: Mods): string[] {
@@ -151,7 +172,9 @@ export function GarageApp() {
   const [vehicleId, setVehicleId] = useState(fleet[0]?.id ?? "4runner");
   const [modsById, setModsById] = useState<Record<string, Mods>>({});
   const [done, setDone] = useState<Record<string, number>>({});
+  const [logs, setLogs] = useState<MaintenanceLog[]>([]);
   const [usageById, setUsageById] = useState<Record<string, number>>({});
+  const [logFocusId, setLogFocusId] = useState<string | null>(null);
   const [editingUsage, setEditingUsage] = useState(false);
   const [usageDraft, setUsageDraft] = useState("");
   const [weather, setWeather] = useState<WeatherNow>(ICE_LOT);
@@ -166,6 +189,7 @@ export function GarageApp() {
   const [outside, setOutside] = useState<Face>("side");
   const [inside, setInside] = useState<Face>("cabin");
   const [ready, setReady] = useState(false);
+  const [asOf, setAsOf] = useState(() => new Date());
   const face = shell === "out" ? outside : inside;
 
   const vehicle = fleet.find((v) => v.id === vehicleId) ?? fleet[0]!;
@@ -173,7 +197,11 @@ export function GarageApp() {
   const live = { ...vehicle, usage };
   const mods = { ...startingMods(vehicle.id), ...(modsById[vehicle.id] ?? {}) };
   const bolts = boltLabels(vehicle.id);
-  const score = healthScore(live, done);
+  const lastDone = useMemo(() => lastDoneMap(vehicle, logs, done), [vehicle, logs, done]);
+  const lastDates = useMemo(() => lastDateMap(vehicle, logs), [vehicle, logs]);
+  const lastDoneAll = useMemo(() => lastDoneByVehicle(logs, done), [logs, done]);
+  const lastDatesAll = useMemo(() => lastDateByVehicle(logs), [logs]);
+  const score = healthScore(live, lastDone, lastDates, asOf);
   const street = vehicle.scene === "street";
   const accent = street ? "text-neon" : "text-brass";
   const condition = conditionCopy(score);
@@ -181,14 +209,24 @@ export function GarageApp() {
     () =>
       vehicle.services
         .map((service) => {
-          const left = remain(service, usage, done[service.id]);
-          return { service, left, tone: serviceTone(left, service.interval) };
+          const status = itemStatus(service, usage, lastDone[service.id], lastDates[service.id], asOf);
+          const latest = latestLogForService(vehicle, logs, service);
+          return {
+            service,
+            status,
+            latest,
+          };
         })
-        .sort((a, b) => a.left - b.left),
-    [vehicle, usage, done],
+        .sort((a, b) => {
+          const rank = { due: 0, soon: 1, ok: 2 };
+          if (rank[a.status.tone] !== rank[b.status.tone]) return rank[a.status.tone] - rank[b.status.tone];
+          return a.status.milesLeft - b.status.milesLeft;
+        }),
+    [vehicle, usage, lastDone, lastDates, logs, asOf],
   );
-  const dueCount = rankedServices.filter((item) => item.tone === "due").length;
+  const dueCount = dueCountFor(live, lastDone, lastDates, asOf);
   const recommended = partsFor(vehicle.id).filter((part) => !part.isOn(mods, vehicle)).slice(0, 4);
+  const clearLogFocus = useCallback(() => setLogFocusId(null), []);
 
   useEffect(() => {
     let saved: Saved | null = null;
@@ -211,6 +249,7 @@ export function GarageApp() {
     }
     if (saved?.done) setDone(saved.done);
     if (saved?.usage) setUsageById(saved.usage);
+    if (saved?.logs) setLogs(parseLogs(saved.logs));
     setReady(true);
 
     const apply = (lat: number, lon: number, name: string) => {
@@ -244,10 +283,34 @@ export function GarageApp() {
       mods: modsById,
       done,
       usage: usageById,
+      logs,
       place: previous.place ?? null,
     };
     localStorage.setItem(STORE_KEY, JSON.stringify(next));
-  }, [ready, vehicleId, modsById, done, usageById]);
+  }, [ready, vehicleId, modsById, done, usageById, logs]);
+
+  useEffect(() => {
+    const refresh = () => setAsOf(new Date());
+    refresh();
+    const onVisible = () => {
+      if (document.visibilityState === "visible") refresh();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    window.addEventListener("focus", refresh);
+    const minute = window.setInterval(() => {
+      setAsOf((current) => (todayIsoFrom(current) === todayIso() ? current : new Date()));
+    }, 30000);
+    let midnight = window.setTimeout(function roll() {
+      refresh();
+      midnight = window.setTimeout(roll, msUntilNextDay());
+    }, msUntilNextDay());
+    return () => {
+      document.removeEventListener("visibilitychange", onVisible);
+      window.removeEventListener("focus", refresh);
+      window.clearInterval(minute);
+      window.clearTimeout(midnight);
+    };
+  }, []);
 
   function patch(partial: Partial<Mods>) {
     setModsById((current) => ({
@@ -279,6 +342,7 @@ export function GarageApp() {
         mods: modsById,
         done,
         usage: usageById,
+        logs,
         place: { name, lat: hit.latitude, lon: hit.longitude },
       } satisfies Saved),
     );
@@ -321,6 +385,7 @@ export function GarageApp() {
   function chooseVehicle(id: string) {
     setVehicleId(id);
     setEditingUsage(false);
+    setLogFocusId(null);
     setShell("out");
     setOutside("side");
   }
@@ -364,7 +429,7 @@ export function GarageApp() {
                   <>
                     <GarageStage vehicle={vehicle} mods={mods} weather={weather} showVehicle={false} />
                     <div className="absolute inset-0">
-                      <InspectionPlate vehicle={vehicle} mods={mods} done={done} usage={usage} face={face} />
+                      <InspectionPlate vehicle={vehicle} mods={mods} done={lastDone} usage={usage} face={face} lastDates={lastDates} asOf={asOf} />
                     </div>
                   </>
                 )}
@@ -410,7 +475,7 @@ export function GarageApp() {
               {lookLine(vehicle, mods) !== "Stock, nothing bolted on" ? (
                 <p className="mt-2 text-xs text-mute">{lookLine(vehicle, mods)}</p>
               ) : null}
-              <ShareBuild vehicle={live} mods={mods} done={done} />
+              <ShareBuild vehicle={live} mods={mods} done={lastDone} />
             </section>
 
             <section className="space-y-4">
@@ -429,20 +494,27 @@ export function GarageApp() {
                   </button>
                 </div>
                 <ul className="space-y-2">
-                  {rankedServices.slice(0, 2).map(({ service, left, tone }) => (
+                  {rankedServices.slice(0, 2).map(({ service, status, latest }) => (
                     <li key={service.id}>
                       <button
                         type="button"
-                        onClick={() => setTab("maintenance")}
+                        onClick={() => {
+                          setLogFocusId(service.id);
+                          setTab("maintenance");
+                        }}
                         className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 text-left"
                       >
-                        <Wrench className={"size-4 " + (tone === "due" ? "text-amber" : accent)} />
+                        <Wrench className={"size-4 " + (status.tone === "due" ? "text-amber" : accent)} />
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm text-white">{service.name}</span>
-                          <span className="block text-xs text-mute">{dueCopy(left, vehicle.unit, tone)}</span>
+                          <span className="block text-xs text-mute">
+                            {latest
+                              ? `Last logged ${formatLogDate(latest.date)} · ${dueCopy(status, vehicle.unit)}`
+                              : dueCopy(status, vehicle.unit)}
+                          </span>
                         </span>
-                        <span className={"text-sm " + (tone === "ok" ? "text-mute" : accent)}>
-                          {tone === "due" ? "Due now" : tone === "soon" ? "Due soon" : "On schedule"}
+                        <span className={"text-sm " + (status.tone === "ok" ? "text-mute" : accent)}>
+                          {status.tone === "due" ? "Due now" : status.tone === "soon" ? "Due soon" : "On schedule"}
                         </span>
                       </button>
                     </li>
@@ -487,11 +559,25 @@ export function GarageApp() {
           <MaintenancePanel
             vehicle={vehicle}
             usage={usage}
-            done={done}
+            lastDone={lastDone}
+            logs={logs}
+            lastDates={lastDates}
             score={score}
             dueCount={dueCount}
             accent={accent}
-            onDone={(id) => setDone((current) => ({ ...current, [id]: usage }))}
+            asOf={asOf}
+            focusServiceId={logFocusId}
+            onFocusHandled={clearLogFocus}
+            onSave={(log) => {
+              setLogs((current) => {
+                const exists = current.some((item) => item.id === log.id);
+                return exists ? current.map((item) => (item.id === log.id ? log : item)) : [...current, log];
+              });
+              if (log.mileage > usage) {
+                setUsageById((current) => ({ ...current, [vehicle.id]: log.mileage }));
+              }
+            }}
+            onDelete={(id) => setLogs((current) => current.filter((item) => item.id !== id))}
           />
         ) : null}
 
@@ -512,7 +598,9 @@ export function GarageApp() {
             vehicle={vehicle}
             usage={usage}
             usageById={usageById}
-            done={done}
+            lastDoneAll={lastDoneAll}
+            lastDatesAll={lastDatesAll}
+            asOf={asOf}
             weather={weather}
             note={note}
             query={query}
@@ -637,64 +725,6 @@ function HealthGauge({ score, accent }: { score: number; accent: string }) {
         </div>
       </div>
     </div>
-  );
-}
-
-function MaintenancePanel({
-  vehicle,
-  usage,
-  done,
-  score,
-  dueCount,
-  accent,
-  onDone,
-}: {
-  vehicle: Vehicle;
-  usage: number;
-  done: Record<string, number>;
-  score: number;
-  dueCount: number;
-  accent: string;
-  onDone: (id: string) => void;
-}) {
-  return (
-    <section className="space-y-3" aria-label="Maintenance">
-      <div className="flex items-center justify-between rounded-3xl border border-white/15 bg-black/35 p-4">
-        <div>
-          <p className="text-xs text-mute">Health</p>
-          <p className="font-display text-5xl leading-none">{score}</p>
-        </div>
-        <p className="max-w-40 text-right text-sm text-mute">{dueCount === 0 ? "Nothing overdue." : `${dueCount} item${dueCount === 1 ? "" : "s"} due.`}</p>
-      </div>
-      <ul className="space-y-2">
-        {vehicle.services.map((service) => {
-          const left = remain(service, usage, done[service.id]);
-          const tone = serviceTone(left, service.interval);
-          const unit = vehicle.unit === "hours" ? "hr" : "mi";
-          return (
-            <li key={service.id} className="flex items-center gap-3 rounded-2xl border border-white/15 bg-black/35 p-3">
-              <Wrench className={tone === "due" ? "size-4 text-amber" : "size-4 " + accent} />
-              <div className="min-w-0 flex-1">
-                <p className="text-sm">{service.name}</p>
-                <p className="text-xs text-mute">
-                  {tone === "due" ? "Due now" : tone === "soon" ? "Due soon" : "On schedule"}
-                  {" · "}
-                  {Math.abs(Math.round(left)).toLocaleString()} {unit} {left >= 0 ? "left" : "over"}
-                </p>
-              </div>
-              <button type="button" className="min-h-11 rounded-xl border border-white/25 px-3 text-sm" onClick={() => onDone(service.id)}>
-                Done
-              </button>
-              {vehicle.rockauto ? (
-                <a className="min-h-11 rounded-xl bg-brass px-3 py-3 text-sm font-medium text-ink" href={vehicle.rockauto} target="_blank" rel="noreferrer">
-                  Parts
-                </a>
-              ) : null}
-            </li>
-          );
-        })}
-      </ul>
-    </section>
   );
 }
 
@@ -871,7 +901,9 @@ function ProfilePanel({
   vehicle,
   usage,
   usageById,
-  done,
+  lastDoneAll,
+  lastDatesAll,
+  asOf,
   weather,
   note,
   query,
@@ -889,7 +921,9 @@ function ProfilePanel({
   vehicle: Vehicle;
   usage: number;
   usageById: Record<string, number>;
-  done: Record<string, number>;
+  lastDoneAll: Record<string, Record<string, number>>;
+  lastDatesAll: Record<string, Record<string, string>>;
+  asOf: Date;
   weather: WeatherNow;
   note: string;
   query: string;
@@ -972,7 +1006,7 @@ function ProfilePanel({
               const rig = project.vehicleId ? fleet.find((item) => item.id === project.vehicleId) : undefined;
               const rigUsage = rig ? (usageById[rig.id] ?? rig.usage) : 0;
               const due = rig
-                ? rig.services.filter((service) => serviceTone(remain(service, rigUsage, done[service.id]), service.interval) === "due").length
+                ? dueCountFor({ ...rig, usage: rigUsage }, lastDoneAll[rig.id] ?? {}, lastDatesAll[rig.id] ?? {}, asOf)
                 : 0;
               return (
                 <li key={project.id}>
@@ -998,6 +1032,12 @@ function ProfilePanel({
       ))}
     </section>
   );
+}
+
+function todayIsoFrom(date: Date): string {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${date.getFullYear()}-${month}-${day}`;
 }
 
 function readSaved(): Partial<Saved> {
