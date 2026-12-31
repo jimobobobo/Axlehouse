@@ -182,8 +182,8 @@ function drawBolts(
 
   if (!mods.armor) return;
 
-  // The Tacoma photo already shows the Cali Raised step sliders.
-  if (vehicle.id === "tacoma" && mods.sliderStyle === "step" && mods.sliderAngle === 0) return;
+  // The Tacoma build photo already shows the Rhino Liner tube sliders.
+  if (vehicle.id === "tacoma") return;
 
   // The 4Runner uses the build-card photo, or imageArmor when sliders are on.
   // Never paint slider lines or bars over either shot.
@@ -303,7 +303,7 @@ export function GarageStage({
       if (showVehicle && cutout && box) {
         const key = JSON.stringify(mods);
         if (!styled || key !== styleKey) {
-          styled = bakeLook(cutout, box, mods);
+          styled = bakeLook(cutout, box, mods, vehicle.id);
           styleKey = key;
         }
         const wide = w / h > 1.15;
@@ -313,7 +313,8 @@ export function GarageStage({
         const dw = box.w * scale;
         const dh = box.h * scale;
         const dx = (w - dw) / 2;
-        const lift = mods.stance === "lifted" ? -h * 0.03 : mods.stance === "slammed" ? h * 0.018 : 0;
+        const lift =
+          vehicle.id === "tacoma" ? 0 : mods.stance === "lifted" ? -h * 0.03 : mods.stance === "slammed" ? h * 0.018 : 0;
         const ground = h * (wide ? 0.9 : 0.9);
         const dy = ground - dh + lift;
 

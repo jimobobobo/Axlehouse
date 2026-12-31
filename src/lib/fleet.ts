@@ -118,7 +118,7 @@ export const DEFAULT_MODS: Mods = {
 
 export const TIRES: { id: TireId; label: string; vehicles: string[] }[] = [
   { id: "stock", label: "Stock tires", vehicles: ["4runner", "tacoma"] },
-  { id: "baja-boss", label: "Mickey Thompson Baja Boss", vehicles: ["tacoma"] },
+  { id: "baja-boss", label: "Mickey Thompson Baja Boss A/T", vehicles: ["tacoma"] },
   { id: "wildpeak", label: "Falken Wildpeak A/T4W", vehicles: ["4runner"] },
 ];
 
@@ -131,8 +131,10 @@ export function startingMods(vehicleId: string): Mods {
   if (vehicleId === "tacoma") {
     return {
       ...DEFAULT_MODS,
+      stance: "lifted",
+      wheels: "black",
       armor: true,
-      sliderStyle: "step",
+      sliderStyle: "tube",
       sliderAngle: 0,
       tires: "baja-boss",
       grille: "trd-pro",
@@ -621,6 +623,7 @@ export function boltLabels(id: string): { rack: string; armor: string } {
   if (id === "elantra") return { rack: "Rear wing", armor: "Side skirts" };
   if (id === "mower") return { rack: "Cargo rack", armor: "Brush guard" };
   if (id === "moped") return { rack: "Rear rack", armor: "Crash bars" };
+  if (id === "tacoma") return { rack: "Roof rack", armor: "Rhino Liner tube sliders" };
   return { rack: "Roof rack", armor: "Rock sliders" };
 }
 
@@ -687,24 +690,14 @@ export const PARTS: Part[] = [
     off: { armor: false },
   },
   {
-    id: "cali-raised",
-    vehicles: ["tacoma"],
-    source: "Overland",
-    label: "Cali Raised step rock sliders",
-    detail: "Cali Raised step rock sliders on the 2016 Tacoma.",
-    isOn: (mods) => mods.armor && mods.sliderStyle === "step" && mods.sliderAngle === 0,
-    on: { armor: true, sliderStyle: "step", sliderAngle: 0 },
-    off: { armor: false, sliderAngle: 0 },
-  },
-  {
     id: "tube-steps",
     vehicles: ["tacoma"],
     source: "Toyota form",
-    label: "Predator steps",
-    detail: "2016 Tacoma accessory guide: Predator tube steps.",
+    label: "Rhino Liner tube sliders",
+    detail: "Rhino Liner coated tube rock sliders, straight along the rocker.",
     isOn: (mods) => mods.armor && mods.sliderStyle === "tube" && mods.sliderAngle === 0,
     on: { armor: true, sliderStyle: "tube", sliderAngle: 0 },
-    off: { armor: false },
+    off: { armor: false, sliderAngle: 0 },
   },
   {
     id: "bed",

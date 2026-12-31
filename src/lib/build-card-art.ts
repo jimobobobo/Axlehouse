@@ -1,7 +1,7 @@
 import { bakeLook, boundsOf, cutoutFrom } from "@/lib/cutout";
 import type { BuildSnapshot } from "@/lib/build-share";
 import { cardCopy, vehicleById } from "@/lib/build-share";
-import type { Mods, Vehicle } from "@/lib/fleet";
+import { vehiclePhoto, type Mods, type Vehicle } from "@/lib/fleet";
 
 const CUTOUTS: Record<string, string> = {
   tacoma: "/cards/tacoma-cut.png",
@@ -12,10 +12,13 @@ const CARD_W = 1080;
 const CARD_H = 1350;
 
 export async function prepareVehicleArt(vehicle: Vehicle, mods: Mods): Promise<HTMLCanvasElement> {
-  const src = CUTOUTS[vehicle.id] ?? vehicle.image;
+  const src =
+    vehicle.id === "4runner" && mods.armor && vehicle.imageArmor
+      ? vehiclePhoto(vehicle, mods)
+      : (CUTOUTS[vehicle.id] ?? vehicle.image);
   const img = await loadImage(src);
-  const keyed = CUTOUTS[vehicle.id] ? copyImage(img) : cutoutFrom(img);
-  return cropToBounds(bakeLook(keyed, boundsOf(keyed), mods));
+  const keyed = CUTOUTS[vehicle.id] || vehicle.imageArmor ? copyImage(img) : cutoutFrom(img);
+  return cropToBounds(bakeLook(keyed, boundsOf(keyed), mods, vehicle.id));
 }
 
 function cropToBounds(source: HTMLCanvasElement): HTMLCanvasElement {

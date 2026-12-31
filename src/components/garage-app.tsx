@@ -97,15 +97,16 @@ function lookLine(vehicle: Vehicle, mods: Mods): string {
   if (mods.awning) bits.push("awning");
   if (mods.bed) bits.push("bed extender");
   if (mods.armor) {
-    if (vehicle.id === "tacoma" && mods.sliderStyle === "step") bits.push("Cali Raised step rock sliders");
+    if (vehicle.id === "tacoma") bits.push("Rhino Liner tube sliders");
     else {
       const angle = mods.sliderAngle ? ` ${mods.sliderAngle}°` : "";
       bits.push(`${bolts.armor.toLowerCase()}${angle}`);
     }
   }
+  if (vehicle.id === "tacoma") bits.push("Bilstein 5100, 2 inch lift, Eibach springs");
   if (mods.skid === "front") bits.push("TRD front skid plate");
   if (mods.skid === "full") bits.push("underbody skids");
-  if (mods.tires === "baja-boss") bits.push("Mickey Thompson Baja Boss tires");
+  if (mods.tires === "baja-boss") bits.push("Mickey Thompson Baja Boss A/T tires");
   if (mods.tires === "wildpeak") bits.push("Falken Wildpeak A/T4W tires");
   if (mods.grille === "trd-pro") bits.push("TRD Pro grille");
   return bits.length ? bits.join(" · ") : "Stock, nothing bolted on";
@@ -154,12 +155,8 @@ function msUntilNextDay(now = new Date()): number {
 }
 
 function lookPills(vehicle: Vehicle, mods: Mods): string[] {
-  const paint = PAINTS.find((item) => item.id === mods.paint);
   const wheel = WHEELS.find((item) => item.id === mods.wheels);
-  const pills = [
-    mods.paint === "stock" || !paint ? "Stock paint" : `${paint.label} paint`,
-    mods.wheels === "stock" || !wheel ? "Stock wheels" : `${wheel.label} wheels`,
-  ];
+  const pills = [mods.wheels === "stock" || !wheel ? "Stock wheels" : `${wheel.label} wheels`];
   if (mods.tint === 0.45) pills.push("Tint");
   else if (mods.tint === 0.75) pills.push("Limo tint");
   else if (mods.stance !== "stock") pills.push(mods.stance === "lifted" ? "Lifted" : "Slammed");
@@ -243,6 +240,18 @@ export function GarageApp() {
         const current = migrated[rig.id];
         if (current && (current.tires == null || current.grille == null)) {
           migrated[rig.id] = rig.id === "tacoma" || rig.id === "4runner" ? startingMods(rig.id) : { ...startingMods(rig.id), ...current };
+        } else if (
+          rig.id === "tacoma" &&
+          current &&
+          current.armor &&
+          current.sliderStyle === "step" &&
+          (current.wheels == null || current.wheels === "stock")
+        ) {
+          migrated[rig.id] = {
+            ...startingMods("tacoma"),
+            paint: current.paint ?? "stock",
+            tint: current.tint ?? 0,
+          };
         }
       }
       setModsById(migrated);
@@ -793,7 +802,11 @@ function AccessoriesPanel({
                 onChange={(event) => patch({ sliderAngle: Number(event.target.value) })}
                 className="h-11 w-full accent-brass"
               />
-              <p className="text-xs text-mute">0° is the Toyota step. Trail tuck is {vehicle.trailAngle}° on this truck.</p>
+              <p className="text-xs text-mute">
+                {vehicle.id === "tacoma"
+                  ? "0° is the Rhino Liner tube slider, straight along the rocker."
+                  : `0° is the Toyota step. Trail tuck is ${vehicle.trailAngle}° on this truck.`}
+              </p>
             </>
           ) : (
             <p className="text-sm text-mute">Turn rock sliders on to set the style and angle. The preview above updates with the truck.</p>

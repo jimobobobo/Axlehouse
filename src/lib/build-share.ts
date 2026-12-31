@@ -181,16 +181,17 @@ function modTags(vehicle: Vehicle, mods: Mods): string[] {
   if (mods.awning) tags.push("Awning");
   if (mods.bed) tags.push("Bed extender");
   if (mods.armor) {
-    if (vehicle.id === "tacoma" && mods.sliderStyle === "step") {
-      tags.push("Cali Raised step rock sliders");
+    if (vehicle.id === "tacoma") {
+      tags.push("Rhino Liner tube sliders");
     } else {
       const angle = mods.sliderAngle ? ` ${mods.sliderAngle}°` : "";
       tags.push(`${bolts.armor}${angle}`);
     }
   }
+  if (vehicle.id === "tacoma") tags.push("Bilstein 5100, 2 inch lift, Eibach springs");
   if (mods.skid === "front") tags.push("TRD front skid plate");
   if (mods.skid === "full") tags.push("Underbody skids");
-  if (mods.tires === "baja-boss") tags.push("Mickey Thompson Baja Boss tires");
+  if (mods.tires === "baja-boss") tags.push("Mickey Thompson Baja Boss A/T tires");
   if (mods.tires === "wildpeak") tags.push("Falken Wildpeak A/T4W tires");
   if (mods.grille === "trd-pro") tags.push("TRD Pro grille");
   if (mods.radio) tags.push("Head unit");
@@ -204,7 +205,7 @@ function modTags(vehicle: Vehicle, mods: Mods): string[] {
   }
 
   if (tags.length === 0) tags.push("Stock setup");
-  return tags.slice(0, 6);
+  return tags.slice(0, vehicle.id === "tacoma" ? 8 : 6);
 }
 
 function tagsOverlap(left: string, right: string): boolean {
