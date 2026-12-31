@@ -10,6 +10,13 @@ function isKey(r: number, g: number, b: number): boolean {
   return pure || shadow || hot;
 }
 
+function alreadyCutOut(data: Uint8ClampedArray): boolean {
+  for (let i = 3; i < data.length; i += 16) {
+    if ((data[i] ?? 255) < 250) return true;
+  }
+  return false;
+}
+
 export function cutoutFrom(img: HTMLImageElement): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = img.naturalWidth;
@@ -19,6 +26,7 @@ export function cutoutFrom(img: HTMLImageElement): HTMLCanvasElement {
   ctx.drawImage(img, 0, 0);
   const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const d = image.data;
+  if (alreadyCutOut(d)) return canvas;
   for (let i = 0; i < d.length; i += 4) {
     const r = d[i] ?? 0;
     const g = d[i + 1] ?? 0;
@@ -82,7 +90,7 @@ function recolor(r: number, g: number, b: number, pr: number, pg: number, pb: nu
   return [r * (1 - mix) + nr * mix, g * (1 - mix) + ng * mix, b * (1 - mix) + nb * mix];
 }
 
-export function bakeLook(source: HTMLCanvasElement, box: BBox, mods: Mods): HTMLCanvasElement {
+export function bakeLook(source: HTMLCanvasElement, box: BBox, mods: Mods, vehicleId?: string): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = source.width;
   canvas.height = source.height;
@@ -90,7 +98,8 @@ export function bakeLook(source: HTMLCanvasElement, box: BBox, mods: Mods): HTML
   if (!ctx) return canvas;
   ctx.drawImage(source, 0, 0);
   const paint = paintHex(mods.paint);
-  const wheel = wheelHex(mods.wheels);
+  // The Tacoma build photo already has black wheels. Recoloring them would alter the approved shot.
+  const wheel = vehicleId === "tacoma" && mods.wheels === "black" ? null : wheelHex(mods.wheels);
   if (!paint && !wheel && mods.tint === 0) return canvas;
   const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const d = image.data;

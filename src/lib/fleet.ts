@@ -3,11 +3,40 @@ export type Facing = "left" | "right";
 export type Scene = "crawl" | "street" | "yard" | "corner";
 export type Bolt = "rack" | "armor";
 
+export type DuePoint = { miles: number; months?: number };
+
 export type Service = {
   id: string;
   name: string;
   interval: number;
   lastDone: number;
+  months?: number;
+  firstDue?: number;
+  firstMonths?: number;
+  once?: boolean;
+  duePoints?: DuePoint[];
+  intervalLabel: string;
+  notes?: string;
+};
+
+export type Tone = "due" | "soon" | "ok";
+
+export type ItemStatus = {
+  last: number;
+  lastDate: string | null;
+  milesLeft: number;
+  monthsLeft: number | null;
+  mileageTone: Tone;
+  timeTone: Tone | null;
+  tone: Tone;
+  complete: boolean;
+};
+
+export type ScheduleSource = {
+  found: boolean;
+  title: string;
+  detail: string;
+  url: string | null;
 };
 
 export type Vehicle = {
@@ -17,15 +46,22 @@ export type Vehicle = {
   year: number;
   make: string;
   model: string;
+  engine: string | null;
   usage: number;
   unit: Unit;
   image: string;
+  /**
+   * Photo used when rock sliders are on. The 4Runner stage swaps this in
+   * and never draws slider lines or bars over either shot.
+   */
+  imageArmor?: string;
   facing: Facing;
   scene: Scene;
   trailAngle: number;
   mpg: string;
   fuel: string;
   rockauto: string | null;
+  schedule: ScheduleSource;
   services: Service[];
 };
 
@@ -37,6 +73,8 @@ export type Stance = "slammed" | "stock" | "lifted";
 export type RackKind = "crossbars" | "basket";
 
 export type Skid = "off" | "front" | "full";
+export type TireId = "stock" | "baja-boss" | "wildpeak";
+export type GrilleId = "stock" | "trd-pro";
 
 export type Mods = {
   paint: PaintId;
@@ -52,6 +90,8 @@ export type Mods = {
   bed: boolean;
   awning: boolean;
   skid: Skid;
+  tires: TireId;
+  grille: GrilleId;
   radio: boolean;
   speakers: boolean;
 };
@@ -70,9 +110,41 @@ export const DEFAULT_MODS: Mods = {
   bed: false,
   awning: false,
   skid: "off",
+  tires: "stock",
+  grille: "stock",
   radio: false,
   speakers: false,
 };
+
+export const TIRES: { id: TireId; label: string; vehicles: string[] }[] = [
+  { id: "stock", label: "Stock tires", vehicles: ["4runner", "tacoma"] },
+  { id: "baja-boss", label: "Mickey Thompson Baja Boss A/T", vehicles: ["tacoma"] },
+  { id: "wildpeak", label: "Falken Wildpeak A/T4W", vehicles: ["4runner"] },
+];
+
+export const GRILLES: { id: GrilleId; label: string }[] = [
+  { id: "stock", label: "Stock grille" },
+  { id: "trd-pro", label: "TRD Pro grille" },
+];
+
+export function startingMods(vehicleId: string): Mods {
+  if (vehicleId === "tacoma") {
+    return {
+      ...DEFAULT_MODS,
+      stance: "lifted",
+      wheels: "black",
+      armor: true,
+      sliderStyle: "tube",
+      sliderAngle: 0,
+      tires: "baja-boss",
+      grille: "trd-pro",
+    };
+  }
+  if (vehicleId === "4runner") {
+    return { ...DEFAULT_MODS, skid: "front", tires: "wildpeak" };
+  }
+  return { ...DEFAULT_MODS };
+}
 
 export const SLIDER_STYLES: { id: SliderStyle; label: string }[] = [
   { id: "tube", label: "Tube" },
@@ -98,6 +170,127 @@ export const WHEELS: { id: WheelId; label: string; hex: string | null }[] = [
   { id: "silver", label: "Machined", hex: "#d5d8dc" },
 ];
 
+function toyota4wdServices(opts: {
+  prefix: string;
+  cabin: number;
+  cabinMonths: number;
+  spark: number;
+  sparkMonths?: number;
+  lastDone: Partial<Record<"oil" | "tire" | "brake" | "cabin" | "coolant", number>>;
+}): Service[] {
+  const { prefix, lastDone } = opts;
+  return [
+    {
+      id: `${prefix}-oil`,
+      name: "Oil change",
+      interval: 10000,
+      lastDone: lastDone.oil ?? 0,
+      months: 12,
+      intervalLabel: "Every 10,000 miles or 12 months",
+      notes: "Severe condition: every 5,000 miles or 6 months for dirt roads, towing, or short trips in freezing weather.",
+    },
+    {
+      id: `${prefix}-tire`,
+      name: "Tire rotation",
+      interval: 5000,
+      lastDone: lastDone.tire ?? 0,
+      months: 6,
+      intervalLabel: "Every 5,000 miles or 6 months",
+    },
+    {
+      id: `${prefix}-brake`,
+      name: "Brake pads and discs",
+      interval: 5000,
+      lastDone: lastDone.brake ?? 0,
+      months: 6,
+      intervalLabel: "Inspect every 5,000 miles or 6 months",
+    },
+    {
+      id: `${prefix}-brake-lines`,
+      name: "Brake lines and hoses",
+      interval: 15000,
+      lastDone: 0,
+      intervalLabel: "Inspect every 15,000 miles",
+    },
+    {
+      id: `${prefix}-cabin`,
+      name: "Cabin filter",
+      interval: opts.cabin,
+      lastDone: lastDone.cabin ?? 0,
+      months: opts.cabinMonths,
+      intervalLabel: `Replace every ${opts.cabin.toLocaleString()} miles or ${opts.cabinMonths} months`,
+    },
+    {
+      id: `${prefix}-air`,
+      name: "Engine air filter",
+      interval: 30000,
+      lastDone: 0,
+      intervalLabel: "Replace every 30,000 miles",
+      notes: "Inspect every 5,000 miles on dirt or dusty roads.",
+    },
+    {
+      id: `${prefix}-spark`,
+      name: "Spark plugs",
+      interval: opts.spark,
+      lastDone: 0,
+      months: opts.sparkMonths,
+      intervalLabel: opts.sparkMonths
+        ? `Every ${opts.spark.toLocaleString()} miles or ${opts.sparkMonths} months`
+        : `Every ${opts.spark.toLocaleString()} miles`,
+    },
+    {
+      id: `${prefix}-coolant`,
+      name: "Coolant replacement",
+      interval: 50000,
+      lastDone: lastDone.coolant ?? 0,
+      months: 60,
+      firstDue: 100000,
+      firstMonths: 120,
+      intervalLabel: "First at 100,000 miles or 120 months, then every 50,000 miles or 60 months",
+    },
+    {
+      id: `${prefix}-shaft`,
+      name: "Propeller shaft",
+      interval: 15000,
+      lastDone: 0,
+      intervalLabel: "Grease and re-torque bolts every 15,000 miles",
+      notes: "On salted roads, grease every 5,000 miles.",
+    },
+    {
+      id: `${prefix}-diff`,
+      name: "Differential oil",
+      interval: 15000,
+      lastDone: 0,
+      intervalLabel: "Inspect front and rear every 15,000 miles",
+      notes: "Replace every 15,000 miles when towing or carrying heavy loads.",
+    },
+    {
+      id: `${prefix}-tcase`,
+      name: "Transfer case oil",
+      interval: 30000,
+      lastDone: 0,
+      intervalLabel: "Inspect every 30,000 miles",
+      notes: "Replace every 30,000 miles when towing or on dirt roads.",
+    },
+    {
+      id: `${prefix}-atf`,
+      name: "Automatic transmission fluid",
+      interval: 30000,
+      lastDone: 0,
+      intervalLabel: "Inspect every 30,000 miles",
+      notes: "Replace at 60,000 and 120,000 miles only when towing or carrying heavy loads.",
+    },
+    {
+      id: `${prefix}-belt`,
+      name: "Drive belt",
+      interval: 15000,
+      lastDone: 0,
+      firstDue: 60000,
+      intervalLabel: "Inspect starting at 60,000 miles, then every 15,000 miles",
+    },
+  ];
+}
+
 export const fleet: Vehicle[] = [
   {
     id: "4runner",
@@ -108,19 +301,35 @@ export const fleet: Vehicle[] = [
     model: "4runner",
     usage: 36500,
     unit: "miles",
-    image: "/fleet/4runner-climb.jpg",
+    image: "/fleet/4runner-build.png",
+    imageArmor: "/fleet/4runner-build-sliders.png",
     facing: "left",
     scene: "crawl",
     trailAngle: 20,
     mpg: "17 combined",
     fuel: "Regular",
+    engine: "4.0L 1GR-FE V6",
     rockauto: "https://www.rockauto.com/en/catalog/toyota,2023,4runner",
-    services: [
-      { id: "4r-oil", name: "Oil change", interval: 5000, lastDone: 31800 },
-      { id: "4r-tire", name: "Tire rotation", interval: 5000, lastDone: 33000 },
-      { id: "4r-brake", name: "Brake inspection", interval: 15000, lastDone: 28000 },
-      { id: "4r-cabin", name: "Cabin filter", interval: 15000, lastDone: 25000 },
-    ],
+    schedule: {
+      found: true,
+      title: "2023 Toyota 4Runner Warranty & Maintenance Guide",
+      detail:
+        "Normal schedule for the 4.0L 1GR-FE V6. Oil is 10,000 miles or 12 months; dirt, towing, or short cold trips move oil to 5,000 miles or 6 months. Cabin filter is 30,000 miles or 36 months. Spark plugs are 120,000 miles or 144 months. Other 4WD items match the Tacoma 3rd-gen intervals.",
+      url: "https://www.toyota.com/content/dam/toyota/brochures/pdf/2023/T-MMS-234Runner.pdf",
+    },
+    services: toyota4wdServices({
+      prefix: "4r",
+      cabin: 30000,
+      cabinMonths: 36,
+      spark: 120000,
+      sparkMonths: 144,
+      lastDone: {
+        oil: 31800,
+        tire: 33000,
+        brake: 28000,
+        cabin: 25000,
+      },
+    }),
   },
   {
     id: "tacoma",
@@ -131,19 +340,33 @@ export const fleet: Vehicle[] = [
     model: "tacoma",
     usage: 177670,
     unit: "miles",
-    image: "/fleet/tacoma-climb.jpg",
+    image: "/fleet/tacoma-build.png",
     facing: "left",
     scene: "crawl",
     trailAngle: 25,
     mpg: "20 combined",
     fuel: "Regular",
+    engine: "3.5L 2GR-FKS V6",
     rockauto: "https://www.rockauto.com/en/catalog/toyota,2016,tacoma",
-    services: [
-      { id: "ta-oil", name: "Oil change", interval: 5000, lastDone: 173200 },
-      { id: "ta-tire", name: "Tire rotation", interval: 5000, lastDone: 174200 },
-      { id: "ta-brake", name: "Brake inspection", interval: 10000, lastDone: 170000 },
-      { id: "ta-coolant", name: "Coolant flush", interval: 30000, lastDone: 155000 },
-    ],
+    schedule: {
+      found: true,
+      title: "2016 Toyota Tacoma Warranty & Maintenance Guide",
+      detail:
+        "Normal schedule for the 3.5L 2GR-FKS V6 used on the TRD Off-Road. Oil is 10,000 miles or 12 months with 0W-20; dirt, towing, or short cold trips move oil to 5,000 miles or 6 months. Spark plugs are 60,000 miles. Cabin filter is 20,000 miles or 24 months.",
+      url: "https://assets.sia.toyota.com/publications/en/omms-s/T-MMS-16Tacoma/pdf/T-MMS-16Tacoma.pdf",
+    },
+    services: toyota4wdServices({
+      prefix: "ta",
+      cabin: 20000,
+      cabinMonths: 24,
+      spark: 60000,
+      lastDone: {
+        oil: 173200,
+        tire: 174200,
+        brake: 170000,
+        coolant: 155000,
+      },
+    }),
   },
   {
     id: "elantra",
@@ -160,11 +383,111 @@ export const fleet: Vehicle[] = [
     trailAngle: 0,
     mpg: "23–24 combined",
     fuel: "Premium",
+    engine: "2.0L turbo",
     rockauto: "https://www.rockauto.com/en/catalog/hyundai,2026,elantra",
+    schedule: {
+      found: true,
+      title: "2026 Hyundai Elantra N Owner's Manual",
+      detail:
+        "Normal Maintenance Schedule for the U.S. Elantra N. Severe use, including frequent high speed or rapid acceleration, shortens oil to 3,000 miles or 6 months. Cabin filter is 16,000 miles. Dual-clutch fluid is inspected at 24,000 and 48,000 miles.",
+      url: "https://ownersmanual.hyundai.com/full_pdf/CN7N/2026/en_US",
+    },
     services: [
-      { id: "el-oil", name: "Oil change", interval: 5000, lastDone: 2200 },
-      { id: "el-tire", name: "Tire rotation", interval: 5000, lastDone: 3400 },
-      { id: "el-brake", name: "Brake inspection", interval: 15000, lastDone: 0 },
+      {
+        id: "el-oil",
+        name: "Oil change",
+        interval: 6000,
+        lastDone: 2200,
+        months: 12,
+        intervalLabel: "Every 6,000 miles or 12 months",
+        notes: "Severe use: every 3,000 miles or 6 months.",
+      },
+      { id: "el-tire", name: "Tire rotation", interval: 6000, lastDone: 3400, months: 12, intervalLabel: "Every 6,000 miles or 12 months" },
+      { id: "el-brake", name: "Brake inspection", interval: 6000, lastDone: 0, months: 12, intervalLabel: "Inspect every 6,000 miles or 12 months" },
+      { id: "el-cabin", name: "Cabin filter", interval: 16000, lastDone: 0, intervalLabel: "Replace every 16,000 miles" },
+      {
+        id: "el-air-inspect",
+        name: "Engine air filter inspection",
+        interval: 6000,
+        lastDone: 0,
+        intervalLabel: "Inspect at each service",
+        notes: "Hyundai lists this inspection with each scheduled service.",
+      },
+      { id: "el-air", name: "Engine air filter", interval: 24000, lastDone: 0, intervalLabel: "Replace every 24,000 miles" },
+      { id: "el-spark", name: "Spark plugs", interval: 42000, lastDone: 0, intervalLabel: "Every 42,000 miles" },
+      {
+        id: "el-fluid-inspect",
+        name: "Brake fluid inspection",
+        interval: 6000,
+        lastDone: 0,
+        months: 12,
+        intervalLabel: "Inspect every 6,000 miles or 12 months",
+      },
+      {
+        id: "el-fluid",
+        name: "Brake fluid",
+        interval: 48000,
+        lastDone: 0,
+        months: 48,
+        intervalLabel: "Replace every 48,000 miles or 48 months",
+      },
+      {
+        id: "el-coolant",
+        name: "Coolant replacement",
+        interval: 24000,
+        lastDone: 0,
+        months: 24,
+        firstDue: 120000,
+        firstMonths: 120,
+        intervalLabel: "First at 120,000 miles or 120 months, then every 24,000 miles or 24 months",
+      },
+      {
+        id: "el-dct",
+        name: "Dual-clutch transmission fluid inspection",
+        interval: 24000,
+        lastDone: 0,
+        duePoints: [
+          { miles: 24000, months: 48 },
+          { miles: 48000, months: 96 },
+        ],
+        intervalLabel: "Inspect at 24,000 miles or 48 months and at 48,000 miles or 96 months",
+      },
+      {
+        id: "el-dct-severe",
+        name: "Dual-clutch transmission fluid",
+        interval: 56000,
+        lastDone: 0,
+        intervalLabel: "Replace every 56,000 miles under severe use",
+        notes: "Severe-use replacement. Normal schedule inspects the fluid; it does not list this replacement.",
+      },
+      {
+        id: "el-belt",
+        name: "Drive belt",
+        interval: 8000,
+        lastDone: 0,
+        months: 12,
+        firstDue: 48000,
+        firstMonths: 72,
+        intervalLabel: "First inspect at 48,000 miles or 72 months, then every 8,000 miles or 12 months",
+      },
+      {
+        id: "el-intercooler",
+        name: "Intercooler hoses",
+        interval: 20000,
+        lastDone: 0,
+        months: 24,
+        firstDue: 5000,
+        firstMonths: 6,
+        intervalLabel: "First inspect at 5,000 miles or 6 months, then every 20,000 miles or 24 months",
+      },
+      {
+        id: "el-valve",
+        name: "Valve clearance",
+        interval: 60000,
+        lastDone: 0,
+        months: 72,
+        intervalLabel: "Inspect every 60,000 miles or 72 months",
+      },
     ],
   },
   {
@@ -182,11 +505,24 @@ export const fleet: Vehicle[] = [
     trailAngle: 0,
     mpg: "1.1–1.9 gal/hr",
     fuel: "Gasoline",
+    engine: null,
     rockauto: null,
+    schedule: {
+      found: true,
+      title: "John Deere 100 Series operator's manual",
+      detail:
+        "The garage lists a 2026 John Deere mower and the photos match a 100 Series lawn tractor, but the exact model is not recorded. Intervals below are the shared 100 Series schedule: 8-hour initial service, 25-hour lubrication, then yearly or every 50 hours.",
+      url: "https://pdf.lowes.com/productdocuments/8f733691-ca43-4721-b7d6-33c9201c9807/82368983.pdf",
+    },
     services: [
-      { id: "mo-oil", name: "Oil change", interval: 50, lastDone: 0 },
-      { id: "mo-blade", name: "Blade sharpening", interval: 25, lastDone: 0 },
-      { id: "mo-air", name: "Air filter", interval: 100, lastDone: 0 },
+      { id: "mo-lube8", name: "Initial lubrication", interval: 8, lastDone: 0, firstDue: 8, once: true, intervalLabel: "Initial service at 8 hours" },
+      { id: "mo-lube", name: "Deck and axle lubrication", interval: 25, lastDone: 0, intervalLabel: "Every 25 hours" },
+      { id: "mo-oil", name: "Oil change", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-blade", name: "Blade sharpening", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-air", name: "Air filter", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-fuel", name: "Fuel filter", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-spark", name: "Spark plug", interval: 50, lastDone: 0, months: 12, intervalLabel: "Yearly or every 50 hours" },
+      { id: "mo-valve", name: "Valve clearance", interval: 200, lastDone: 0, intervalLabel: "Every 200 hours" },
     ],
   },
   {
@@ -204,11 +540,19 @@ export const fleet: Vehicle[] = [
     trailAngle: 0,
     mpg: "80–120+",
     fuel: "Gasoline",
+    engine: null,
     rockauto: null,
+    schedule: {
+      found: false,
+      title: "Manufacturer schedule not found",
+      detail:
+        "This 2019 used moped has no make, model, or engine on file, and the garage photos do not identify one machine. A factory schedule cannot be applied. The hour items below are the previous Axlehouse shop intervals, not a manufacturer recommendation.",
+      url: null,
+    },
     services: [
-      { id: "mp-oil", name: "Oil change", interval: 10, lastDone: 0 },
-      { id: "mp-brake", name: "Brake check", interval: 15, lastDone: 2 },
-      { id: "mp-tire", name: "Tire inspection", interval: 20, lastDone: 0 },
+      { id: "mp-oil", name: "Oil change", interval: 10, lastDone: 0, intervalLabel: "Shop interval: every 10 hours" },
+      { id: "mp-brake", name: "Brake check", interval: 15, lastDone: 2, intervalLabel: "Shop interval: every 15 hours" },
+      { id: "mp-tire", name: "Tire inspection", interval: 20, lastDone: 0, intervalLabel: "Shop interval: every 20 hours" },
     ],
   },
 ];
@@ -270,10 +614,16 @@ export function fitFor(id: string): Fit {
   };
 }
 
+export function vehiclePhoto(vehicle: Vehicle, mods: Mods): string {
+  if (mods.armor && vehicle.imageArmor) return vehicle.imageArmor;
+  return vehicle.image;
+}
+
 export function boltLabels(id: string): { rack: string; armor: string } {
   if (id === "elantra") return { rack: "Rear wing", armor: "Side skirts" };
   if (id === "mower") return { rack: "Cargo rack", armor: "Brush guard" };
   if (id === "moped") return { rack: "Rear rack", armor: "Crash bars" };
+  if (id === "tacoma") return { rack: "Roof rack", armor: "Rhino Liner tube sliders" };
   return { rack: "Roof rack", armor: "Rock sliders" };
 }
 
@@ -304,7 +654,7 @@ export const PARTS: Part[] = [
     vehicles: ["4runner", "tacoma"],
     source: "Toyota form",
     label: "Cross bars",
-    detail: "Toyota roof-rack cross bars. 132 lb on the 4Runner rails.",
+    detail: "Toyota roof-rack cross bars for the factory rails.",
     isOn: (mods) => mods.rack && mods.rackKind === "crossbars",
     on: { rack: true, rackKind: "crossbars" },
     off: { rack: false },
@@ -325,16 +675,16 @@ export const PARTS: Part[] = [
     source: "Toyota form",
     label: "Rock rails",
     detail: "Genuine Toyota rock rails, steel, black powder coat.",
-    isOn: (mods) => mods.armor && mods.sliderStyle === "tube" && mods.sliderAngle === 0,
+    isOn: (mods) => mods.armor && mods.sliderStyle === "tube",
     on: { armor: true, sliderStyle: "tube", sliderAngle: 0 },
     off: { armor: false, sliderAngle: 0 },
   },
   {
     id: "boards",
-    vehicles: ["4runner", "tacoma"],
+    vehicles: ["4runner"],
     source: "Toyota form",
     label: "Running boards",
-    detail: "4Runner running boards, or Tacoma cast-aluminum boards.",
+    detail: "4Runner running boards.",
     isOn: (mods) => mods.armor && mods.sliderStyle === "step" && mods.sliderAngle === 0,
     on: { armor: true, sliderStyle: "step", sliderAngle: 0 },
     off: { armor: false },
@@ -343,11 +693,11 @@ export const PARTS: Part[] = [
     id: "tube-steps",
     vehicles: ["tacoma"],
     source: "Toyota form",
-    label: "Predator steps",
-    detail: "2016 Tacoma accessory guide: Predator tube steps.",
+    label: "Rhino Liner tube sliders",
+    detail: "Rhino Liner coated tube rock sliders, straight along the rocker.",
     isOn: (mods) => mods.armor && mods.sliderStyle === "tube" && mods.sliderAngle === 0,
     on: { armor: true, sliderStyle: "tube", sliderAngle: 0 },
-    off: { armor: false },
+    off: { armor: false, sliderAngle: 0 },
   },
   {
     id: "bed",
@@ -453,7 +803,7 @@ export const PARTS: Part[] = [
     id: "trd-skid",
     vehicles: ["4runner"],
     source: "Toyota form",
-    label: "TRD skid",
+    label: "TRD front skid plate",
     detail: "TRD-stamped aluminum front skid from the 2023 order sheet.",
     isOn: (mods) => mods.skid === "front",
     on: { skid: "front" },
@@ -500,24 +850,138 @@ export function formatUsage(value: number, unit: Unit): string {
   return `${shown} ${unit}`;
 }
 
-export function remain(service: Service, usage: number, lastOverride?: number): number {
-  const last = lastOverride ?? service.lastDone;
-  return service.interval - (usage - last);
+export function lastReading(service: Service, lastOverride?: number): number {
+  return lastOverride ?? service.lastDone;
 }
 
-export function serviceTone(left: number, interval: number): "due" | "soon" | "ok" {
+export function nextDuePoint(service: Service, last: number): DuePoint | null {
+  if (!service.duePoints?.length) return null;
+  return service.duePoints.find((point) => last < point.miles) ?? null;
+}
+
+export function serviceComplete(service: Service, last: number): boolean {
+  if (service.duePoints?.length) return nextDuePoint(service, last) === null;
+  return Boolean(service.once && typeof service.firstDue === "number" && last >= service.firstDue);
+}
+
+export function activeInterval(service: Service, last: number): number {
+  if (service.duePoints?.length) {
+    const point = nextDuePoint(service, last);
+    if (!point) return service.duePoints[service.duePoints.length - 1]?.miles ?? service.interval;
+    const index = service.duePoints.indexOf(point);
+    const previous = index > 0 ? (service.duePoints[index - 1]?.miles ?? 0) : 0;
+    return Math.max(1, point.miles - previous);
+  }
+  if (typeof service.firstDue === "number" && last < service.firstDue) return service.firstDue;
+  return service.interval;
+}
+
+export function activeMonths(service: Service, last: number): number | undefined {
+  if (service.duePoints?.length) return nextDuePoint(service, last)?.months;
+  if (typeof service.firstMonths === "number" && last < (service.firstDue ?? 0)) return service.firstMonths;
+  return service.months;
+}
+
+export function nextDueReading(service: Service, last: number): number {
+  if (service.duePoints?.length) {
+    const point = nextDuePoint(service, last);
+    return point ? point.miles : last;
+  }
+  if (service.once && typeof service.firstDue === "number" && last >= service.firstDue) return last;
+  if (typeof service.firstDue === "number" && last < service.firstDue) return service.firstDue;
+  return last + service.interval;
+}
+
+export function remain(service: Service, usage: number, lastOverride?: number): number {
+  const last = lastReading(service, lastOverride);
+  if (serviceComplete(service, last)) return service.interval;
+  return nextDueReading(service, last) - usage;
+}
+
+export function serviceTone(left: number, interval: number): Tone {
   if (left <= interval * 0.12) return "due";
   if (left <= interval * 0.35) return "soon";
   return "ok";
 }
 
-export function healthScore(vehicle: Vehicle, overrides: Record<string, number>): number {
+export function monthsBetween(fromIso: string, to = new Date()): number {
+  const [year, month, day] = fromIso.split("-").map(Number);
+  if (!year || !month || !day) return 0;
+  const start = new Date(year, month - 1, day);
+  let months = (to.getFullYear() - start.getFullYear()) * 12 + (to.getMonth() - start.getMonth());
+  if (to.getDate() < start.getDate()) months -= 1;
+  return Math.max(0, months);
+}
+
+export function monthsLeft(service: Service, lastDate: string | undefined, last: number, asOf = new Date()): number | null {
+  if (!lastDate) return null;
+  if (serviceComplete(service, last)) return null;
+  const span = activeMonths(service, last);
+  if (!span) return null;
+  return span - monthsBetween(lastDate, asOf);
+}
+
+export function timeTone(service: Service, lastDate: string | undefined, last: number, asOf = new Date()): Tone | null {
+  const left = monthsLeft(service, lastDate, last, asOf);
+  if (left === null) return null;
+  const span = activeMonths(service, last);
+  if (!span) return null;
+  return serviceTone(left, span);
+}
+
+export function worseTone(a: Tone, b: Tone | null): Tone {
+  if (a === "due" || b === "due") return "due";
+  if (a === "soon" || b === "soon") return "soon";
+  return "ok";
+}
+
+export function itemStatus(
+  service: Service,
+  usage: number,
+  lastOverride?: number,
+  lastDate?: string,
+  asOf = new Date(),
+): ItemStatus {
+  const last = lastReading(service, lastOverride);
+  const complete = serviceComplete(service, last);
+  const milesLeft = remain(service, usage, last);
+  const mileageTone = complete ? "ok" : serviceTone(milesLeft, activeInterval(service, last));
+  const date = lastDate ?? null;
+  const timeLeft = monthsLeft(service, date ?? undefined, last, asOf);
+  const timed = timeTone(service, date ?? undefined, last, asOf);
+  return {
+    last,
+    lastDate: date,
+    milesLeft,
+    monthsLeft: timeLeft,
+    mileageTone,
+    timeTone: timed,
+    tone: worseTone(mileageTone, timed),
+    complete,
+  };
+}
+
+export function healthScore(
+  vehicle: Vehicle,
+  overrides: Record<string, number>,
+  lastDates: Record<string, string> = {},
+  asOf = new Date(),
+): number {
   let penalty = 0;
   for (const service of vehicle.services) {
-    const left = remain(service, vehicle.usage, overrides[service.id]);
-    const tone = serviceTone(left, service.interval);
-    if (tone === "due") penalty += 12;
-    else if (tone === "soon") penalty += 5;
+    const status = itemStatus(service, vehicle.usage, overrides[service.id], lastDates[service.id], asOf);
+    if (status.tone === "due") penalty += 12;
+    else if (status.tone === "soon") penalty += 5;
   }
   return Math.max(48, 96 - penalty);
+}
+
+export function dueCountFor(
+  vehicle: Vehicle,
+  overrides: Record<string, number>,
+  lastDates: Record<string, string> = {},
+  asOf = new Date(),
+): number {
+  return vehicle.services.filter((service) => itemStatus(service, vehicle.usage, overrides[service.id], lastDates[service.id], asOf).tone === "due")
+    .length;
 }
