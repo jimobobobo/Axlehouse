@@ -20,6 +20,11 @@ export type Vehicle = {
   usage: number;
   unit: Unit;
   image: string;
+  /**
+   * Photo used when rock sliders are on. The 4Runner stage swaps this in
+   * and never draws slider lines or bars over either shot.
+   */
+  imageArmor?: string;
   facing: Facing;
   scene: Scene;
   trailAngle: number;
@@ -143,6 +148,7 @@ export const fleet: Vehicle[] = [
     usage: 36500,
     unit: "miles",
     image: "/fleet/4runner-build.png",
+    imageArmor: "/fleet/4runner-build-sliders.png",
     facing: "left",
     scene: "crawl",
     trailAngle: 20,
@@ -304,6 +310,11 @@ export function fitFor(id: string): Fit {
   };
 }
 
+export function vehiclePhoto(vehicle: Vehicle, mods: Mods): string {
+  if (mods.armor && vehicle.imageArmor) return vehicle.imageArmor;
+  return vehicle.image;
+}
+
 export function boltLabels(id: string): { rack: string; armor: string } {
   if (id === "elantra") return { rack: "Rear wing", armor: "Side skirts" };
   if (id === "mower") return { rack: "Cargo rack", armor: "Brush guard" };
@@ -359,7 +370,7 @@ export const PARTS: Part[] = [
     source: "Toyota form",
     label: "Rock rails",
     detail: "Genuine Toyota rock rails, steel, black powder coat.",
-    isOn: (mods) => mods.armor && mods.sliderStyle === "tube" && mods.sliderAngle === 0,
+    isOn: (mods) => mods.armor && mods.sliderStyle === "tube",
     on: { armor: true, sliderStyle: "tube", sliderAngle: 0 },
     off: { armor: false, sliderAngle: 0 },
   },

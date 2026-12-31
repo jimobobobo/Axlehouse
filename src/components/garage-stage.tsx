@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Mods, Vehicle } from "@/lib/fleet";
-import { fitFor } from "@/lib/fleet";
+import { fitFor, vehiclePhoto } from "@/lib/fleet";
 import { bakeLook, boundsOf, cutoutFrom, type BBox } from "@/lib/cutout";
 import type { WeatherKind, WeatherNow } from "@/lib/weather";
 
@@ -185,6 +185,10 @@ function drawBolts(
   // The Tacoma photo already shows the Cali Raised step sliders.
   if (vehicle.id === "tacoma" && mods.sliderStyle === "step" && mods.sliderAngle === 0) return;
 
+  // The 4Runner uses the build-card photo, or imageArmor when sliders are on.
+  // Never paint slider lines or bars over either shot.
+  if (vehicle.id === "4runner") return;
+
   if (vehicle.id === "mower" || vehicle.id === "moped") {
     along(fit.rocker, 0, (len) => {
       ctx.strokeStyle = "#1c201c";
@@ -268,7 +272,7 @@ export function GarageStage({
       cutout = cutoutFrom(img);
       box = boundsOf(cutout);
     };
-    img.src = vehicle.image;
+    img.src = vehiclePhoto(vehicle, mods);
 
     const bg = new Image();
     bg.onload = () => {
