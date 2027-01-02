@@ -93,7 +93,7 @@ function lookLine(parts: InstalledPart[]): string {
 }
 
 function finishLine(vehicle: Vehicle, _mods: Mods): string {
-  if (vehicle.id === "4runner") return "TRD Off-Road Premium";
+  if (vehicle.id === "4runner") return "Magnetic Gray Metallic";
   if (vehicle.id === "tacoma") return "Gunmetal Gray Metallic";
   if (vehicle.id === "elantra") return "Sports N";
   return vehicle.fuel;

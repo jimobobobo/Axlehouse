@@ -119,7 +119,7 @@ export function absoluteShareUrl(token: string): string {
 
 export function stockPaintLabel(vehicle: Vehicle): string {
   if (vehicle.id === "tacoma") return "Gunmetal gray metallic";
-  if (vehicle.id === "4runner") return "Gunmetal gray";
+  if (vehicle.id === "4runner") return "Magnetic Gray Metallic";
   if (vehicle.id === "elantra") return "Black paint";
   if (vehicle.id === "mower") return "John Deere green";
   return "Stock finish";
