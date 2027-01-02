@@ -6,6 +6,7 @@ dist
 .grok
 artifacts
 screenshots
+sites/public/dist
 *.log
 .env
 .env.*

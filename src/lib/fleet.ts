@@ -51,8 +51,8 @@ export type Vehicle = {
   unit: Unit;
   image: string;
   /**
-   * Photo used when rock sliders are on. The 4Runner stage swaps this in
-   * and never draws slider lines or bars over either shot.
+   * Photo used when a tube slider product is installed on the 4Runner.
+   * Step-style sliders keep the base photo. Nothing is drawn over either shot.
    */
   imageArmor?: string;
   facing: Facing;
@@ -141,7 +141,7 @@ export function startingMods(vehicleId: string): Mods {
     };
   }
   if (vehicleId === "4runner") {
-    return { ...DEFAULT_MODS, skid: "front", tires: "wildpeak" };
+    return { ...DEFAULT_MODS, skid: "front", sliderStyle: "step" };
   }
   return { ...DEFAULT_MODS };
 }
@@ -615,7 +615,9 @@ export function fitFor(id: string): Fit {
 }
 
 export function vehiclePhoto(vehicle: Vehicle, mods: Mods): string {
-  if (mods.armor && vehicle.imageArmor) return vehicle.imageArmor;
+  // The 4Runner slider photo is only for an installed tube slider product.
+  // Step-style sliders and the stock truck keep the base photo.
+  if (vehicle.id === "4runner" && mods.armor && mods.sliderStyle === "tube" && vehicle.imageArmor) return vehicle.imageArmor;
   return vehicle.image;
 }
 

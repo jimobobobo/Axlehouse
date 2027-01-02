@@ -14,15 +14,17 @@ export function ShareBuild({
   vehicle,
   mods,
   done,
+  installed = [],
 }: {
   vehicle: Vehicle;
   mods: Mods;
   done: Record<string, number>;
+  installed?: string[];
 }) {
   const [open, setOpen] = useState(false);
   const snapshot = useMemo(
-    () => snapshotFrom(vehicle, mods, done, vehicle.usage),
-    [vehicle, mods, done],
+    () => snapshotFrom(vehicle, mods, done, vehicle.usage, installed),
+    [vehicle, mods, done, installed],
   );
 
   return (

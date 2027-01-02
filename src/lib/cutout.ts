@@ -1,6 +1,3 @@
-import type { Mods, PaintId, WheelId } from "@/lib/fleet";
-import { PAINTS, WHEELS } from "@/lib/fleet";
-
 export type BBox = { x: number; y: number; w: number; h: number };
 
 function isKey(r: number, g: number, b: number): boolean {
@@ -67,84 +64,13 @@ export function boundsOf(canvas: HTMLCanvasElement): BBox {
   return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
 }
 
-function hexRgb(hex: string): [number, number, number] {
-  const n = Number.parseInt(hex.slice(1), 16);
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-}
-
-function paintHex(id: PaintId): string | null {
-  return PAINTS.find((p) => p.id === id)?.hex ?? null;
-}
-
-function wheelHex(id: WheelId): string | null {
-  return WHEELS.find((w) => w.id === id)?.hex ?? null;
-}
-
-function recolor(r: number, g: number, b: number, pr: number, pg: number, pb: number, mix: number): [number, number, number] {
-  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-  const plum = Math.max(18, 0.2126 * pr + 0.7152 * pg + 0.0722 * pb);
-  const scale = Math.min(1.7, Math.max(0.18, lum / plum));
-  const nr = pr * scale;
-  const ng = pg * scale;
-  const nb = pb * scale;
-  return [r * (1 - mix) + nr * mix, g * (1 - mix) + ng * mix, b * (1 - mix) + nb * mix];
-}
-
-export function bakeLook(source: HTMLCanvasElement, box: BBox, mods: Mods, vehicleId?: string): HTMLCanvasElement {
+/** Copy the cutout. Paint, glass, and wheel color are never changed. */
+export function bakeLook(source: HTMLCanvasElement, _box?: BBox, _mods?: unknown, _vehicleId?: string): HTMLCanvasElement {
   const canvas = document.createElement("canvas");
   canvas.width = source.width;
   canvas.height = source.height;
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const ctx = canvas.getContext("2d");
   if (!ctx) return canvas;
   ctx.drawImage(source, 0, 0);
-  const paint = paintHex(mods.paint);
-  // The Tacoma build photo already has black wheels. Recoloring them would alter the approved shot.
-  const wheel = vehicleId === "tacoma" && mods.wheels === "black" ? null : wheelHex(mods.wheels);
-  if (!paint && !wheel && mods.tint === 0) return canvas;
-  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const d = image.data;
-  const [pr, pg, pb] = paint ? hexRgb(paint) : [0, 0, 0];
-  const [wr, wg, wb] = wheel ? hexRgb(wheel) : [0, 0, 0];
-  const wheelTop = box.y + box.h * 0.74;
-  const cx = box.x + box.w * 0.5;
-  const cy = box.y + box.h * 0.36;
-  const rx = box.w * 0.34;
-  const ry = box.h * 0.2;
-  for (let y = box.y; y <= box.y + box.h; y++) {
-    for (let x = box.x; x <= box.x + box.w; x++) {
-      const i = (y * canvas.width + x) * 4;
-      const a = d[i + 3] ?? 0;
-      if (a < 24) continue;
-      let r = d[i] ?? 0;
-      let g = d[i + 1] ?? 0;
-      let b = d[i + 2] ?? 0;
-      const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      const inWheel = y > wheelTop && lum < 150;
-      const dx = (x - cx) / rx;
-      const dy = (y - cy) / ry;
-      const inGlass = dx * dx + dy * dy < 1 && lum > 30 && lum < 210;
-      if (inWheel && wheel) {
-        const next = recolor(r, g, b, wr, wg, wb, 0.72);
-        r = next[0];
-        g = next[1];
-        b = next[2];
-      } else if (!inWheel && !inGlass && paint && lum > 22 && lum < 220) {
-        const next = recolor(r, g, b, pr, pg, pb, 0.8);
-        r = next[0];
-        g = next[1];
-        b = next[2];
-      }
-      if (inGlass && mods.tint > 0) {
-        const k = 1 - mods.tint * 0.82;
-        r *= k;
-        g *= k;
-        b *= k;
-      }
-      d[i] = Math.max(0, Math.min(255, r));
-      d[i + 1] = Math.max(0, Math.min(255, g));
-      d[i + 2] = Math.max(0, Math.min(255, b));
-    }
-  }
-  ctx.putImageData(image, 0, 0);
   return canvas;
 }

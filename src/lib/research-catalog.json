@@ -1,0 +1,3503 @@
+[
+  {
+    "id": "rs-rci-tacoma-short",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "2016-2023 Tacoma 4WD Double Cab with 5 ft bed (also Access Cab 6 ft). Double Cab long bed (6 ft) needs RCI's separate long-bed listing. 2 inch square main tube, 5 or 20 degree angle.",
+    "category": "Rock sliders",
+    "brand": "RCI Offroad",
+    "productName": "RCI Rock Sliders, 2016-2023 Tacoma (Access Cab and Double Cab short bed)",
+    "listPriceUsd": {
+      "min": 999.0,
+      "max": 1239.0,
+      "note": "NVMOS sale prices by angle/finish/top plate; compare-at (regular) prices $1,249-$1,549"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Trail Tacoma owners say the kick-out helps them get around rocks and tight spots, and one called them easy to install.",
+      "SlashGear found some 4Runner owners reporting early rust or powder coat failure on RCI sliders."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": "5ft",
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://nvmos.com/products/rci-rock-sliders-2016-2023-toyota-tacoma-access-cab-and-double-cab",
+    "imageUrl": "https://nvmos.com/cdn/shop/files/rci_385.jpg?v=1792030022",
+    "sourceUrls": [
+      "https://nvmos.com/products/rci-rock-sliders-2016-2023-toyota-tacoma-access-cab-and-double-cab",
+      "https://trailtacoma.com/3rd-gen/rock-sliders-with-kick-outs-tacoma/",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "priceNote": "Brand site rcimetalworks.com returned a bot-check page, so a retailer page is used.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-westcott-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "2016-2023 Tacoma 4WD. Seller offers Short Bed and Long Bed choices, so pick the bed length when ordering. HREW/DOM and MIG/TIG options.",
+    "category": "Rock sliders",
+    "brand": "Westcott Designs",
+    "productName": "Westcott Designs Rock Sliders, Toyota Tacoma (2016-2023)",
+    "listPriceUsd": {
+      "min": 849.0,
+      "max": 1249.0,
+      "note": "by bed size, material and weld type"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "SlashGear ranked Westcott the top 4Runner slider brand for its options, pricing and long list of positive owner reviews.",
+      "A Trail Tacoma owner liked the kick-out for security on rocks and the bigger step area for reaching roof gear."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://truckbrigade.com/collections/2016-toyota-tacoma-accessories/products/westcott-designs-rock-sliders-toyota-tacoma-2016",
+    "imageUrl": "https://truckbrigade.com/cdn/shop/files/westcott-designs-rock-sliders-toyota-tacoma-2016-2023-678154.jpg?v=1717473304",
+    "sourceUrls": [
+      "https://truckbrigade.com/collections/2016-toyota-tacoma-accessories/products/westcott-designs-rock-sliders-toyota-tacoma-2016",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/",
+      "https://trailtacoma.com/3rd-gen/rock-sliders-with-kick-outs-tacoma/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-cbi-overland-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "CBI says designed for 2016-2023 Tacomas; choose Double Cab Short Bed/Access Cab or Double Cab Long Bed. Not compatible with 2WD models. Kick-out optional.",
+    "category": "Rock sliders",
+    "brand": "CBI Offroad",
+    "productName": "CBI Toyota Tacoma Overland Bolt-On Rock Sliders (2005-2023)",
+    "listPriceUsd": {
+      "min": 1300.0,
+      "max": 1380.0,
+      "note": "bare metal to powder coat black"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Trail Tacoma owners picked CBI kick-out sliders because they are strong enough to jack the truck from and work as a step to reach roof gear."
+    ],
+    "installDifficulty": "moderate",
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://cbioffroadfab.com/product/t2-t3-toyota-tacoma-overland-bolt-on-rock-sliders/",
+    "imageUrl": "https://cbioffroadfab.sfo2.digitaloceanspaces.com/wp-content/uploads/tacomaoverland-Sliders-2.jpg",
+    "sourceUrls": [
+      "https://cbioffroadfab.com/product/t2-t3-toyota-tacoma-overland-bolt-on-rock-sliders/",
+      "https://trailtacoma.com/3rd-gen/rock-sliders-with-kick-outs-tacoma/"
+    ],
+    "installNote": "CBI lists an estimated install time of about 1 hour.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-cali-raised-step-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "2005-2023 Tacoma Access Cab, Double Cab short bed and Double Cab long bed; choose cab and bed when ordering. Flat 0 degree step. Bedliner finish available.",
+    "category": "Rock sliders",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Step Edition Rock Sliders for 2005-2023 (2nd & 3rd Gen) Toyota Tacoma",
+    "listPriceUsd": {
+      "min": 962.99,
+      "max": 1457.99,
+      "note": "by kick-out, filler plate and finish"
+    },
+    "rating": 4.85,
+    "reviewCount": 105,
+    "reviewThemes": [
+      "Owners rate the build quality highly; SlashGear noted the most common complaint is weak install instructions."
+    ],
+    "installDifficulty": "moderate",
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/step-edition-rock-sliders-for-2005-2023-toyota-tacoma",
+    "imageUrl": "https://caliraisedled.com/cdn/shop/files/Step_Edition_rock_slider_on_Toyota_Tacoma_parked_on_a_rocky_trail.png?v=1783964792",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/step-edition-rock-sliders-for-2005-2023-toyota-tacoma",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "installNote": "Seller says installs in about 1 to 2 hours with no drilling.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-c4-tacoma-short",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "2016-2023 Tacoma, fits Access Cab long bed and Double Cab short bed only. Double Cab long bed (6 ft) is not listed for this slider.",
+    "category": "Rock sliders",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication Tacoma Rock Runner Sliders, 3rd Gen, 2016-2023",
+    "listPriceUsd": {
+      "min": 1249.0,
+      "max": 1399.0,
+      "note": "raw to powder coat"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "C4 describes them as a bolt-on slider that doubles as a step; raw steel needs paint or powder coat before install."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": "5ft",
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/tacoma-rock-runner-sliders-3rd-gen-2016",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/3rdGenTacomaRockRunnerSlidersCover.jpg?v=1753397365",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/tacoma-rock-runner-sliders-3rd-gen-2016"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-white-knuckle-tacoma-short",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "White Knuckle's 3rd gen 2016-2023 Tacoma slider; the Double Cab Long Bed has its own listing, so this one is the short-bed/standard version.",
+    "category": "Rock sliders",
+    "brand": "White Knuckle Off Road",
+    "productName": "White Knuckle Toyota Tacoma 3rd Gen 2016-2023 Rock Sliders",
+    "listPriceUsd": 820.0,
+    "rating": 5.0,
+    "reviewCount": 5,
+    "reviewThemes": [
+      "SlashGear found only positive owner comments on White Knuckle sliders, citing clean welds, good service and sturdy build."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": "5ft",
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://white-knuckleoffroad.com/products/toyota-tacoma-3rd-gen-2016-2023-rock-sliders",
+    "imageUrl": "https://white-knuckleoffroad.com/cdn/shop/files/Tacoma-Rock-Sliders-WKORP-1.jpg?v=1729709167",
+    "sourceUrls": [
+      "https://white-knuckleoffroad.com/products/toyota-tacoma-3rd-gen-2016-2023-rock-sliders",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "fitmentCaveat": "Bed fitment inferred from the separate Double Cab Long Bed listing; confirm with the maker.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-white-knuckle-tacoma-long",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Double Cab Long Bed (6 ft) version for 2016-2023 Tacoma.",
+    "category": "Rock sliders",
+    "brand": "White Knuckle Off Road",
+    "productName": "White Knuckle Toyota Tacoma 3rd Gen 2016-2023 Double Cab Long Bed Rock Sliders",
+    "listPriceUsd": 985.0,
+    "rating": 5.0,
+    "reviewCount": 2,
+    "reviewThemes": [
+      "SlashGear found only positive owner comments on White Knuckle sliders, citing clean welds, good service and sturdy build."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": "6ft",
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://white-knuckleoffroad.com/products/toyota-tacoma-3rd-gen-2016-2023-double-cab-long-bed-rock-sliders",
+    "imageUrl": "https://white-knuckleoffroad.com/cdn/shop/files/Tacoma-Double-Cab-Long-Bed-WKORP-1.jpg?v=1729709568",
+    "sourceUrls": [
+      "https://white-knuckleoffroad.com/products/toyota-tacoma-3rd-gen-2016-2023-double-cab-long-bed-rock-sliders"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-backwoods-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "2010-2024 5th gen 4Runner. Seller says works with and without KDSS. Fits Limited trim only after removing the factory side skirt.",
+    "category": "Rock sliders",
+    "brand": "Backwoods Adventure Mods",
+    "productName": "Backwoods Adventure Mods Toyota 5th Gen 4Runner Rock Sliders (2010-2024)",
+    "listPriceUsd": 1150.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "The Daily 4Runner picked it as best overall: 1.75 inch DOM tubing, a flat step with bedlined aluminum top plate, and KDSS-friendly."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://td4r.com/products/toyota-5th-gen-4runner-rock-sliders-2010-2024",
+    "imageUrl": "https://td4r.com/cdn/shop/files/5th-gen-toyota-4runner-rock-sliders.webp?v=1793895610",
+    "sourceUrls": [
+      "https://td4r.com/products/toyota-5th-gen-4runner-rock-sliders-2010-2024",
+      "https://td4r.com/blogs/4runner-reviews-guides/best-rock-sliders-5th-gen-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-cbi-overland-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "2010-2024 5th gen 4Runner. CBI says it may not be compatible with 2WD models. KDSS fitment is not stated on the product page; The Daily 4Runner says check KDSS before ordering.",
+    "category": "Rock sliders",
+    "brand": "CBI Offroad",
+    "productName": "CBI Toyota 4Runner Overland Bolt-On Rock Sliders (2010-2024)",
+    "listPriceUsd": {
+      "min": 1100.0,
+      "max": 1180.0,
+      "note": "bare metal to powder coat black"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "The Daily 4Runner calls it the most configurable pick: HREW or DOM tubing, optional kickouts, bolt-on with no welding."
+    ],
+    "installDifficulty": "moderate",
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://cbioffroadfab.com/product/5th-gen-toyota-4runner-overland-series-bolt-on-rock-sliders/",
+    "imageUrl": "https://cbioffroadfab.sfo2.digitaloceanspaces.com/wp-content/uploads/4runnerOverland-Sliders-1-1.jpg",
+    "sourceUrls": [
+      "https://cbioffroadfab.com/product/5th-gen-toyota-4runner-overland-series-bolt-on-rock-sliders/",
+      "https://td4r.com/blogs/4runner-reviews-guides/best-rock-sliders-5th-gen-4runner"
+    ],
+    "installNote": "CBI lists install time of about 1 hour.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-cali-raised-step-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "2010-2024 5th gen 4Runner. Seller says fits with or without KDSS. Limited and TRD Sport with X-REAS fit only after removing X-REAS and side moldings (not Jimmy's TRD Off-Road).",
+    "category": "Rock sliders",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Step Edition Bolt On Rock Sliders for 2010-2024 (5th Gen) Toyota 4Runner",
+    "listPriceUsd": {
+      "min": 818.99,
+      "max": 1313.99,
+      "note": "by kick-out, filler plate and finish; bedliner finish offered"
+    },
+    "rating": 4.82,
+    "reviewCount": 91,
+    "reviewThemes": [
+      "SlashGear reported 61 of 73 brand-site reviews were 5 stars praising build quality, with complaints mostly about poor install instructions."
+    ],
+    "installDifficulty": "moderate",
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/step-edition-bolt-on-rock-sliders-for-2010-2024-toyota-4runner",
+    "imageUrl": "https://caliraisedled.com/cdn/shop/files/2-Step-Edition-Bolt-On-Rock-Sliders-For-2010-2024-Toyota-4Runner.jpg?v=1783719268",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/step-edition-bolt-on-rock-sliders-for-2010-2024-toyota-4runner",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "installNote": "Seller says installs in about 1 to 2 hours with no drilling.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-c4-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "2014-2024 5th gen 4Runner (2010-2013 has a separate listing). Seller offers KDSS and Non-KDSS versions. Not compatible with Limited or 2022+ Sport models.",
+    "category": "Rock sliders",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication 4Runner Rock Sliders, 5th Gen, 2014-2024",
+    "listPriceUsd": {
+      "min": 1237.0,
+      "max": 1499.0,
+      "note": "by finish and KDSS option"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "C4 describes a bolt-on DOM tube slider that doubles as a step, with minor drilling and no welding."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/4runner-rock-sliders-5th-gen-2014",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/5thGen4RunnerSlidersCover.jpg?v=1753397589",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/4runner-rock-sliders-5th-gen-2014"
+    ],
+    "kdssNote": "Order the version that matches KDSS; flags.kdss 'either' means both versions are sold.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-rci-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "2010-2024 5th gen 4Runner. Seller says fully compatible with KDSS and non-KDSS. Not compatible with Limited without removing rocker trim; does not work with X-REAS models.",
+    "category": "Rock sliders",
+    "brand": "RCI Offroad",
+    "productName": "RCI Rock Sliders for 4Runner (2010-2024)",
+    "listPriceUsd": {
+      "min": 999.0,
+      "max": 1299.0,
+      "note": "by finish, top plate and angle"
+    },
+    "rating": 5.0,
+    "reviewCount": 5,
+    "reviewThemes": [
+      "SlashGear says most RCI store reviews praise fit and build, but some owners report rust or powder coat failure early on."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/rci-rock-sliders-for-4runner",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/RCI_Rock_Sliders_4Runner.jpg?v=1762201038",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/rci-rock-sliders-for-4runner",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-westcott-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "2010-2024 5th gen 4Runner. SlashGear says Westcott sliders are KDSS compatible. Kick-out, angle and top plate options.",
+    "category": "Rock sliders",
+    "brand": "Westcott Designs",
+    "productName": "Westcott Designs Sliders, 2010-2024 4Runner",
+    "listPriceUsd": {
+      "min": 1046.75,
+      "max": 2092.48,
+      "note": "Trail Grid Pro prices by material, weld, kick-out and top plates"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "SlashGear ranked Westcott best for 4Runner sliders, citing flexibility, solid pricing and many positive owner reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/collections/toyota-4runner-10-24/products/westcott-designs-sliders-10-23-4runner",
+    "imageUrl": "https://trailgridpro.com/cdn/shop/files/2798.jpg?v=1762198051",
+    "sourceUrls": [
+      "https://trailgridpro.com/collections/toyota-4runner-10-24/products/westcott-designs-sliders-10-23-4runner",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-rsg-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "2010-2024 5th gen 4Runner SR5, TRD Off-Road, TRD Pro. Seller says compatible with KDSS and non-KDSS. Limited and 2022+ TRD Sport need X-REAS and rocker trim removed.",
+    "category": "Rock sliders",
+    "brand": "RSG Off Road",
+    "productName": "RSG 2010-2024 Toyota 4Runner Rock Sliders",
+    "listPriceUsd": {
+      "min": 1099.0,
+      "max": 1249.0,
+      "note": "by kick-out, top plate and angle"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "SlashGear found only positive buyer comments, including owners who like them as a step for kids."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://rsgoffroad.com/products/2010-2024-toyota-4runner-rock-sliders",
+    "imageUrl": "https://rsgoffroad.com/cdn/shop/files/5G-4RNR-NoTopPlate_NoKickOut_Flat.jpg?v=1768346813",
+    "sourceUrls": [
+      "https://rsgoffroad.com/products/2010-2024-toyota-4runner-rock-sliders",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rs-white-knuckle-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "5th gen 4Runner 2010-2024 (also GX460). KDSS fitment not stated on the product page.",
+    "category": "Rock sliders",
+    "brand": "White Knuckle Off Road",
+    "productName": "White Knuckle Toyota 4Runner 5th Generation 2010-Newer / Lexus GX460 Rock Sliders",
+    "listPriceUsd": 770.0,
+    "rating": 5.0,
+    "reviewCount": 4,
+    "reviewThemes": [
+      "SlashGear found only positive owner comments, citing flawless welds, good service and sturdy construction; one buyer reported installing in under an hour."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://white-knuckleoffroad.com/products/toyota-4runner-5th-generation-2010-newer-lexus-gx460-rock-sliders",
+    "imageUrl": "https://white-knuckleoffroad.com/cdn/shop/files/4Runner-Rock-Sliders-WKORP.jpg?v=1729708978",
+    "sourceUrls": [
+      "https://white-knuckleoffroad.com/products/toyota-4runner-5th-generation-2010-newer-lexus-gx460-rock-sliders",
+      "https://www.slashgear.com/1969017/best-4runner-rock-sliders/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-prinsu-pro-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Prinsu Pro cab roof rack for 2005-2023 Tacoma Double Cab.",
+    "category": "Roof racks",
+    "brand": "Prinsu",
+    "productName": "Prinsu Pro Toyota Tacoma Double Cab Roof Rack (2005-2023)",
+    "listPriceUsd": {
+      "min": 1199.0,
+      "max": 1249.0,
+      "note": "by wind deflector option"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Victory 4x4's guide describes the Pro as the Original with upgraded crossbars and reinforced side rails."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://prinsu.com/product/prinsu-pro-toyota-tacoma-roof-rack-2005-2023/",
+    "imageUrl": "https://prinsu.nyc3.digitaloceanspaces.com/wp-content/uploads/PrinsuPro_tacoma-1-1-1-1.jpg",
+    "sourceUrls": [
+      "https://prinsu.com/product/prinsu-pro-toyota-tacoma-roof-rack-2005-2023/",
+      "https://www.victory4x4.com/BLOG_TACOMAUSARACKS.html"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-victory-evolution-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Victory 4x4 Evolution roof rack for 2nd & 3rd gen Tacoma (2005-2023).",
+    "category": "Roof racks",
+    "brand": "Victory 4x4",
+    "productName": "Victory 4x4 Evolution Series Roof Rack, Toyota Tacoma 2nd & 3rd Gen (05-23)",
+    "listPriceUsd": 774.0,
+    "rating": 5.0,
+    "reviewCount": 31,
+    "reviewThemes": [
+      "Victory pitches it as a light (41 lb) American-made rack with vehicle-specific steel mounts and a rear fairing."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.victory4x4.com/product/VT23RK.html",
+    "imageUrl": "https://www.victory4x4.com/mm5/graphics/00000001/3/VT23RK2-DBL_1_web.jpg",
+    "sourceUrls": [
+      "https://www.victory4x4.com/product/VT23RK.html",
+      "https://www.victory4x4.com/BLOG_TACOMAUSARACKS.html"
+    ],
+    "priceNote": "Product page shows $774; Victory's November 2026 guide says starts at $749.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-sherpa-grand-teton-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Sherpa Grand Teton for 2005-2023 Tacoma Double Cab.",
+    "category": "Roof racks",
+    "brand": "Sherpa Equipment Co.",
+    "productName": "Sherpa Grand Teton Roof Rack, 2005-2023 Tacoma Double Cab",
+    "listPriceUsd": 1259.0,
+    "rating": 4.86,
+    "reviewCount": 269,
+    "reviewThemes": [
+      "Victory 4x4's guide calls it the heavy-duty mounting choice, rated 400 lb dynamic / 700 lb static."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://sherpaec.com/products/grand-teton",
+    "imageUrl": "https://sherpaec.com/cdn/shop/files/Grand_Teton_3rd.png?v=1732136217",
+    "sourceUrls": [
+      "https://sherpaec.com/products/grand-teton",
+      "https://www.victory4x4.com/BLOG_TACOMAUSARACKS.html"
+    ],
+    "ratingNote": "Sherpa's review badge appears to be shared across racks (same 4.86/269 on Crestone and Needle).",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-sherpa-grand-teton-sport-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Sherpa Grand Teton Sport low-profile rack for 2005-2023 Tacoma Double Cab.",
+    "category": "Roof racks",
+    "brand": "Sherpa Equipment Co.",
+    "productName": "Sherpa Grand Teton Sport Low Profile Roof Rack, 2005-2023 Tacoma Double Cab",
+    "listPriceUsd": 909.0,
+    "rating": 4.8,
+    "reviewCount": 25,
+    "reviewThemes": [
+      "Victory 4x4's guide lists it as the simpler, lower-cost Sherpa option."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://sherpaec.com/products/grand-teton-sport",
+    "imageUrl": "https://sherpaec.com/cdn/shop/files/grand-teton-sport_cef7a97e-f7f0-47ab-b30e-43bf92c5330d.png?v=1732042353",
+    "sourceUrls": [
+      "https://sherpaec.com/products/grand-teton-sport",
+      "https://www.victory4x4.com/BLOG_TACOMAUSARACKS.html"
+    ],
+    "ratingNote": "Badge may be shared with Crestone Sport (same 4.80/25).",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-front-runner-slimline-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Front Runner Slimline II kit for 2005-2023 Tacoma Double Cab.",
+    "category": "Roof racks",
+    "brand": "Front Runner",
+    "productName": "Front Runner Slimline II Roof Rack Kit, Toyota Tacoma Double Cab 2005-2023",
+    "listPriceUsd": 1299.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A slatted rack system with a large accessory range; no product reviews shown on the seller page."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://gearlanders.com/products/front-runner-slimline-ii-roof-rack-toyota-tacoma-double-cab-2005-2023",
+    "imageUrl": "https://gearlanders.com/cdn/shop/files/KRTT002T-krtt002t-1.webp?v=1791052658",
+    "sourceUrls": [
+      "https://gearlanders.com/products/front-runner-slimline-ii-roof-rack-toyota-tacoma-double-cab-2005-2023"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-prinsu-pro-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Prinsu Pro full-length rack for 2010-2024 5th gen 4Runner.",
+    "category": "Roof racks",
+    "brand": "Prinsu",
+    "productName": "Prinsu Pro Toyota 4Runner Full Roof Rack (2010-2024)",
+    "listPriceUsd": 1399.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "The Daily 4Runner calls it the heavy lifter, with the highest published rating of the three racks it compared (700 lb dynamic / 1,200 lb static) and no drilling."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://cbioffroadfab.com/product/prinsu-pro-toyota-4runner-full-roof-rack-2010-2024/",
+    "imageUrl": "https://cbioffroadfab.sfo2.digitaloceanspaces.com/wp-content/uploads/PrinsuPRO-4Runner-FreeShipping-3-1.jpg",
+    "sourceUrls": [
+      "https://cbioffroadfab.com/product/prinsu-pro-toyota-4runner-full-roof-rack-2010-2024/",
+      "https://td4r.com/blogs/4runner-reviews-guides/prinsu-pro-vs-sherpa-vs-martin-5th-gen-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-sherpa-crestone-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Sherpa Crestone full-length rack for 2010-2024 4Runner.",
+    "category": "Roof racks",
+    "brand": "Sherpa Equipment Co.",
+    "productName": "Sherpa Crestone Roof Rack, 2010-2024 4Runner",
+    "listPriceUsd": 1559.0,
+    "rating": 4.86,
+    "reviewCount": 269,
+    "reviewThemes": [
+      "The Daily 4Runner notes rubber-sealed feet instead of silicone and a deliberately conservative rating (300 lb dynamic / 700 lb static)."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://sherpaec.com/products/crestone",
+    "imageUrl": "https://sherpaec.com/cdn/shop/files/Crestone.webp?v=1788898103",
+    "sourceUrls": [
+      "https://sherpaec.com/products/crestone",
+      "https://td4r.com/blogs/4runner-reviews-guides/prinsu-pro-vs-sherpa-vs-martin-5th-gen-4runner"
+    ],
+    "ratingNote": "Sherpa's review badge appears to be shared across racks.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-martin-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Martin Off-Road full-length rack for 2010-2024 5th gen 4Runner; built to order, about 2-3 weeks.",
+    "category": "Roof racks",
+    "brand": "Martin Off-Road",
+    "productName": "Martin Off-Road Full-Length Roof Rack, 5th Gen 4Runner (2010-2024)",
+    "listPriceUsd": 1099.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "The Daily 4Runner presents it as the value pick: no-drill 1/4 inch aluminum, hundreds less than the other two, but no published load rating."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://td4r.com/products/5th-gen-4runner-full-length-2010-2024",
+    "imageUrl": "https://td4r.com/cdn/shop/files/IMG_9461.jpg?v=1778165415",
+    "sourceUrls": [
+      "https://td4r.com/products/5th-gen-4runner-full-length-2010-2024",
+      "https://td4r.com/blogs/4runner-reviews-guides/prinsu-pro-vs-sherpa-vs-martin-5th-gen-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-front-runner-slimline-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Front Runner Slimline II kit for 5th gen 4Runner (2010-2024).",
+    "category": "Roof racks",
+    "brand": "Front Runner",
+    "productName": "Front Runner Slimline II Roof Rack Kit for 4Runner (2010-2024)",
+    "listPriceUsd": 1699.0,
+    "rating": 4.5,
+    "reviewCount": 2,
+    "reviewThemes": [
+      "A slatted rack with a large accessory range; only 2 reviews on this seller page."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/front-runner-4runner-5th-gen-slimline-ii-roof-rack-kit",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/Front_Runner_Slimline_II_Roof_Rack_Kit_4Runner.webp?v=1762198152",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/front-runner-4runner-5th-gen-slimline-ii-roof-rack-kit"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "rr-bajarack-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "BajaRack standard basket for 5th gen 4Runner (2010-2024).",
+    "category": "Roof racks",
+    "brand": "BajaRack",
+    "productName": "BajaRack 5th Gen 4Runner Roof Rack, Standard Basket (2010-2024)",
+    "listPriceUsd": {
+      "min": 1675.0,
+      "max": 1950.0,
+      "note": "rack only or rack + ladder"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A basket-style rack; no product reviews shown on the seller page."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://gearlanders.com/products/5th-gen-4runner-roof-rack-standard",
+    "imageUrl": "https://gearlanders.com/cdn/shop/products/BR-TY4RG5-01.jpg?v=1792360510",
+    "sourceUrls": [
+      "https://gearlanders.com/products/5th-gen-4runner-roof-rack-standard"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "lt-diode-ditch-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Diode Dynamics Stage Series Backlit Ditch Light Kit for 2016-2023 Tacoma (3rd gen). Not the 2024+ kit.",
+    "category": "Lighting",
+    "brand": "Diode Dynamics",
+    "productName": "Diode Dynamics Stage Series Backlit Ditch Light Kit for 2016-2023 Toyota Tacoma",
+    "listPriceUsd": {
+      "min": 99.95,
+      "max": 499.95,
+      "note": "$99.95 bracket-only; kits with SS3/C2 pods $339.95-$499.95"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Ditch lights are hood-hinge mounted pods that light up the sides of the trail; Tacoma owners often name lighting a first upgrade."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.diodedynamics.com/products/stage-series-backlit-ditch-light-kit-for-2016-2023-toyota-tacoma",
+    "imageUrl": "https://www.diodedynamics.com/cdn/shop/files/0b89022630f49664a95fede298012264.jpg?v=1793978069",
+    "sourceUrls": [
+      "https://www.diodedynamics.com/products/stage-series-backlit-ditch-light-kit-for-2016-2023-toyota-tacoma"
+    ],
+    "subcategory": "Ditch lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-baja-squadron-ditch-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Baja Designs Squadron ditch light kit for 2016-2023 Tacoma (3rd gen).",
+    "category": "Lighting",
+    "brand": "Baja Designs",
+    "productName": "Baja Designs Squadron Ditch Light Kit for Tacoma (2016-2023)",
+    "listPriceUsd": {
+      "min": 325.93,
+      "max": 549.88,
+      "note": "by Sport/Pro, color and pattern"
+    },
+    "rating": 4.91,
+    "reviewCount": 67,
+    "reviewThemes": [
+      "Seller reviews average 4.9 stars across 67 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/baja-designs-squadron-sport-ditch-lights-kit",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/products/image_06b9826d-cd67-4ebf-b085-2b78e8971972.jpg?v=1762198083",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/baja-designs-squadron-sport-ditch-lights-kit"
+    ],
+    "subcategory": "Ditch lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-cali-ditch-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Cali Raised low profile ditch light kit for 2016-2023 Tacoma (3rd gen).",
+    "category": "Lighting",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED 2016-2023 Toyota Tacoma Ditch Lights Kit (3rd Gen)",
+    "listPriceUsd": {
+      "min": 152.99,
+      "max": 170.99,
+      "note": "by pod and switch choice"
+    },
+    "rating": 4.9,
+    "reviewCount": 140,
+    "reviewThemes": [
+      "A budget ditch light kit with brackets, pods and harness; seller reviews average 4.9 stars."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/2016-2021-toyota-tacoma-ditch-light-brackets-kit",
+    "imageUrl": "https://caliraisedled.com/cdn/shop/products/TacomaDitchLights.png?v=1783719702",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/2016-2021-toyota-tacoma-ditch-light-brackets-kit"
+    ],
+    "subcategory": "Ditch lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-cali-fog-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Cali Raised LED fog light kit for 2016-2023 Tacoma.",
+    "category": "Lighting",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Fog Light Kit for Tacoma (2016-2023)",
+    "listPriceUsd": 189.99,
+    "rating": 4.88,
+    "reviewCount": 34,
+    "reviewThemes": [
+      "Seller reviews average about 4.9 stars across 34 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/cali-raised-led-fog-light-replacement-kit-2016-current",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/5_607db0be-1449-48da-8e46-e44aab748061.jpg?v=1781189372",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/cali-raised-led-fog-light-replacement-kit-2016-current"
+    ],
+    "subcategory": "Fog lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-baja-squadron-r-fog-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Baja Designs Squadron-R 2.0 Sport fog pocket kit for Tacoma 2012-2023.",
+    "category": "Lighting",
+    "brand": "Baja Designs",
+    "productName": "Baja Designs Squadron-R 2.0 Sport Fog Pocket Light Kit for Tacoma (2012-2023)",
+    "listPriceUsd": 443.95,
+    "rating": 3.75,
+    "reviewCount": 4,
+    "reviewThemes": [
+      "Only 4 seller reviews, averaging 3.75 stars, so treat the rating as thin."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/baja-designs-squadron-r-2-0-sport-fog-pocket-light-kit-for-tacoma-2012-2023",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/Baja-Designs-Squadron-R-2.0-Sport-Fog-Pocket-Light-Kit-For-Tacoma-2012-2023-1.jpg?v=1777413581",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/baja-designs-squadron-r-2-0-sport-fog-pocket-light-kit-for-tacoma-2012-2023"
+    ],
+    "subcategory": "Fog lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-diode-ditch-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Diode Dynamics Stage Series Backlit Ditch Light Kit for 2010-2024 4Runner (5th gen). Not the 2025+ kit.",
+    "category": "Lighting",
+    "brand": "Diode Dynamics",
+    "productName": "Diode Dynamics Stage Series Backlit Ditch Light Kit for 2010-2024 Toyota 4Runner",
+    "listPriceUsd": {
+      "min": 99.95,
+      "max": 499.95,
+      "note": "$99.95 bracket-only; kits with pods $319.95-$499.95"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Ditch lights are hood-hinge mounted pods that light up the sides of the trail."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.diodedynamics.com/products/stage-series-backlit-ditch-light-kit-for-2010-2024-toyota-4runner",
+    "imageUrl": "https://www.diodedynamics.com/cdn/shop/files/5e2d7ec780c591c378f64ee58bd2c25e.jpg?v=1793978065",
+    "sourceUrls": [
+      "https://www.diodedynamics.com/products/stage-series-backlit-ditch-light-kit-for-2010-2024-toyota-4runner"
+    ],
+    "subcategory": "Ditch lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-cali-ditch-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Cali Raised low profile ditch light kit for 2010-2024 4Runner (5th gen).",
+    "category": "Lighting",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED 2010-2024 Toyota 4Runner Ditch Lights Kit (5th Gen)",
+    "listPriceUsd": {
+      "min": 152.99,
+      "max": 170.99,
+      "note": "by pod and switch choice"
+    },
+    "rating": 4.87,
+    "reviewCount": 47,
+    "reviewThemes": [
+      "A budget ditch light kit with brackets, pods and harness; seller reviews average about 4.9 stars."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/low-profile-led-ditch-light-brackets-kit-for-2010-2024-toyota-4runner",
+    "imageUrl": "https://caliraisedled.com/cdn/shop/products/4runnerditchhoodlight_0000s_0007_RU_caliraised2_10.06.20_UnlimitedUse.jpg?v=1783532612",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/low-profile-led-ditch-light-brackets-kit-for-2010-2024-toyota-4runner"
+    ],
+    "subcategory": "Ditch lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-morimoto-ditch-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Morimoto 2Banger LED ditch light system for 4Runner 2014-2024 (2023 falls in range).",
+    "category": "Lighting",
+    "brand": "Morimoto",
+    "productName": "Morimoto 2Banger LED Ditch Light System for 4Runner (2014-2024)",
+    "listPriceUsd": {
+      "min": 347.0,
+      "max": 564.0,
+      "note": "by pod, beam, color and options"
+    },
+    "rating": 5.0,
+    "reviewCount": 1,
+    "reviewThemes": [
+      "Only 1 seller review, so no reliable theme."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/morimoto-2banger-led-ditch-light-system-for-4runner-2014-2024",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/Morimoto-2-Banger-LED-Ditch-Light-System-for-4Runner-2014-2024-1_small.avif?v=1765552755",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/morimoto-2banger-led-ditch-light-system-for-4runner-2014-2024"
+    ],
+    "subcategory": "Ditch lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-diode-elite-fog-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Diode Dynamics Elite Series fog lamps for 4Runner 2014-2024.",
+    "category": "Lighting",
+    "brand": "Diode Dynamics",
+    "productName": "Diode Dynamics Elite Series Fog Lamps for 4Runner (2014-2024)",
+    "listPriceUsd": 259.95,
+    "rating": 5.0,
+    "reviewCount": 8,
+    "reviewThemes": [
+      "Seller reviews are all 5 stars, but only 8 of them."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/diode-dynamics-elite-series-fog-lamps-4runner",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/products/diode_dynamics_elite_series_fog_light_kit_2014_2023_white.jpg?v=1762199965",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/diode-dynamics-elite-series-fog-lamps-4runner",
+      "https://td4r.com/blogs/4runner-reviews-guides/baja-designs-vs-diode-dynamics-4runner-fog-lights-light-bars"
+    ],
+    "subcategory": "Fog lights",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-baja-squadron-r-fog-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Baja Designs Squadron-R 2.0 Sport fog pocket kit for 4Runner 2010-2024.",
+    "category": "Lighting",
+    "brand": "Baja Designs",
+    "productName": "Baja Designs Squadron-R 2.0 Sport Fog Pocket Light Kit for 4Runner (2010-2024)",
+    "listPriceUsd": 443.95,
+    "rating": 5.0,
+    "reviewCount": 1,
+    "reviewThemes": [
+      "Only 1 seller review, so no reliable theme."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/baja-designs-squadron-r-2-0-sport-fog-pocket-light-kit-for-4runner-2010-2024",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/Baja-Designs-Squadron-R-2.0-Sport-Fog-Pocket-Light-Kit-For-Tacoma-2012-2023-1.jpg?v=1777414141",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/baja-designs-squadron-r-2-0-sport-fog-pocket-light-kit-for-4runner-2010-2024"
+    ],
+    "subcategory": "Fog lights",
+    "imageNote": "Seller page image is the Tacoma version of the same kit.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-diode-ss30-bar",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Universal 30 inch light bar; needs vehicle-specific roof rack or bumper mounts. Fits racks with a 30 inch bar space.",
+    "category": "Lighting",
+    "brand": "Diode Dynamics",
+    "productName": "Diode Dynamics SS30 White LED Light Bar (one)",
+    "listPriceUsd": {
+      "min": 599.95,
+      "max": 874.95,
+      "note": "Sport/Pro, beam and SmartSelect options"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Roof-rack light bars add long-range light; mounts are sold separately."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.diodedynamics.com/products/ss30-white-led-light-bar-one",
+    "imageUrl": "https://www.diodedynamics.com/cdn/shop/files/5d67297c5de054664341e406119bf326.jpg?v=1793978928",
+    "sourceUrls": [
+      "https://www.diodedynamics.com/products/ss30-white-led-light-bar-one"
+    ],
+    "subcategory": "Light bars",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "lt-diode-ss40-bar",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Universal 40 inch light bar; needs vehicle-specific roof rack or bumper mounts. Some racks offer a 40 inch light bar cutout.",
+    "category": "Lighting",
+    "brand": "Diode Dynamics",
+    "productName": "Diode Dynamics SS40 40 Inch Stage Series LED Light Bar",
+    "listPriceUsd": {
+      "min": 799.95,
+      "max": 889.9,
+      "note": "TD4R listing by color, pattern and harness"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Roof-rack light bars add long-range light; mounts are sold separately."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://td4r.com/products/40-inch-led-light-bar-stage-series-diode-dynamics",
+    "imageUrl": "https://td4r.com/cdn/shop/files/dd8389_ss40_sport_white_spot_standard_abl_1.jpg?v=1778165415",
+    "sourceUrls": [
+      "https://td4r.com/products/40-inch-led-light-bar-stage-series-diode-dynamics",
+      "https://td4r.com/blogs/4runner-reviews-guides/baja-designs-vs-diode-dynamics-4runner-fog-lights-light-bars"
+    ],
+    "subcategory": "Light bars",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "wh-method-701",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "6x5.5 bolt pattern fits 3rd gen Tacoma and 5th gen 4Runner. 17x8.5 0 offset or 17x9 -12 offset; 18x9 +18 also offered.",
+    "category": "Wheels",
+    "brand": "Method Race Wheels",
+    "productName": "Method Race Wheels 701, Matte Black",
+    "listPriceUsd": {
+      "min": 389.0,
+      "max": 439.0,
+      "note": "per wheel; 17 inch 6x5.5 versions $409"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A popular six-spoke trail wheel on Tacomas and 4Runners."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.methodracewheels.com/products/701-matte-black",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0116/6842/products/MR701-wheel-6lug-matte-black-17x8-5-1000.jpg?v=1747785609",
+    "sourceUrls": [
+      "https://www.methodracewheels.com/products/701-matte-black"
+    ],
+    "boltPattern": "6x139.7 (6x5.5)",
+    "offset": "17x8.5: 0 mm; 17x9: -12 mm; 18x9: +18 mm",
+    "priceUnit": "per wheel",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "wh-method-705",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "6x5.5 bolt pattern. 17x8.5 in 0 or +35 offset.",
+    "category": "Wheels",
+    "brand": "Method Race Wheels",
+    "productName": "Method Race Wheels 705 Bead Grip, Matte Black",
+    "listPriceUsd": 409.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Bead Grip design helps hold the tire bead at low trail pressures."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.methodracewheels.com/products/705-matte-black",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0116/6842/products/method-mr705-wheel-6lug-matte-black-17x8-5-1000_V2.png?v=1747785621",
+    "sourceUrls": [
+      "https://www.methodracewheels.com/products/705-matte-black"
+    ],
+    "boltPattern": "6x139.7 (6x5.5)",
+    "offset": "17x8.5: 0 mm or +35 mm",
+    "priceUnit": "per wheel",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "wh-method-305-nv",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "6x5.5 bolt pattern. 17x8.5 in 0 or +25 offset; 18x9 in -12, 0 or +18.",
+    "category": "Wheels",
+    "brand": "Method Race Wheels",
+    "productName": "Method Race Wheels 305 NV, Matte Black",
+    "listPriceUsd": {
+      "min": 379.0,
+      "max": 499.0,
+      "note": "per wheel; 17 inch 6x5.5 versions $399"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A classic Method wheel often seen on Tacomas."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.methodracewheels.com/products/305-nv-matte-black",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0116/6842/files/MR_305_Matte_Black_Web_1.jpg?v=1787850825",
+    "sourceUrls": [
+      "https://www.methodracewheels.com/products/305-nv-matte-black"
+    ],
+    "boltPattern": "6x139.7 (6x5.5)",
+    "offset": "17x8.5: 0 mm or +25 mm; 18x9: -12, 0 or +18 mm",
+    "priceUnit": "per wheel",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "wh-rrw-rr5h",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "RRW lists fitment for 3G Tacoma / 5G 4Runner. 17x8.5 6x139.7.",
+    "category": "Wheels",
+    "brand": "Relations Race Wheels",
+    "productName": "RRW RR5-H Flow Formed 17x8.5 Hybrid Beadlock",
+    "listPriceUsd": 325.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Trail Tacoma has reviewed RRW wheels on 3rd gen Tacomas."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.relationsracewheels.com/products/rr5-h-flow-formed-17x8-5-hybrid-beadlock-brushed-aluminum",
+    "imageUrl": "https://www.relationsracewheels.com/cdn/shop/files/rrw-relations-race-wheels-pre-order-rr5-h-flow-form-17x85-hybrid-beadlock-brushed-aluminum-576785.jpg?v=1731735455",
+    "sourceUrls": [
+      "https://www.relationsracewheels.com/products/rr5-h-flow-formed-17x8-5-hybrid-beadlock-brushed-aluminum",
+      "https://www.tacomawheels.com/products/17x8-5-relations-race-wheels-rr5-h-matte-black-hybrid-forged-wheel-6x5-5-bolt-pattern-0mm-offset"
+    ],
+    "boltPattern": "6x139.7 (6x5.5)",
+    "offset": "-12 mm or +25 mm on RRW page; Tacoma Wheels lists a 0 mm version",
+    "priceUnit": "per wheel",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "wh-trd-pro-bronze",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Genuine Toyota TRD Pro 17x7 wheel, listed for Tacoma and 4Runner. Price is for a set of 4.",
+    "category": "Wheels",
+    "brand": "Toyota TRD",
+    "productName": "Toyota TRD Pro 17 inch Wheels, Bronze, Set of 4 (PTR20-35110-F5)",
+    "listPriceUsd": 1399.96,
+    "rating": 5.0,
+    "reviewCount": 3,
+    "reviewThemes": [
+      "Seller reviews are 5 stars from 3 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://theyotagarage.com/trd-pro-wheels-17-set-of-4-bronze-toyota-tacoma-4runner-2022-tundra-lc250-ptr20-35110-f5/",
+    "imageUrl": "https://cdn11.bigcommerce.com/s-pqz7ddw4ul/products/1124/images/60933/c2caddext__65747.1759633329.386.513.jpg?c=1",
+    "sourceUrls": [
+      "https://theyotagarage.com/trd-pro-wheels-17-set-of-4-bronze-toyota-tacoma-4runner-2022-tundra-lc250-ptr20-35110-f5/"
+    ],
+    "boltPattern": "6 lug (seller says 6 lug nut pattern)",
+    "offset": "+4 mm (seller page)",
+    "priceUnit": "set of 4",
+    "installedNote": "Jimmy's Tacoma has black wheels; these bronze TRD wheels are not confirmed as his.",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "wh-scs-f5",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "SCS F5 in 17x8.5 6x139.7. The +20 version is labeled for 2024+ Tacoma; the -10 version has a 106.1 center bore.",
+    "category": "Wheels",
+    "brand": "Stealth Custom Series",
+    "productName": "SCS F5 Wheel",
+    "listPriceUsd": {
+      "min": 360.0,
+      "max": 415.0,
+      "note": "per wheel across sizes/finishes"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A lightweight forged-style off-road wheel popular on Tacomas and 4Runners."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.stealthcustomseries.com/products/f5",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1452/0122/products/2021_MoreFrom_TOYOTA_F5.png?v=1616566943",
+    "sourceUrls": [
+      "https://www.stealthcustomseries.com/products/f5"
+    ],
+    "boltPattern": "6x139.7 (6x5.5)",
+    "offset": "17x8.5: +20 mm or -10 mm; 17x9: -38 mm",
+    "priceUnit": "per wheel",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "wh-black-rhino-solid",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Listed for Tacoma, 4Runner, Land Cruiser and GX. 17x9.5, 6x139.7.",
+    "category": "Wheels",
+    "brand": "Black Rhino",
+    "productName": "Black Rhino Solid Matte Black Wheel",
+    "listPriceUsd": 333.2,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Seller notes hub-centric rings are recommended because the center bore is larger than the hub."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://oreoffroad.com/products/black-rhino-solid-matte-black-wheel",
+    "imageUrl": "https://oreoffroad.com/cdn/shop/files/black-rhino-solid-matte-black-wheel-01.png?v=1796308608",
+    "sourceUrls": [
+      "https://oreoffroad.com/products/black-rhino-solid-matte-black-wheel"
+    ],
+    "boltPattern": "6x139.7 (6x5.5)",
+    "offset": "-12 mm",
+    "priceUnit": "per wheel",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "wh-kmc-impact",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Listed for Tacoma, 4Runner, Tundra and Lexus. 6x139.7 versions in 17 and 18 inch.",
+    "category": "Wheels",
+    "brand": "KMC",
+    "productName": "KMC Impact KM542 Satin Black Wheel",
+    "listPriceUsd": {
+      "min": 317.9,
+      "max": 424.0,
+      "note": "per wheel by size"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Seller notes positive offsets tuck closer to factory stance and negative offsets give a wider stance."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://oreoffroad.com/products/kmc-impact-km542-satin-black-wheel",
+    "imageUrl": "https://oreoffroad.com/cdn/shop/files/kmc-impact-km542-satin-black-wheel-01.png?v=1796308757",
+    "sourceUrls": [
+      "https://oreoffroad.com/products/kmc-impact-km542-satin-black-wheel"
+    ],
+    "boltPattern": "6x139.7 (6x5.5) and 5x150 offered; choose 6x139.7",
+    "offset": "0 mm, +18 mm, +20 mm or -12 mm depending on size",
+    "priceUnit": "per wheel",
+    "sizes": null,
+    "subcategory": null
+  },
+  {
+    "id": "ti-baja-boss-at",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "All-terrain tire offered in common Tacoma/4Runner sizes. Common sizes for 3rd gen Tacoma and 5th gen 4Runner on 17 and 18 inch wheels; availability confirmed on the seller pages listed in sourceUrls. Jimmy's tire size is unknown.",
+    "category": "Tires",
+    "brand": "Mickey Thompson",
+    "productName": "Mickey Thompson Baja Boss A/T",
+    "listPriceUsd": {
+      "min": 256.09,
+      "max": 368.29,
+      "note": "per tire across listed sizes at Road Runner; 265/70R17 is $256.09 (116T) or $314.39 (121/118Q)"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Owners and reviewers praise its off-road and snow grip and say it is quieter on the highway than its aggressive look suggests."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": true,
+    "productUrl": "https://roadrunnerwheels.com/products/mickey-thompson-baja-boss-a-t",
+    "imageUrl": "https://roadrunnerwheels.com/cdn/shop/files/mickey-thompson-baja-boss-a-t-photo.png?v=1791104512",
+    "sourceUrls": [
+      "https://roadrunnerwheels.com/products/mickey-thompson-baja-boss-a-t",
+      "https://www.bbwheelsonline.com/mickey-thompson-baja-boss-at-tires-265-70r17-121/118q-bw-90000036816/",
+      "https://gearjunkie.com/motors/mickey-thompson-baja-boss-at-tire-review"
+    ],
+    "sizes": [
+      "265/70R17",
+      "285/70R17",
+      "265/65R17",
+      "265/65R18",
+      "275/65R18",
+      "275/70R18"
+    ],
+    "installedOnJimmyByVehicle": {
+      "2016 Toyota Tacoma": true,
+      "2023 Toyota 4Runner TRD Off-Road Premium": false
+    },
+    "priceUnit": "per tire",
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "ti-wildpeak-at4w",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "All-terrain tire offered in common Tacoma/4Runner sizes. Common sizes for 3rd gen Tacoma and 5th gen 4Runner on 17 and 18 inch wheels; availability confirmed on the seller pages listed in sourceUrls. Jimmy's tire size is unknown.",
+    "category": "Tires",
+    "brand": "Falken",
+    "productName": "Falken Wildpeak A/T4W",
+    "listPriceUsd": {
+      "min": 237.0,
+      "max": 333.0,
+      "note": "per tire at Excellent Tire; 265/70R17 $237 (P-metric) or $301 (LT)"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "The Daily 4Runner says the Wildpeak A/T4W is the better wet and snow tire of the two top 4Runner picks, with a longer warranty."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": true,
+    "productUrl": "https://excellenttire.com/product/falken-wildpeak-a-t4w-265-70r17/",
+    "imageUrl": "https://excellenttire.com/wp-content/uploads/2026/10/prod_tire_falken_wildpeak-at-4w_1368522_sidewall.jpg",
+    "sourceUrls": [
+      "https://excellenttire.com/product/falken-wildpeak-a-t4w-265-70r17/",
+      "https://excellenttire.com/product/falken-wildpeak-a-t4w-lt285-70r17-10/",
+      "https://td4r.com/blogs/4runner-reviews-guides/best-all-terrain-tires-4runner-5th-6th-gen"
+    ],
+    "sizes": [
+      "265/70R17",
+      "285/70R17",
+      "245/75R17",
+      "265/65R17",
+      "265/70R18",
+      "275/65R18",
+      "265/65R18",
+      "255/70R18"
+    ],
+    "installedOnJimmyByVehicle": {
+      "2016 Toyota Tacoma": false,
+      "2023 Toyota 4Runner TRD Off-Road Premium": true
+    },
+    "priceUnit": "per tire",
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "ti-bfg-ko3",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "All-terrain tire offered in common Tacoma/4Runner sizes. Common sizes for 3rd gen Tacoma and 5th gen 4Runner on 17 and 18 inch wheels; availability confirmed on the seller pages listed in sourceUrls. Jimmy's tire size is unknown.",
+    "category": "Tires",
+    "brand": "BFGoodrich",
+    "productName": "BFGoodrich All-Terrain T/A KO3",
+    "listPriceUsd": {
+      "min": 279.99,
+      "max": 348.99,
+      "note": "per tire across listed sizes at Road Runner; 265/70R17 $304.99"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "The Daily 4Runner says the KO3 has the tougher sidewall reputation of the two top 4Runner picks."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://roadrunnerwheels.com/products/bfgoodrich-all-terrain-t-a-ko3",
+    "imageUrl": "https://roadrunnerwheels.com/cdn/shop/files/BFGoodrich-All-Terrain-T-A-KO3-2000px_bfbc54c2-9337-4676-b3d3-6bb36b3a8a73.webp?v=1797231273",
+    "sourceUrls": [
+      "https://roadrunnerwheels.com/products/bfgoodrich-all-terrain-t-a-ko3",
+      "https://td4r.com/blogs/4runner-reviews-guides/best-all-terrain-tires-4runner-5th-6th-gen"
+    ],
+    "sizes": [
+      "265/70R17",
+      "285/70R17",
+      "245/75R17",
+      "265/70R18",
+      "275/65R18",
+      "265/65R18",
+      "255/70R18",
+      "275/70R18"
+    ],
+    "priceUnit": "per tire",
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "ti-toyo-at3",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "All-terrain tire offered in common Tacoma/4Runner sizes. Common sizes for 3rd gen Tacoma and 5th gen 4Runner on 17 and 18 inch wheels; availability confirmed on the seller pages listed in sourceUrls. Jimmy's tire size is unknown.",
+    "category": "Tires",
+    "brand": "Toyo",
+    "productName": "Toyo Open Country A/T III",
+    "listPriceUsd": {
+      "min": 267.25,
+      "max": 358.68,
+      "note": "per tire at Excellent Tire; 265/70R17 $267.25 (P-metric) or $330.19 (LT)"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A well-known all-terrain often cross-shopped with Wildpeak and KO3 for Tacomas and 4Runners."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://excellenttire.com/product/toyo-open-country-a-t-iii-265-70r17/",
+    "imageUrl": "https://excellenttire.com/wp-content/uploads/2026/10/9035004805150_toyo_opencountryatiii_bw_885039_vary_30854_jpg.jpg",
+    "sourceUrls": [
+      "https://excellenttire.com/product/toyo-open-country-a-t-iii-265-70r17/",
+      "https://excellenttire.com/product/toyo-open-country-a-t-iii-285-70r17/"
+    ],
+    "sizes": [
+      "265/70R17",
+      "285/70R17",
+      "245/75R17",
+      "265/65R17",
+      "265/70R18",
+      "275/65R18",
+      "265/65R18",
+      "255/70R18"
+    ],
+    "priceUnit": "per tire",
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "ti-nitto-ridge-grappler",
+    "vehicles": [
+      "2016 Toyota Tacoma",
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Hybrid all-terrain/mud-terrain tire offered in common Tacoma/4Runner sizes. Common sizes for 3rd gen Tacoma and 5th gen 4Runner on 17 and 18 inch wheels; availability confirmed on the seller pages listed in sourceUrls. Jimmy's tire size is unknown.",
+    "category": "Tires",
+    "brand": "Nitto",
+    "productName": "Nitto Ridge Grappler",
+    "listPriceUsd": {
+      "min": 249.0,
+      "max": 364.0,
+      "note": "per tire at Excellent Tire; 265/70R17 $249 (P-metric) or $316 (LT)"
+    },
+    "rating": 4.9,
+    "reviewCount": 28,
+    "reviewThemes": [
+      "Priority Tire shows 4.9 stars from 28 reviews for the 265/70R17."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://excellenttire.com/product/nitto-ridge-grappler-265-70r17/",
+    "imageUrl": "https://excellenttire.com/wp-content/uploads/2026/10/prod_tire_Nitto_Ridge-Grappler_430059_sideview.jpg",
+    "sourceUrls": [
+      "https://excellenttire.com/product/nitto-ridge-grappler-265-70r17/",
+      "https://www.prioritytire.com/by-brand/nitto-tires/ridge-grappler/265-70r17-115t-10361"
+    ],
+    "sizes": [
+      "265/70R17",
+      "285/70R17",
+      "265/65R17",
+      "265/70R18",
+      "275/65R18",
+      "265/65R18",
+      "255/70R18"
+    ],
+    "priceUnit": "per tire",
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-bilstein-5100-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Bilstein B8 5100 package for 2016-2023 Tacoma, 0-2 inch lift.",
+    "category": "Suspension/lift",
+    "brand": "Bilstein",
+    "productName": "Bilstein 5100 Suspension Package, 2016-2023 Tacoma",
+    "listPriceUsd": {
+      "min": 514.8,
+      "max": 572.0,
+      "note": "Stage 3 sale price $514.80, regular $572.00"
+    },
+    "rating": null,
+    "reviewCount": 16,
+    "reviewThemes": [
+      "Stage 3 reviewers describe a smoother ride than stock and note front height depends on the preload notch chosen.",
+      "ToyotaData calls the 5100 the go-to budget upgrade for daily driving and mild trails."
+    ],
+    "installDifficulty": "moderate",
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": true,
+    "productUrl": "https://www.stage3motorsports.com/1620tcmashk-16-22-tacoma-bilstein-b8-5100-leveling-kit.html",
+    "imageUrl": "https://www.stage3motorsports.com/assets/images/Bilstein-5100-Shocks-Leveling-Kit-Toyota-Tacoma_001.webp",
+    "sourceUrls": [
+      "https://www.stage3motorsports.com/1620tcmashk-16-22-tacoma-bilstein-b8-5100-leveling-kit.html",
+      "https://toyotadata.com/guides/best-lift-kit-3rd-gen-tacoma-bilstein-fox-icon-king/"
+    ],
+    "ratingNote": "Page shows 16 reviews but no numeric average was captured.",
+    "installedNote": "Jimmy's Tacoma has Bilstein 5100 with a 2 inch lift and Eibach springs; this package is the closest catalog match, springs may differ.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-bilstein-6112-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Bilstein 6112/5160 lift kit for 2016-2023 3rd gen Tacoma.",
+    "category": "Suspension/lift",
+    "brand": "Bilstein",
+    "productName": "Bilstein 6112/5160 Lift Kit, 2016-2023 3rd Gen Tacoma",
+    "listPriceUsd": 1299.95,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "ToyotaData calls the 6112/5160 the most recommended Tacoma setup, with strong ride comfort for the price."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.srqfabrications.com/products/2016-2023-3rd-gen-tacoma-bilstein-6112-5160-lift-kit",
+    "imageUrl": "https://www.srqfabrications.com/cdn/shop/files/Untitleddesign_35.png?v=1745347181",
+    "sourceUrls": [
+      "https://www.srqfabrications.com/products/2016-2023-3rd-gen-tacoma-bilstein-6112-5160-lift-kit",
+      "https://toyotadata.com/guides/best-lift-kit-3rd-gen-tacoma-bilstein-fox-icon-king/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-ome-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Old Man Emu 2 inch complete suspension kit (stock load) for 2016-2023 Tacoma.",
+    "category": "Suspension/lift",
+    "brand": "Old Man Emu",
+    "productName": "Old Man Emu 2 inch Complete Suspension Kit (Stock), 2016-2023 Tacoma",
+    "listPriceUsd": 1628.0,
+    "rating": null,
+    "reviewCount": 0,
+    "reviewThemes": [
+      "Old Man Emu kits are a common choice for Tacomas that carry extra weight."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.stage3motorsports.com/ometac16lksb-16-22-tacoma-old-man-emu-2-complete-suspension-kit-stock.html",
+    "imageUrl": "https://www.stage3motorsports.com/assets/images/ARBOMETAC16LKSB%202016-2020%20Tacoma%204X4%20Old%20Man%20Emu%202%20Complete%20Suspension%20Kit%20(Stock%20Load)%2000.webp",
+    "sourceUrls": [
+      "https://www.stage3motorsports.com/ometac16lksb-16-22-tacoma-old-man-emu-2-complete-suspension-kit-stock.html"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-eibach-pro-truck-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Eibach Pro-Truck lift kit for 2016-2023 Tacoma.",
+    "category": "Suspension/lift",
+    "brand": "Eibach",
+    "productName": "Eibach Pro-Truck Lift Kit, 2016-2023 Toyota Tacoma",
+    "listPriceUsd": 1079.1,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Eibach springs are part of Jimmy's current Tacoma setup, paired with Bilstein 5100s."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://bdunlimited.com/products/eibach-pro-truck-lift-kit-2016-2023-toyota-tacoma-e81-82-069-01-22",
+    "imageUrl": "https://bdunlimited.com/cdn/shop/files/5f6c578209a1e1d10aa00c535e8cacb3L.jpg?v=1794764087",
+    "sourceUrls": [
+      "https://bdunlimited.com/products/eibach-pro-truck-lift-kit-2016-2023-toyota-tacoma-e81-82-069-01-22"
+    ],
+    "installedNote": "Jimmy has Eibach springs with Bilstein 5100s; the exact Eibach kit is not confirmed, so not marked installed.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-bilstein-5100-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Bilstein 5100 package for 2010-2024 4Runner 4WD, 0-2.5 inch lift. Stage 3 says it will not fit X-REAS, Limited or Nightshade models. Stage 3 answered that KDSS does not affect these shocks.",
+    "category": "Suspension/lift",
+    "brand": "Bilstein",
+    "productName": "Bilstein 5100 Suspension Package, 2010-2024 4Runner",
+    "listPriceUsd": {
+      "min": 514.8,
+      "max": 572.0,
+      "note": "Stage 3 sale price $514.80, regular $572.00"
+    },
+    "rating": null,
+    "reviewCount": 19,
+    "reviewThemes": [
+      "Stage 3 reviewers call installation fairly easy and like the leveling result."
+    ],
+    "installDifficulty": "moderate",
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.stage3motorsports.com/10204run4wd-10-22-4runner-bilstein-5100-complete-shock-kit.html",
+    "imageUrl": "https://www.stage3motorsports.com/assets/images/products/s3m-kit-bil-16204run4wd_1.jpg",
+    "sourceUrls": [
+      "https://www.stage3motorsports.com/10204run4wd-10-22-4runner-bilstein-5100-complete-shock-kit.html"
+    ],
+    "ratingNote": "Page shows 19 reviews but no numeric average was captured.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-bilstein-6112-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Bilstein 6112/5160 lift kit for 2010-2024 5th gen 4Runner. HeadStrong sells a version titled for KDSS 4Runners; confirm KDSS before ordering.",
+    "category": "Suspension/lift",
+    "brand": "Bilstein",
+    "productName": "Bilstein 6112/5160 Lift Kit, 2010-2024 5th Gen 4Runner",
+    "listPriceUsd": 1299.95,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A common mid-price coilover upgrade for 5th gen 4Runners."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.srqfabrications.com/products/2010-5th-gen-4runner-bilstein-6112-5160-lift-kit",
+    "imageUrl": "https://www.srqfabrications.com/cdn/shop/files/Bilstein_6112_5160_Lift_Kit.jpg?v=1709831668",
+    "sourceUrls": [
+      "https://www.srqfabrications.com/products/2010-5th-gen-4runner-bilstein-6112-5160-lift-kit",
+      "https://headstrongoffroad.com/product/kit-hs-t4r10bk-3-bilstein-6112-5160-kit-with-optional-rear-coils-4runner-10-24-4x4-kdss-gx460/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-ome-nitro-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Old Man Emu Nitro Plus kit for 2010-2024 4Runner, front 2.5 inch, rear 2 inch. KDSS fitment not stated on this page; some OME 4Runner kits are sold as No KDSS.",
+    "category": "Suspension/lift",
+    "brand": "Old Man Emu",
+    "productName": "Old Man Emu 2011K Nitro Plus Suspension Kit, Toyota 4Runner (2010-2024)",
+    "listPriceUsd": 1070.0,
+    "rating": null,
+    "reviewCount": 0,
+    "reviewThemes": [
+      "Old Man Emu kits are a common choice for 4Runners that carry extra weight."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://nvmos.com/products/old-man-emu-nitro-plus-suspension-kit-front-2-5-in-220-330-lb-rear-2-in-0-lb-for-toyota-4runner-2010-2024",
+    "imageUrl": "https://nvmos.com/cdn/shop/files/204e3ad59a3099cf27733dd0257bced1_fd783657-5d11-49e4-aa5d-9efda07e402c.jpg?v=1792553801",
+    "sourceUrls": [
+      "https://nvmos.com/products/old-man-emu-nitro-plus-suspension-kit-front-2-5-in-220-330-lb-rear-2-in-0-lb-for-toyota-4runner-2010-2024"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "su-icon-stage2-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "ICON Stage 2 kit for 2010-2024 4Runner. Seller note: KDSS-equipped trucks require rear track bar 54200.",
+    "category": "Suspension/lift",
+    "brand": "ICON Vehicle Dynamics",
+    "productName": "ICON Stage 2 Coilover Suspension Kit for 2010-2024 Toyota 4Runner",
+    "listPriceUsd": {
+      "min": 3032.05,
+      "max": 3612.05,
+      "note": "tubular or billet control arms"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A premium coilover kit; KDSS trucks need an extra rear track bar."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://oreoffroad.com/products/icon-stage-2-coilover-suspension-kit-for-2010-2024-toyota-4runner",
+    "imageUrl": "https://oreoffroad.com/cdn/shop/files/FJ_4RUNNER_STAGE_2_TUBULAR_WEB_LARGE_b987e1c9-f024-463e-96e0-65cf0f821d42.jpg?v=1725547155",
+    "sourceUrls": [
+      "https://oreoffroad.com/products/icon-stage-2-coilover-suspension-kit-for-2010-2024-toyota-4runner"
+    ],
+    "kdssNote": "Works with KDSS only with the added rear track bar.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-rci-package-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "RCI skid plate package for 2005-2023 Tacoma 4x4.",
+    "category": "Skid plates",
+    "brand": "RCI Offroad",
+    "productName": "RCI Skid Plate Package, 2005-2023 Tacoma 4x4",
+    "listPriceUsd": {
+      "min": 1147.0,
+      "max": 1467.0,
+      "note": "by material and finish of each plate"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Full skid packages trade steel's strength against aluminum's lighter weight."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://nvmos.com/products/rci-skid-plate-package-2005-2023-tacoma-4x4",
+    "imageUrl": "https://nvmos.com/cdn/shop/files/05-Taco-PKG-Steel-1.jpg?v=1792029400",
+    "sourceUrls": [
+      "https://nvmos.com/products/rci-skid-plate-package-2005-2023-tacoma-4x4",
+      "https://caliraisedled.com/blogs/news/toyota-tacoma-skid-plate-guide"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-cali-full-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Cali Raised full skid plate set for 2005-2023 Tacoma (2nd & 3rd gen).",
+    "category": "Skid plates",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Full Skid Plate Set for 2005-2023 Toyota Tacoma",
+    "listPriceUsd": {
+      "min": 1373.39,
+      "max": 1457.99,
+      "note": "steel or aluminum"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Full skid packages trade steel's strength against aluminum's lighter weight."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/tacoma-complete-skid-plate-collection",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1533/3811/files/cr_0001_IMG_0798.png?v=1783704944",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/tacoma-complete-skid-plate-collection"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-cali-front-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Cali Raised front skid for 2005-2023 Tacoma.",
+    "category": "Skid plates",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Front Skid Plate for 2005-2023 Toyota Tacoma",
+    "listPriceUsd": {
+      "min": 395.99,
+      "max": 449.99,
+      "note": "steel or aluminum"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A front skid protects the engine and front differential area."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/2005-2021-toyota-tacoma-front-skid-plate",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/1533/3811/files/cr_0002_IMG_0795_de30684b-df25-4ff7-9a7e-04d4436792bd.png?v=1783704892",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/2005-2021-toyota-tacoma-front-skid-plate"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-cali-trans-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Cali Raised transmission skid for 2005-2023 Tacoma.",
+    "category": "Skid plates",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Transmission Skid Plate for 2005-2023 Toyota Tacoma",
+    "listPriceUsd": {
+      "min": 242.99,
+      "max": 287.99,
+      "note": "steel or aluminum"
+    },
+    "rating": 4.86,
+    "reviewCount": 14,
+    "reviewThemes": [
+      "Seller reviews average about 4.9 stars from 14 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/2005-2021-toyota-tacoma-transmission-skid-plate",
+    "imageUrl": "https://caliraisedled.com/cdn/shop/products/DSC0936.png?v=1783704771",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/2005-2021-toyota-tacoma-transmission-skid-plate"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-trd-front-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Genuine Toyota TRD front skid plate PTR60-89190 for 2014-2024 4Runner. Dealer listings say it will not fit KDSS suspension.",
+    "category": "Skid plates",
+    "brand": "Toyota TRD",
+    "productName": "Toyota TRD Front Skid Plate PTR60-89190",
+    "listPriceUsd": {
+      "min": 288.84,
+      "max": 359.0,
+      "note": "ToyotaPartsDeal sale price $288.84; MSRP $359.00"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Toyota describes a stamped 1/4 inch aluminum skid with red TRD lettering and no-drill installation on factory mounts."
+    ],
+    "installDifficulty": "easy",
+    "flags": {
+      "bedLength": null,
+      "kdss": "incompatible"
+    },
+    "installedOnJimmy": true,
+    "productUrl": "https://www.toyotapartsdeal.com/oem/toyota~skid~plate~front~trd~ptr60-89190.html",
+    "imageUrl": "https://www.toyotapartsdeal.com/resources/accessory-image/tpd/2020/large/ptr60-89190_5299.jpg",
+    "sourceUrls": [
+      "https://www.toyotapartsdeal.com/oem/toyota~skid~plate~front~trd~ptr60-89190.html",
+      "https://toyotaparts.ourismantoyotaofrichmond.com/oem-parts/toyota-skid-plate-front-trd-ptr6089190"
+    ],
+    "installedNote": "Jimmy's 4Runner has a TRD front skid plate. Because this part does not fit KDSS trucks, his 4Runner is likely non-KDSS, but confirm.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-c4-front-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "C4 front skid for 5th gen 4Runner 2010-2024. KDSS and Non-KDSS versions sold.",
+    "category": "Skid plates",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication 4Runner Front Skid Plate, 5th Gen, 2010-2024",
+    "listPriceUsd": {
+      "min": 549.0,
+      "max": 659.0,
+      "note": "by finish and KDSS version"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Choose the KDSS or non-KDSS version to match the truck."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/4runner-front-skid-plate-5th-gen-2010",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/5thGen4RunnerFrontSkidPlateCover.jpg?v=1753397476",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/4runner-front-skid-plate-5th-gen-2010"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-c4-full-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "C4 full skid plates for 5th gen 4Runner 2010-2024. KDSS and Non-KDSS versions sold.",
+    "category": "Skid plates",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication 4Runner Full Skid Plates, 5th Gen, 2010-2024",
+    "listPriceUsd": {
+      "min": 999.0,
+      "max": 1159.0,
+      "note": "by finish and KDSS version"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Choose the KDSS or non-KDSS version to match the truck."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/4runner-full-skid-plates-5th-gen-2010",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/5thGen4RunnerFullSkidPlatesCover.jpg?v=1753397474",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/4runner-full-skid-plates-5th-gen-2010"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-rci-engine-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "RCI engine skid for 2010-2024 4Runner. Seller offers NON-KDSS and KDSS EQUIPPED versions.",
+    "category": "Skid plates",
+    "brand": "RCI Offroad",
+    "productName": "RCI Engine Skid Plate for 4Runner (2010-2024)",
+    "listPriceUsd": {
+      "min": 439.0,
+      "max": 519.0,
+      "note": "by material and KDSS version"
+    },
+    "rating": 5.0,
+    "reviewCount": 4,
+    "reviewThemes": [
+      "Seller reviews are 5 stars from 4 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "either"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/rci-engine-skid-plate-for-4runner",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/RCI_Engine_Skid_Plate_4Runner.jpg?v=1762201038",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/rci-engine-skid-plate-for-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-cali-front-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Cali Raised front skid for 2010-2024 5th gen 4Runner. Seller says it does not fit KDSS-equipped or Limited 4Runners.",
+    "category": "Skid plates",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Front Skid Plate for 2010-2024 Toyota 4Runner (5th Gen)",
+    "listPriceUsd": {
+      "min": 395.99,
+      "max": 449.99,
+      "note": "steel or aluminum"
+    },
+    "rating": 4.93,
+    "reviewCount": 15,
+    "reviewThemes": [
+      "Seller reviews average about 4.9 stars from 15 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "incompatible"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/front-skid-plate-for-2010-2024-4runner",
+    "imageUrl": "https://caliraisedled.com/cdn/shop/files/4Runner-Skid-03.png?v=1783538226",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/front-skid-plate-for-2010-2024-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-cali-full-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Cali Raised full skid set for 2010-2024 5th gen 4Runner, 4WD only. Seller says it does not fit KDSS or Limited models.",
+    "category": "Skid plates",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Full Skid Plate Set for 2010-2024 Toyota 4Runner (5th Gen)",
+    "listPriceUsd": {
+      "min": 1373.39,
+      "max": 1457.99,
+      "note": "steel or aluminum"
+    },
+    "rating": 5.0,
+    "reviewCount": 6,
+    "reviewThemes": [
+      "Seller notes the aluminum set saves about 77 lb over the steel set."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": "incompatible"
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://caliraisedled.com/products/complete-skid-plate-collection-for-2010-2024-4runner",
+    "imageUrl": "https://caliraisedled.com/cdn/shop/files/4RUNNER-FRONT-SKID-PLATE-_0000_4RUNNER-FRONT-SKID-PLATE.png?v=1783706117",
+    "sourceUrls": [
+      "https://caliraisedled.com/products/complete-skid-plate-collection-for-2010-2024-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "sk-c4-trd-integration-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "C4 integration skid that links the TRD (Pro) front skid to C4 rear skids, 5th gen 4Runner 2010-2024. Useful because Jimmy already has the TRD front skid.",
+    "category": "Skid plates",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication 4Runner TRD Pro Integration Skid Plate, 5th Gen, 2010-2024",
+    "listPriceUsd": {
+      "min": 324.0,
+      "max": 449.0,
+      "note": "raw or powder coat"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "C4 says it bolts on, works with a 1 inch diff drop, and allows oil changes without removing the skid."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/4runner-trd-pro-integration-skid-plate-5th-gen-2010",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/5thGen4RunnerTRDIntegrationSkidCover.jpg?v=1753397469",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/4runner-trd-pro-integration-skid-plate-5th-gen-2010"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-c4-rock-runner-front-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "C4 Rock Runner front bumper for 3rd gen Tacoma 2016-2023.",
+    "category": "Bumpers",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication Tacoma Rock Runner Front Bumper, 3rd Gen, 2016-2023",
+    "listPriceUsd": {
+      "min": 1249.0,
+      "max": 1549.0,
+      "note": "by finish, wing style and bull bar"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A mid-price steel front bumper with plate or tube wing options."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/tacoma-rock-runner-front-bumper-3rd-gen-2016",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/3rdGenTacomaRockRunnerFrontBumper.jpg?v=1753397374",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/tacoma-rock-runner-front-bumper-3rd-gen-2016"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-c4-lo-pro-front-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "C4 Lo-Pro winch bumper for 3rd gen Tacoma 2016-2023.",
+    "category": "Bumpers",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication Tacoma Front Lo-Pro Winch Bumper, 3rd Gen, 2016-2023",
+    "listPriceUsd": {
+      "min": 889.0,
+      "max": 1159.0,
+      "note": "by finish and bull bar"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A lower-cost winch-ready front bumper."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/tacoma-front-lo-pro-winch-bumper-3rd-gen-2016",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/3rdGenTacomaLoProBumper.jpg?v=1753397536",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/tacoma-front-lo-pro-winch-bumper-3rd-gen-2016"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-cali-stealth-front-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Cali Raised Stealth front bumper for Tacoma 2016-2023.",
+    "category": "Bumpers",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Stealth Bumper for Tacoma (2016-2023)",
+    "listPriceUsd": {
+      "min": 999.99,
+      "max": 1336.98,
+      "note": "by bull bar and light bar options"
+    },
+    "rating": 4.8,
+    "reviewCount": 5,
+    "reviewThemes": [
+      "Seller reviews average 4.8 stars from 5 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/cali-raised-stealth-bumper-for-3rd-gen-tacoma",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/Stealth_Bumper_For_2016-2023_Tacoma-1.png?v=1781189420",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/cali-raised-stealth-bumper-for-3rd-gen-tacoma"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-c4-rear-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "C4 high clearance rear bumper for 3rd gen Tacoma 2016-2023.",
+    "category": "Bumpers",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication Tacoma Overland Series High Clearance Rear Bumper, 3rd Gen, 2016-2023",
+    "listPriceUsd": {
+      "min": 2399.0,
+      "max": 3999.0,
+      "note": "by finish, swing arm and side tubing"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "High clearance rear bumpers improve departure angle; swing arms add cost."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/tacoma-overland-series-high-clearance-rear-bumper-3rd-gen-2016",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/3rdGenTacomaHighClearanceRearBumper.jpg?v=1753397525",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/tacoma-overland-series-high-clearance-rear-bumper-3rd-gen-2016"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-cbi-rear-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "CBI high clearance rear bumper for Tacoma 2016-2023.",
+    "category": "Bumpers",
+    "brand": "CBI Offroad",
+    "productName": "CBI High Clearance Rear Bumper for Tacoma (2016-2023)",
+    "listPriceUsd": {
+      "min": 1400.0,
+      "max": 3450.0,
+      "note": "classic or swing arm, finish and carrier options"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "High clearance rear bumpers improve departure angle; swing arms add cost."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/cbi-high-clearance-rear-bumper-2016-current",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/products/DSC3195-600x400.jpg?v=1762197917",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/cbi-high-clearance-rear-bumper-2016-current"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-c4-lo-pro-front-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "C4 Lo-Pro winch bumper for 5th gen 4Runner 2014-2024. Seller notes the mid-height bull bar will block the TSS sensor.",
+    "category": "Bumpers",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication 4Runner Lo-Pro Winch Bumper, 5th Gen, 2014-2024",
+    "listPriceUsd": {
+      "min": 882.0,
+      "max": 1159.0,
+      "note": "by finish and bull bar"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A lower-cost winch-ready front bumper; check bull bar choice against the radar sensor."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/4runner-lo-pro-winch-bumper-5th-gen-2014",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/5thGen4RunnerLoProCover.jpg?v=1753397600",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/4runner-lo-pro-winch-bumper-5th-gen-2014"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-c4-overland-front-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "C4 Overland Series front bumper for 5th gen 4Runner 2014-2024.",
+    "category": "Bumpers",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication 4Runner Overland Series Front Bumper, 5th Gen, 2014-2024",
+    "listPriceUsd": {
+      "min": 1798.0,
+      "max": 2399.0,
+      "note": "by finish and bull bar"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A full front bumper with several bull bar options."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/4runner-overland-series-front-bumper-5th-gen-2014",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/5thGen4RunnerOverlandFrontCover.jpg?v=1753397593",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/4runner-overland-series-front-bumper-5th-gen-2014"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-cali-stealth-front-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Cali Raised Stealth bumper for 4Runner 2014-2024.",
+    "category": "Bumpers",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Stealth Bumper for 4Runner (2014-2024)",
+    "listPriceUsd": {
+      "min": 999.99,
+      "max": 1336.99,
+      "note": "by bull bar and light bar options"
+    },
+    "rating": 4.67,
+    "reviewCount": 3,
+    "reviewThemes": [
+      "Only 3 seller reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/cali-raised-4runner-stealth-bumper",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/cr4rbumper-beeastmobile.png?v=1779395684",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/cali-raised-4runner-stealth-bumper"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-backwoods-front-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Backwoods Hi-Lite Overland front bumper, no bull bar, for 4Runner 2014-2024.",
+    "category": "Bumpers",
+    "brand": "Backwoods Adventure Mods",
+    "productName": "Backwoods Hi-Lite Overland Front Bumper, No Bull Bar, for 4Runner (2014-2024)",
+    "listPriceUsd": 1699.15,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A high-clearance front bumper option for the 5th gen."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/backwoods-4runner-hi-lite-overland-front-bumper",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/backwoods-5th-gen-4runner-front-bumper-installed_219ccc6c-d41d-493b-bac6-dacc33ad6db8.webp?v=1787324557",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/backwoods-4runner-hi-lite-overland-front-bumper"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bp-c4-rear-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "C4 Overland Series rear bumper for 5th gen 4Runner 2010-2024.",
+    "category": "Bumpers",
+    "brand": "C4 Fabrication",
+    "productName": "C4 Fabrication 4Runner Overland Series Rear Bumper, 5th Gen, 2010-2024",
+    "listPriceUsd": {
+      "min": 2499.0,
+      "max": 4599.0,
+      "note": "by finish and swing arm options"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Rear bumper with optional swing arms and tire carrier."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://c4fabrication.com/products/4runner-overland-series-rear-bumper-5th-gen-2010",
+    "imageUrl": "https://c4fabrication.com/cdn/shop/files/5thGen4RunnerOverlandRearCovera.jpg?v=1753397632",
+    "sourceUrls": [
+      "https://c4fabrication.com/products/4runner-overland-series-rear-bumper-5th-gen-2010"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "bd-westcott-bed-rack",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Westcott bed rack for 2005-2023 Tacoma; seller lists 3rd Gen SB and 3rd Gen LB options.",
+    "category": "Bed",
+    "brand": "Westcott Designs",
+    "productName": "Westcott Designs Bed Rack for Tacoma (2005-2023)",
+    "listPriceUsd": {
+      "min": 566.45,
+      "max": 762.1,
+      "note": "by generation/bed and molle panels"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A lower-cost bed rack with optional molle panels."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/westcott-designs-bed-rack-for-tacoma-2005-2023",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/Westcott-Designs-Bed-Rack-For-Tacoma-2005-2023-1.webp?v=1774988623",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/westcott-designs-bed-rack-for-tacoma-2005-2023"
+    ],
+    "subcategory": "Bed racks",
+    "bedNote": "Both bed lengths offered; flags.bedLength null because it is not limited to one.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-cali-bed-rack",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Cali Raised overland bed rack for 2005-2023 Tacoma; short bed and long bed options.",
+    "category": "Bed",
+    "brand": "Cali Raised LED",
+    "productName": "Cali Raised LED Overland Bed Rack for Tacoma (2005-2023)",
+    "listPriceUsd": {
+      "min": 849.99,
+      "max": 959.99,
+      "note": "by bed and height"
+    },
+    "rating": 4.78,
+    "reviewCount": 9,
+    "reviewThemes": [
+      "Seller reviews average about 4.8 stars from 9 reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/cali-raised-overland-bed-rack-2005-current",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/IMG_7383.png?v=1781189364",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/cali-raised-overland-bed-rack-2005-current"
+    ],
+    "subcategory": "Bed racks",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-sherpa-pak-bed-rack",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Sherpa mid height PAK bed rack for Tacoma; 5 ft and 6 ft bed options.",
+    "category": "Bed",
+    "brand": "Sherpa Equipment Co.",
+    "productName": "Sherpa Mid Height PAK System Bed Rack, Toyota Tacoma",
+    "listPriceUsd": {
+      "min": 959.0,
+      "max": 1009.0,
+      "note": "by bed length"
+    },
+    "rating": 4.33,
+    "reviewCount": 6,
+    "reviewThemes": [
+      "Only 6 seller reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://sherpaec.com/products/toyota-tacoma-mid-height-pak-system-bed-rack",
+    "imageUrl": "https://sherpaec.com/cdn/shop/files/53617189849_4099033adc_k.jpg?v=1786573334",
+    "sourceUrls": [
+      "https://sherpaec.com/products/toyota-tacoma-mid-height-pak-system-bed-rack"
+    ],
+    "subcategory": "Bed racks",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-rough-country-bed-rack",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Rough Country bed rack for 2005-2023 Tacoma. Seller says ONLY fits models with 5 ft bed, and not with tri-fold or retractable covers.",
+    "category": "Bed",
+    "brand": "Rough Country",
+    "productName": "Rough Country Bed Rack for Tacoma (2005-2023)",
+    "listPriceUsd": {
+      "min": 479.95,
+      "max": 499.95,
+      "note": "half or full rack"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Budget bed rack; 5 ft bed only."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": "5ft",
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/rough-country-bed-rack-for-tacoma-2005-2023",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/Rough_Country_Bed_Rack_for_Tacoma.webp?v=1762200034",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/rough-country-bed-rack-for-tacoma-2005-2023"
+    ],
+    "subcategory": "Bed racks",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-front-runner-pro-bed-rack",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Front Runner Pro Bed Rack System for 2016-2023 Tacoma Double Cab. Seller does not state bed length.",
+    "category": "Bed",
+    "brand": "Front Runner",
+    "productName": "Front Runner Pro Bed Rack System for Tacoma (2016-2023)",
+    "listPriceUsd": 999.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Bed rack system that can carry a roof rack above the bed; drilling required."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/front-runner-pro-bed-rack-system-for-tacoma",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/Front_Runner_Pro_Bed_Rack_System_Tacoma.webp?v=1762199458",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/front-runner-pro-bed-rack-system-for-tacoma"
+    ],
+    "subcategory": "Bed racks",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-bakflip-mx4",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "BAKFlip MX4 for 2016-2023 Tacoma; 5 ft and 6 ft bed options.",
+    "category": "Bed",
+    "brand": "BAK",
+    "productName": "BAKFlip MX4 Tonneau Cover, Tacoma 2016-2023",
+    "listPriceUsd": {
+      "min": 1349.99,
+      "max": 1399.99,
+      "note": "5 ft $1,349.99, 6 ft $1,399.99"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A popular hard folding tonneau cover."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://yotaxpedition.com/products/bakflip-mx4-tonneau-cover-tacoma-2016-2023",
+    "imageUrl": "https://yotaxpedition.com/cdn/shop/files/7639b446969d75892a21e8c341252340.webp?v=1713443990",
+    "sourceUrls": [
+      "https://yotaxpedition.com/products/bakflip-mx4-tonneau-cover-tacoma-2016-2023"
+    ],
+    "subcategory": "Tonneau covers",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-retrax-pro-xr-6ft",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "RetraxPRO XR for 2016-2023 Tacoma, 6 ft bed listing.",
+    "category": "Bed",
+    "brand": "Retrax",
+    "productName": "Retrax RetraxPRO XR Retractable Tonneau Cover, Tacoma 2016-2023, 6 ft Bed",
+    "listPriceUsd": 2599.99,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A premium retractable tonneau with T-slot rails for racks."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": "6ft",
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://nvmos.com/products/retrax-retraxpro-xr-retractable-tonneau-cover-for-toyota-tacoma-2016-2023-6-bed",
+    "imageUrl": "https://nvmos.com/cdn/shop/files/b81ccb16db20a5daea520fd3ce22fa6eL_94b1199b-0f2f-467b-aad8-9b5775f6d9dc.jpg?v=1793932878",
+    "sourceUrls": [
+      "https://nvmos.com/products/retrax-retraxpro-xr-retractable-tonneau-cover-for-toyota-tacoma-2016-2023-6-bed"
+    ],
+    "subcategory": "Tonneau covers",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-extang-trifecta",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Extang Trifecta 2.0 for 2016-2023 Tacoma; 5 ft and 6 ft options.",
+    "category": "Bed",
+    "brand": "Extang",
+    "productName": "Extang Trifecta 2.0 Tonneau Cover, 2016-2023 Tacoma",
+    "listPriceUsd": 469.99,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A soft tri-fold tonneau at a lower price."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://yotaxpedition.com/products/trifecta-2-0-tonneau-cover-tacoma-2016-2023",
+    "imageUrl": "https://yotaxpedition.com/cdn/shop/files/a0665e8bbe69688b9c7cd1057db26f25.webp?v=1713443418",
+    "sourceUrls": [
+      "https://yotaxpedition.com/products/trifecta-2-0-tonneau-cover-tacoma-2016-2023"
+    ],
+    "subcategory": "Tonneau covers",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "bd-rough-country-roll-up",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Rough Country soft roll-up bed cover for 2016-2023 Tacoma. Seller says ONLY fits models with 5 ft bed.",
+    "category": "Bed",
+    "brand": "Rough Country",
+    "productName": "Rough Country Soft Roll Up Bed Cover for Tacoma (2016-2023)",
+    "listPriceUsd": 199.95,
+    "rating": 4.8,
+    "reviewCount": 5,
+    "reviewThemes": [
+      "Budget soft cover; 5 ft bed only."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": "5ft",
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.tacomalifestyle.com/products/rough-country-soft-roll-up-bed-cover-for-tacoma-2016-2023",
+    "imageUrl": "https://www.tacomalifestyle.com/cdn/shop/files/Rough-Country-Soft-Roll-Up-Bed-Cover-for-Tacoma.webp?v=1762200034",
+    "sourceUrls": [
+      "https://www.tacomalifestyle.com/products/rough-country-soft-roll-up-bed-cover-for-tacoma-2016-2023"
+    ],
+    "subcategory": "Tonneau covers",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "au-sony-ax6000-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Sony XAV-AX6000 plug and play bundle for 2016-2023 Tacoma; JBL and non-JBL options.",
+    "category": "Interior/Audio",
+    "brand": "Sony",
+    "productName": "Sony XAV-AX6000 Plug & Play Bundle, 2016-2023 Tacoma",
+    "listPriceUsd": {
+      "min": 868.0,
+      "max": 933.0,
+      "note": "non-JBL to JBL; SiriusXM +$65"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Adds wireless Apple CarPlay and Android Auto with vehicle-specific harnesses."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/collections/tacoma/products/sony-xav-ax6000-plug-play-bundle-16-22-tacoma",
+    "imageUrl": "https://trailgridpro.com/cdn/shop/products/DSC04830_1_2_3_4-1-2.jpg?v=1762197998",
+    "sourceUrls": [
+      "https://trailgridpro.com/collections/tacoma/products/sony-xav-ax6000-plug-play-bundle-16-22-tacoma"
+    ],
+    "subcategory": "Head unit",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "au-kenwood-dmx809s-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Kenwood DMX-809S plug and play bundle for 2016-2023 Tacoma.",
+    "category": "Interior/Audio",
+    "brand": "Kenwood",
+    "productName": "Kenwood DMX-809S Plug & Play Bundle, 2016-2023 Tacoma",
+    "listPriceUsd": {
+      "min": 996.0,
+      "max": 1061.0,
+      "note": "by options"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A plug-and-play head unit bundle for the 3rd gen Tacoma."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/products/kenwood-dmx-809s-plug-play-bundle-16-23-tacoma",
+    "imageUrl": "https://trailgridpro.com/cdn/shop/files/Tacoma1623Kenwood809S-1.jpg?v=1792778009",
+    "sourceUrls": [
+      "https://trailgridpro.com/products/kenwood-dmx-809s-plug-play-bundle-16-23-tacoma"
+    ],
+    "subcategory": "Head unit",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "au-kicker-cs-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Kicker CS plug and play 6 speaker bundle for 2016-2023 Tacoma.",
+    "category": "Interior/Audio",
+    "brand": "Kicker",
+    "productName": "Kicker CS Plug & Play 6 Speaker Bundle, 2016-2023 Tacoma",
+    "listPriceUsd": 317.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Plug-and-play speaker upgrade with adapters and harnesses."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/products/kicker-plug-play-6-speaker-bundle-16-23-tacoma",
+    "imageUrl": "https://trailgridpro.com/cdn/shop/files/TacoKickerCS1.jpg?v=1793555515",
+    "sourceUrls": [
+      "https://trailgridpro.com/products/kicker-plug-play-6-speaker-bundle-16-23-tacoma"
+    ],
+    "subcategory": "Speakers",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "au-sony-ax6000-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Sony XAV-AX6000 plug and play bundle for 2010-2024 4Runner.",
+    "category": "Interior/Audio",
+    "brand": "Sony",
+    "productName": "Sony XAV-AX6000 Plug & Play Bundle, 2010-2024 4Runner",
+    "listPriceUsd": {
+      "min": 868.0,
+      "max": 933.0,
+      "note": "by dash kit and SiriusXM"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Adds wireless Apple CarPlay and Android Auto with vehicle-specific harnesses."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/products/sony-xav-ax6000-plug-play-bundle-10-23-4runner",
+    "imageUrl": "https://trailgridpro.com/cdn/shop/products/Sony-4000.jpg?v=1762197995",
+    "sourceUrls": [
+      "https://trailgridpro.com/products/sony-xav-ax6000-plug-play-bundle-10-23-4runner"
+    ],
+    "subcategory": "Head unit",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "au-kicker-cs-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Kicker CS plug and play 8 speaker bundle for 2010-2024 4Runner.",
+    "category": "Interior/Audio",
+    "brand": "Kicker",
+    "productName": "Kicker CS Plug & Play 8 Speaker Bundle, 2010-2024 4Runner",
+    "listPriceUsd": 377.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "Plug-and-play speaker upgrade with brackets and harnesses."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/products/kicker-cs-plug-play-8-speaker-bundle-10-24-4runner",
+    "imageUrl": "https://trailgridpro.com/cdn/shop/files/4RunKickerCS3.jpg?v=1793556916",
+    "sourceUrls": [
+      "https://trailgridpro.com/products/kicker-cs-plug-play-8-speaker-bundle-10-24-4runner"
+    ],
+    "subcategory": "Speakers",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null
+  },
+  {
+    "id": "gr-trd-pro-style-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "TRD Pro style grille for 2016-2023 Tacoma. For a 2016-2017 truck choose TSS Garnish: No; 2018+ trucks with radar cruise need the TSS garnish (+$40). Base grille $159.99.",
+    "category": "Grille/trim",
+    "brand": "High Country Off-Road",
+    "productName": "TRD Pro Style Grille for 2016-2023 Toyota Tacoma (3rd Gen), 2016-2017 configuration",
+    "listPriceUsd": {
+      "min": 159.99,
+      "max": 369.99,
+      "note": "base $159.99; 2016-2017 does not need the TSS garnish"
+    },
+    "rating": 4.91,
+    "reviewCount": 11,
+    "reviewThemes": [
+      "Owners say it installs quickly, fits well and changes the look of the truck; one noted letters arrived separately."
+    ],
+    "installDifficulty": "easy",
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": true,
+    "productUrl": "https://highcountryoffroad.com/products/3rd-gen-toyota-tacoma-grill-trd-pro-grille",
+    "imageUrl": "https://highcountryoffroad.com/cdn/shop/files/trd-pro-style-front-grille-wletters-for-2016-2021-toyota-tacoma-matte-black-grilles-and-grille-deletes-am-off-road-559998_1024x1024_f075b600-1178-42f9-991f-8365a3c62f68.jpg?v=1798075069",
+    "sourceUrls": [
+      "https://highcountryoffroad.com/products/3rd-gen-toyota-tacoma-grill-trd-pro-grille",
+      "https://highcountryoffroad.com/blogs/news/tacoma-trd-pro-grille-fitment-install-guide-2016-2023"
+    ],
+    "installNote": "Seller says about an hour with basic hand tools; owners report about 30 minutes.",
+    "installedNote": "Jimmy's Tacoma has a TRD Pro-style grille; the brand of his grille is not confirmed, so this is the catalog match for that style.",
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "gr-black-emblem-tacoma",
+    "vehicles": [
+      "2016 Toyota Tacoma"
+    ],
+    "fitmentNote": "Black emblem overlay kit for 2016-2023 Tacoma. Trail Tacoma notes it does not suit most SR trucks.",
+    "category": "Grille/trim",
+    "brand": "High Country Off-Road",
+    "productName": "Tacoma Black Emblems, 2016-2023 Blackout Kit",
+    "listPriceUsd": {
+      "min": 35.99,
+      "max": 65.99,
+      "note": "by pieces"
+    },
+    "rating": 5.0,
+    "reviewCount": 3,
+    "reviewThemes": [
+      "Trail Tacoma describes blackout overlays as a quick stick-on trim change."
+    ],
+    "installDifficulty": "easy",
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://highcountryoffroad.com/products/tacoma-black-emblem-overlay-3rd-gen",
+    "imageUrl": "https://highcountryoffroad.com/cdn/shop/files/00-Tacoma-black-emblem-V6-3-piece.webp?v=1798079819",
+    "sourceUrls": [
+      "https://highcountryoffroad.com/products/tacoma-black-emblem-overlay-3rd-gen",
+      "https://trailtacoma.com/review/black-emblem-overlay-kit/"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "gr-trd-pro-style-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "TRD Pro style grille for 2014-2024 5th gen 4Runner; choose year range 2020-2024 for a 2023.",
+    "category": "Grille/trim",
+    "brand": "High Country Off-Road",
+    "productName": "TRD Pro Style Grille for 2014-2024 Toyota 4Runner (5th Gen)",
+    "listPriceUsd": {
+      "min": 189.99,
+      "max": 244.99,
+      "note": "by year range and raptor lights"
+    },
+    "rating": 5.0,
+    "reviewCount": 2,
+    "reviewThemes": [
+      "Only 2 seller reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://highcountryoffroad.com/products/5th-gen-toyota-4runner-trd-pro-grille",
+    "imageUrl": "https://highcountryoffroad.com/cdn/shop/products/4Runner-TRD-pro-grill.webp?v=1661363679",
+    "sourceUrls": [
+      "https://highcountryoffroad.com/products/5th-gen-toyota-4runner-trd-pro-grille"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "gr-morimoto-xbg-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Morimoto XBG LED DRL grille for 4Runner 2014-2024.",
+    "category": "Grille/trim",
+    "brand": "Morimoto",
+    "productName": "Morimoto XBG LED DRL Grille for 4Runner (2014-2024)",
+    "listPriceUsd": 789.0,
+    "rating": 5.0,
+    "reviewCount": 4,
+    "reviewThemes": [
+      "Only 4 seller reviews."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/morimoto-xbg-led-drl-grille-for-4runner-2014-2024",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/Morimoto-XBG-LED-DRL-Grille-For-4Runner-2014-2024-1_small.avif?v=1775161550",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/morimoto-xbg-led-drl-grille-for-4runner-2014-2024"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "gr-tufskinz-letters-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Tufskinz grille letter overlays for 4Runner 2010-2024.",
+    "category": "Grille/trim",
+    "brand": "Tufskinz",
+    "productName": "Tufskinz Grille Letter Overlays for 4Runner (2010-2024)",
+    "listPriceUsd": 39.99,
+    "rating": 4.79,
+    "reviewCount": 52,
+    "reviewThemes": [
+      "Seller reviews average about 4.8 stars from 52 reviews."
+    ],
+    "installDifficulty": "easy",
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://www.4runnerlifestyle.com/products/tufskinz-toyota-trd-pro-grille-letter-overlays",
+    "imageUrl": "https://www.4runnerlifestyle.com/cdn/shop/files/RUN005-BLK-M_opacity_updated.jpg?v=1791391374",
+    "sourceUrls": [
+      "https://www.4runnerlifestyle.com/products/tufskinz-toyota-trd-pro-grille-letter-overlays"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": null
+  },
+  {
+    "id": "au-kenwood-dmx958xr-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Kenwood DMX-958XR plug and play bundle for 2010-2024 4Runner.",
+    "category": "Interior/Audio",
+    "brand": "Kenwood",
+    "productName": "Kenwood DMX-958XR Plug & Play Bundle, 2010-2024 4Runner",
+    "listPriceUsd": 1196.0,
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A plug-and-play head unit bundle sold with vehicle-specific dash kit and harnesses."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/products/kenwood-dmx-958xr-plug-play-bundle-10-24-4runner",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0727/2287/4661/files/TGP-4Runner10_24Kenwood958XR-2_3f050088-c3a6-4382-a89d-a2657ce20a7e.jpg?v=1755709026",
+    "sourceUrls": [
+      "https://trailgridpro.com/products/kenwood-dmx-958xr-plug-play-bundle-10-24-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": "Head unit"
+  },
+  {
+    "id": "au-alpine-ilx-w670-4runner",
+    "vehicles": [
+      "2023 Toyota 4Runner TRD Off-Road Premium"
+    ],
+    "fitmentNote": "Alpine iLX-W670-M plug and play bundle for 2010-2024 4Runner.",
+    "category": "Interior/Audio",
+    "brand": "Alpine",
+    "productName": "Alpine iLX-W670-M Plug & Play Bundle, 2010-2024 4Runner",
+    "listPriceUsd": {
+      "min": 728.0,
+      "max": 793.0,
+      "note": "by options"
+    },
+    "rating": null,
+    "reviewCount": null,
+    "reviewThemes": [
+      "A plug-and-play head unit bundle sold with vehicle-specific dash kit and harnesses."
+    ],
+    "installDifficulty": null,
+    "flags": {
+      "bedLength": null,
+      "kdss": null
+    },
+    "installedOnJimmy": false,
+    "productUrl": "https://trailgridpro.com/products/alpine-ilx-w670-m-plug-play-bundle-10-24-4runner",
+    "imageUrl": "https://cdn.shopify.com/s/files/1/0727/2287/4661/files/4RunnerInstalledV1copy.jpg?v=1787857317",
+    "sourceUrls": [
+      "https://trailgridpro.com/products/alpine-ilx-w670-m-plug-play-bundle-10-24-4runner"
+    ],
+    "sizes": null,
+    "boltPattern": null,
+    "offset": null,
+    "subcategory": "Head unit"
+  }
+]
