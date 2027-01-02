@@ -179,10 +179,10 @@ function modTags(vehicle: Vehicle, mods: Mods): string[] {
   if (mods.tint === 0.45) tags.push("Tint");
   if (mods.tint === 0.75) tags.push("Limo tint");
   if (mods.lights) tags.push("Light bar");
-  if (mods.rack) tags.push(mods.rackKind === "basket" ? "Basket rack" : bolts.rack);
+  if (mods.rack && vehicle.id !== "elantra") tags.push(mods.rackKind === "basket" ? "Basket rack" : bolts.rack);
   if (mods.awning) tags.push("Awning");
   if (mods.bed) tags.push("Bed extender");
-  if (mods.armor) {
+  if (mods.armor && vehicle.id !== "elantra") {
     if (vehicle.id === "tacoma") {
       tags.push("Rhino Liner tube sliders");
     } else {
@@ -200,6 +200,7 @@ function modTags(vehicle: Vehicle, mods: Mods): string[] {
   if (mods.speakers) tags.push("Speakers");
 
   const named = partsFor(vehicle.id)
+    .filter((part) => part.id !== "wing" && part.id !== "skirts")
     .filter((part) => part.isOn(mods, vehicle))
     .map((part) => part.label);
   for (const label of named) {

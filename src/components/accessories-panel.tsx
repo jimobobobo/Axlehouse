@@ -141,10 +141,15 @@ export function AccessoriesPanel({
       ) : null}
 
       {!truck ? (
-        <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
-          <p className="text-sm text-white">The catalog for this {vehicle.short} is coming.</p>
-          <p className="mt-2 text-sm text-mute">The photo stays as shot. Nothing is drawn on it.</p>
-        </div>
+        <>
+          <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
+            <p className="text-sm text-white">The catalog for this {vehicle.short} is coming.</p>
+            <p className="mt-2 text-sm text-mute">The photo stays as shot. Nothing is drawn on it.</p>
+          </div>
+          {vehicle.id === "elantra" ? (
+            <InstalledList parts={installed} onRemove={onRemove} onBrand={onBrand} />
+          ) : null}
+        </>
       ) : null}
 
       {truck && view.kind === "home" ? (
@@ -195,6 +200,7 @@ export function AccessoriesPanel({
             onOpen={() => setView({ kind: "installed" })}
             onRemove={onRemove}
             onBrand={onBrand}
+            onOpenProduct={(id) => setView({ kind: "product", productId: id })}
             compact
           />
         </>

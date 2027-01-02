@@ -28,13 +28,13 @@ export type AccessoryStore = {
   seedVersion: number;
 };
 
-export const ACCESSORY_SEED_VERSION = 4;
+export const ACCESSORY_SEED_VERSION = 5;
 
 export const CUSTOM_TACOMA_SLIDERS = "custom-taco-tube-sliders";
 export const CUSTOM_TACOMA_WHEELS = "custom-taco-black-wheels";
 export const CUSTOM_4RUNNER_SLIDERS = "custom-4r-step-sliders";
 export const CUSTOM_4RUNNER_WHEELS = "custom-4r-trd-wheels";
-export const CUSTOM_4RUNNER_TIRES = "custom-4r-all-terrain-tires";
+export const CUSTOM_ELANTRA_BRACE = "custom-elantra-rear-strut-brace";
 
 export const EMPTY_SETTINGS: VehicleSettings = {
   bedLength: null,
@@ -54,8 +54,9 @@ const STARTING: Record<string, { productId: string; label: string; custom?: bool
     { productId: CUSTOM_4RUNNER_SLIDERS, label: "Step-style rock sliders", custom: true },
     { productId: CUSTOM_4RUNNER_WHEELS, label: "TRD Off-Road 17-inch wheels", custom: true },
     { productId: "sk-trd-front-4runner", label: "TRD front skid plate" },
-    { productId: CUSTOM_4RUNNER_TIRES, label: "All-terrain tires", custom: true },
+    { productId: "ti-wildpeak-at4w", label: "Falken Wildpeak A/T4W" },
   ],
+  elantra: [{ productId: CUSTOM_ELANTRA_BRACE, label: "Rear strut brace (red)", custom: true }],
 };
 
 export function emptyAccessoryStore(): AccessoryStore {
@@ -218,12 +219,12 @@ function legacyParts(vehicleId: string, mods: Partial<Mods> | undefined): Instal
   if (vehicleId === "4runner" && mods.armor) {
     add(CUSTOM_4RUNNER_SLIDERS, "Step-style rock sliders");
   }
-  if (mods.tires === "wildpeak" && vehicleId !== "4runner") add("ti-wildpeak-at4w", "Falken Wildpeak A/T tires");
+  if (mods.tires === "wildpeak" && vehicleId === "4runner") add("ti-wildpeak-at4w", "Falken Wildpeak A/T4W");
   if (mods.tires === "baja-boss") add("ti-baja-boss-at", "Mickey Thompson Baja Boss A/T tires");
   if (mods.wheels === "black") add(CUSTOM_TACOMA_WHEELS, "Black wheels");
   if (mods.wheels === "bronze") add("wh-trd-pro-bronze", "TRD bronze wheels");
   if (mods.grille === "trd-pro" && vehicleId === "tacoma") add("gr-trd-pro-style-tacoma", "TRD Pro-style grille");
-  if (mods.rack) add("legacy-rack", "Roof rack");
+  if (mods.rack && vehicleId !== "elantra") add("legacy-rack", "Roof rack");
   if (mods.lights) add("legacy-lights", "Lighting");
   if (mods.bed) add("legacy-bed", "Bed extender");
   if (mods.skid === "front") add("legacy-skid-front", "Front skid plate");
@@ -283,7 +284,7 @@ export function photoMods(vehicleId: string, parts: InstalledPart[]): Mods {
 
 export function productLabel(product: CatalogProduct): string {
   if (product.id === "ti-baja-boss-at") return "Mickey Thompson Baja Boss A/T tires";
-  if (product.id === "ti-wildpeak-at4w") return "Falken Wildpeak A/T tires";
+  if (product.id === "ti-wildpeak-at4w") return "Falken Wildpeak A/T4W";
   if (product.id === "su-bilstein-5100-tacoma") return "Bilstein 5100, 2 inch lift, Eibach springs";
   if (product.id === "gr-trd-pro-style-tacoma") return "TRD Pro-style grille";
   if (product.id === "sk-trd-front-4runner") return "TRD front skid plate";
