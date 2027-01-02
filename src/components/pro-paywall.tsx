@@ -16,14 +16,14 @@ export function ProPaywall({
         scheduled reminders, PDF maintenance reports, and account backup once those features are live.
       </p>
       <ul className="space-y-2 text-sm text-white">
-        <li>Free keeps the garage, shopping links, and static build cards.</li>
-        <li>Jimmy&apos;s existing five-vehicle garage stays available.</li>
+        <li>Free keeps the garage, shopping links, and shareable build cards.</li>
+        <li>Your saved vehicles stay available.</li>
         <li>Downgrading never deletes saved vehicles, parts, or maintenance history.</li>
       </ul>
       {comingSoon || !billingReady ? (
         <p className="rounded-2xl border border-brass/50 bg-black/35 px-4 py-3 text-sm text-brass">Pro is coming soon</p>
       ) : (
-        <p className="text-sm text-mute">Checkout opens only after Stripe confirms payment. Visiting a success URL does not grant Pro.</p>
+        <p className="text-sm text-mute">Pro starts after checkout is complete.</p>
       )}
       <div className="flex flex-wrap gap-3">
         <button
@@ -41,7 +41,7 @@ export function ProPaywall({
           $49/year
         </button>
       </div>
-      <p className="text-xs text-mute">Renews until canceled. Taxes may apply. No payment is collected while Pro is coming soon.</p>
+      <p className="text-xs text-mute">Renews until canceled. Taxes may apply. No payment is taken while Pro is coming soon.</p>
       <div className="flex gap-4 text-sm text-brass">
         <Link to="/">Back to garage</Link>
         <a href="/affiliate-disclosure">Disclosure</a>

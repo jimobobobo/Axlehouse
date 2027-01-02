@@ -6,12 +6,12 @@ export const Route = createFileRoute("/api/partners/lead")({
     handlers: {
       POST: async ({ request }) => {
         const raw = await request.text();
-        if (raw.length > 4096) return Response.json({ ok: false, error: "Too large" }, { status: 400 });
+        if (raw.length > 4096) return Response.json({ ok: false, error: "That request is too long." }, { status: 400 });
         let data: Partial<PartnerLeadInput> & { companyWebsite?: string };
         try {
           data = JSON.parse(raw) as Partial<PartnerLeadInput> & { companyWebsite?: string };
         } catch {
-          return Response.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
+          return Response.json({ ok: false, error: "Could not send that request." }, { status: 400 });
         }
         const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
         const result = await storePartnerLead(

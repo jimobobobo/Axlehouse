@@ -172,8 +172,7 @@ mkdirSync(dist, { recursive: true });
 copyFileSync(join(root, "styles.css"), join(dist, "styles.css"));
 
 copySafeImage(join(repo, "public/fleet/tacoma-build.png"), join(dist, "img/tacoma.png"));
-copySafeImage(join(repo, "public/fleet/4runner.jpg"), join(dist, "img/4runner.jpg"));
-copySafeImage(join(repo, "public/fleet/tacoma.jpg"), join(dist, "img/tacoma-studio.jpg"));
+copySafeImage(join(repo, "public/fleet/4runner-build.png"), join(dist, "img/4runner.png"));
 
 writePage(
   "",
@@ -185,24 +184,24 @@ writePage(
     <p><a class="btn" href="${config.openAxlehouseUrl}">Open Axlehouse</a></p>
   </section>
   <section class="grid two">
-    <figure class="shot"><img src="/img/tacoma.png" alt="Jimmy Garcia's modified Toyota Tacoma" /><figcaption class="muted" style="padding:.75rem">2016 Tacoma build photo from the app. No plate is shown.</figcaption></figure>
-    <figure class="shot"><img src="/img/4runner.jpg" alt="Toyota 4Runner studio photo used in Axlehouse" /><figcaption class="muted" style="padding:.75rem">4Runner photo used in Axlehouse. The in-app build photo is omitted here because it shows a license plate.</figcaption></figure>
+    <figure class="shot"><img src="/img/tacoma.png" alt="Jimmy's 2016 Tacoma" /><figcaption class="muted" style="padding:.75rem">Jimmy's 2016 Tacoma: Rhino Liner tube sliders, Bilstein 5100 lift, Baja Boss A/T</figcaption></figure>
+    <figure class="shot"><img src="/img/4runner.png" alt="Jimmy's 2023 4Runner TRD Off-Road Premium" /><figcaption class="muted" style="padding:.75rem">Jimmy's 2023 4Runner TRD Off-Road Premium</figcaption></figure>
   </section>
   <section style="margin-top:2rem">
     <h2>Build cards</h2>
     <div class="grid two">
       <article class="card"><p class="kicker">Tacoma</p><h2 style="font-size:2rem">Trail Tacoma</h2><p class="muted">Tube sliders, lift, Baja Boss A/T, black wheels, TRD Pro-style grille.</p></article>
-      <article class="card"><p class="kicker">4Runner</p><h2 style="font-size:2rem">Magnetic Gray 4Runner</h2><p class="muted">Step-style sliders, TRD wheels, TRD front skid, Falken Wildpeak A/T4W.</p></article>
+      <article class="card"><p class="kicker">4Runner</p><h2 style="font-size:2rem">Jimmy's 2023 4Runner TRD Off-Road Premium</h2><p class="muted">Step-style sliders, TRD wheels, TRD front skid, Falken Wildpeak A/T4W.</p></article>
     </div>
   </section>
   <section style="margin-top:2rem">
-    <h2>Accessories preview</h2>
-    <p class="muted">Catalog prices and review summaries only. No invented ratings.</p>
-    <p><a class="btn ghost" href="/accessories/">Browse the shopping preview</a></p>
+    <h2>Accessories</h2>
+    <p class="muted">See parts that fit these trucks, with the price and notes from each seller page.</p>
+    <p><a class="btn ghost" href="/accessories/">Browse accessories</a></p>
   </section>
   <section style="margin-top:2rem" class="grid two">
     <article class="card"><h2 style="font-size:2rem">Features</h2><p class="muted">Garage, accessory fitment, maintenance logs, and shareable build cards.</p></article>
-    <article class="card"><h2 style="font-size:2rem">Planned pricing</h2><p>Free garage. Axlehouse Pro planned at $5.99/month or $49/year. Shop placement $49 for the first 30 days, then $99/month.</p></article>
+    <article class="card"><h2 style="font-size:2rem">Planned pricing</h2><p>Free garage. Axlehouse Pro planned at $5.99/month or $49/year. Feature your shop for $49 for the first 30 days, then $99/month.</p></article>
   </section>`,
 );
 
@@ -210,7 +209,7 @@ writePage(
   "accessories",
   "Accessories · Axlehouse",
   `<h1>Accessories</h1>
-   <p class="muted">A shopping-style preview from the verified catalog. Seller buttons use the original product URLs while affiliate tags are empty.</p>
+   <p class="muted">Browse Tacoma and 4Runner parts. Open a seller page to check current price and fitment.</p>
    <h2>Tacoma</h2>
    <div class="grid">${productCards("tacoma")}</div>
    <h2>4Runner</h2>
@@ -222,25 +221,25 @@ writePage(
   "Affiliate disclosure · Axlehouse",
   `<h1>Affiliate disclosure</h1>
    <p class="note">We may earn a commission if you buy through some of these links, at no extra cost to you.</p>
-   <p>Affiliate tags start empty. When a program is approved and turned on, Axlehouse may earn a commission. Sponsored placements are labeled Sponsored. Commissions do not change fitment, sorting, ratings, or review summaries.</p>
-   <p>The Amazon Associate sentence appears next to Amazon offers only after Amazon links are active.</p>`,
+   <p>Some links may earn Axlehouse a commission if you buy through them. Sponsored shop cards are labeled Sponsored. Commissions do not change which parts are marked as fitting, how parts are sorted, ratings, or review summaries.</p>
+   <p>If Amazon links are on the page, you will also see: As an Amazon Associate I earn from qualifying purchases.</p>`,
 );
 
 writePage(
   "privacy",
   "Privacy · Axlehouse",
   `<h1>Privacy</h1>
-   <p>The public showcase does not ask for an account. Feature-your-shop requests store the shop contact details you submit so an admin can review them. Those leads are deleted after 90 days unless you ask sooner.</p>
-   <p>Click counts, if recorded, are daily totals by product, seller, and placement. They do not store a user ID, IP address, VIN, or location.</p>
-   <p>The signed-in garage stores vehicles and maintenance on the device or account that owns them. Public pages do not show license plates, VINs, location metadata, addresses, or private maintenance documents.</p>`,
+   <p>This site does not ask you to create an account. If you send a Feature your shop request, we keep the contact details you submit so we can reply. Those details are deleted after 90 days unless you ask us to delete them sooner.</p>
+   <p>If we count seller clicks, we keep daily totals by product, seller, and page. We do not store your name, IP address, vehicle identification number, or location with those counts.</p>
+   <p>The garage app keeps vehicles and maintenance with the person who saved them. These public pages do not show license plates, vehicle identification numbers, location details, addresses, or private maintenance documents.</p>`,
 );
 
 writePage(
   "terms",
   "Terms · Axlehouse",
   `<h1>Terms</h1>
-   <p>Axlehouse is a planning tool. Fitment notes come from catalog research and still need a check against the vehicle in front of you. Seller pages control price and availability.</p>
-   <p>Pro is not on sale yet. Planned pricing is $5.99/month or $49/year. Shop featuring is offered at $49 for the first 30 days, then $99/month, after terms are agreed. This site does not collect payment.</p>`,
+   <p>Axlehouse helps you plan a build. Fitment notes are a starting point, so confirm the part against your truck before you order. The seller sets price and availability.</p>
+   <p>Pro is not on sale yet. Planned pricing is $5.99/month or $49/year. Shop featuring is $49 for the first 30 days, then $99/month, after we agree on the details. This site does not take payment.</p>`,
 );
 
 writePage(
@@ -248,7 +247,7 @@ writePage(
   "Partners · Axlehouse",
   `<h1>Partners</h1>
    <p>Local installation shops can be featured with one labeled Sponsored placement. Founding price: $49 for the first 30 days, then $99/month.</p>
-   <p>No partner shops are listed yet.</p>
+   <p>Featured shops will appear here once a shop is featured.</p>
    <p><a class="btn" href="/feature-your-shop/">Feature your shop</a></p>
    <p class="muted">${contactEmailLabel(config.contactEmail)}</p>`,
 );
@@ -265,7 +264,7 @@ writePage(
   "feature-your-shop",
   "Feature your shop · Axlehouse",
   `<h1>Feature your shop</h1>
-   <p>$49 for the first 30 days, then $99/month. This form does not collect payment and does not send the lead automatically.</p>
+   <p>$49 for your first 30 days, then $99/month. Send us your details and we'll reach out to set it up. No payment is taken here.</p>
    <form class="card" id="lead-form">
      <label>Shop name<input name="shopName" required /></label>
      <label>Contact name<input name="contactName" required /></label>
@@ -274,7 +273,7 @@ writePage(
      <label>Region<input name="region" /></label>
      <label>Vehicles you service<input name="vehicles" /></label>
      <label>Message<textarea name="message" rows="4"></textarea></label>
-     <label class="hp">Company website<input name="companyWebsite" tabindex="-1" autocomplete="off" /></label>
+     <div class="hp" aria-hidden="true"><label>Company website<input name="companyWebsite" tabindex="-1" autocomplete="off" /></label></div>
      <p><button class="btn" type="submit">Send request</button></p>
      <p id="lead-status" class="muted"></p>
    </form>
@@ -287,9 +286,9 @@ writePage(
        try {
          const response = await fetch(${JSON.stringify(config.leadApi)}, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
          const body = await response.json();
-         status.textContent = body.ok ? "Thanks. We will review this request." : (body.error || "Could not save.");
+         status.textContent = body.ok ? "Thanks. We'll reach out to set it up." : (body.error || "Could not send that request.");
        } catch {
-         status.textContent = "The request could not be sent from this static preview. Open Feature your shop in the Axlehouse app to submit.";
+         status.textContent = "Could not send that request. Try again in a moment.";
        }
      });
    </script>`,
@@ -299,7 +298,7 @@ writePage(
   "guides/tacoma",
   "Tacoma guide · Axlehouse",
   `<h1>Tacoma guide</h1>
-   <p>Fitment notes below come from the Axlehouse catalog for a 2016 Tacoma. Confirm bed length, KDSS if equipped, and tire size before ordering.</p>
+   <p>These notes are for a 2016 Tacoma. Confirm bed length and tire size before ordering.</p>
    <div class="grid">${productCards("tacoma", 6)}</div>`,
 );
 
@@ -307,7 +306,7 @@ writePage(
   "guides/4runner",
   "4Runner guide · Axlehouse",
   `<h1>4Runner guide</h1>
-   <p>Fitment notes below come from the Axlehouse catalog for a 2023 4Runner TRD Off-Road Premium. Confirm KDSS and tire size before ordering.</p>
+   <p>These notes are for a 2023 4Runner TRD Off-Road Premium. Confirm KDSS and tire size before ordering.</p>
    <div class="grid">${productCards("4runner", 6)}</div>`,
 );
 

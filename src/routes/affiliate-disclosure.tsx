@@ -11,11 +11,10 @@ function DisclosurePage() {
       <h1 className="font-display text-5xl text-white">Affiliate disclosure</h1>
       <p className="text-[13px] leading-5">{COMMISSION_DISCLOSURE}</p>
       <p className="text-sm text-mute">
-        Axlehouse may earn a commission from some retailer links after a program is approved and turned on. Sponsored shop
-        cards are labeled Sponsored. Commissions do not change fitment badges, organic sorting, ratings, or review
-        summaries.
+        Some links may earn Axlehouse a commission if you buy through them. Sponsored shop cards are labeled Sponsored.
+        Commissions do not change which parts are marked as fitting, how parts are sorted, ratings, or review summaries.
       </p>
-      <p className="text-sm text-mute">{AMAZON_DISCLOSURE} This Amazon line appears next to Amazon offers only when Amazon is active.</p>
+      <p className="text-sm text-mute">If Amazon links are on the page, you will also see: {AMAZON_DISCLOSURE}</p>
       <Link to="/" className="text-sm text-brass">
         Back to garage
       </Link>
