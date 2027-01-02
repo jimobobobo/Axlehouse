@@ -23,7 +23,10 @@ export type AccessoryStore = {
   installed: Record<string, InstalledPart[]>;
   settings: Record<string, VehicleSettings>;
   seeded: Record<string, boolean>;
+  seedVersion: number;
 };
+
+export const ACCESSORY_SEED_VERSION = 2;
 
 export const EMPTY_SETTINGS: VehicleSettings = {
   bedLength: null,
@@ -46,7 +49,7 @@ const STARTING: Record<string, { productId: string; label: string }[]> = {
 };
 
 export function emptyAccessoryStore(): AccessoryStore {
-  return { installed: {}, settings: {}, seeded: {} };
+  return { installed: {}, settings: {}, seeded: {}, seedVersion: 0 };
 }
 
 export function startingInstalled(vehicleId: string): InstalledPart[] {
@@ -71,6 +74,29 @@ export function installedFor(store: AccessoryStore, vehicleId: string): Installe
 
 export function tubeSlidersInstalled(parts: InstalledPart[]): boolean {
   return parts.some((part) => part.productId === "4r-tube-sliders" || part.productId === "taco-rhino-sliders");
+}
+
+export function isRockerPart(part: InstalledPart): boolean {
+  const product = productById(part.productId);
+  if (product) return product.category === "sliders";
+  return /slider|running board|rock rail/i.test(part.label) || part.productId.includes("slider") || part.productId === "legacy-4runner-armor";
+}
+
+export function currentRocker(parts: InstalledPart[]): InstalledPart | undefined {
+  return parts.find(isRockerPart);
+}
+
+export function withInstalledPart(parts: InstalledPart[], part: InstalledPart): InstalledPart[] {
+  const withoutSame = parts.filter((item) => item.productId !== part.productId);
+  const next = isRockerPart(part) ? withoutSame.filter((item) => !isRockerPart(item)) : withoutSame;
+  return [...next, part];
+}
+
+function oneRocker(parts: InstalledPart[]): InstalledPart[] {
+  const rockers = parts.filter(isRockerPart);
+  if (rockers.length <= 1) return parts;
+  const keep = rockers[rockers.length - 1]!;
+  return parts.filter((part) => !isRockerPart(part) || part.id === keep.id);
 }
 
 export function installedLabels(parts: InstalledPart[]): string[] {
@@ -140,6 +166,7 @@ export function parseAccessoryStore(raw: unknown): AccessoryStore {
       store.seeded[vehicleId] = value === true;
     }
   }
+  store.seedVersion = typeof data.seedVersion === "number" ? data.seedVersion : 0;
   return store;
 }
 
@@ -181,9 +208,18 @@ export function hydrateAccessories(
   legacyMods: Record<string, Partial<Mods>> | undefined,
 ): AccessoryStore {
   const store = parseAccessoryStore(saved);
+  if (store.seedVersion !== ACCESSORY_SEED_VERSION) {
+    for (const vehicle of fleet) {
+      store.installed[vehicle.id] = startingInstalled(vehicle.id);
+      store.seeded[vehicle.id] = true;
+      store.settings[vehicle.id] = store.settings[vehicle.id] ?? { ...EMPTY_SETTINGS };
+    }
+    store.seedVersion = ACCESSORY_SEED_VERSION;
+    return store;
+  }
   for (const vehicle of fleet) {
     if (store.seeded[vehicle.id]) {
-      store.installed[vehicle.id] = store.installed[vehicle.id] ?? [];
+      store.installed[vehicle.id] = oneRocker(store.installed[vehicle.id] ?? []);
       continue;
     }
     const existing = store.installed[vehicle.id];
@@ -202,9 +238,11 @@ export function hydrateAccessories(
     } else {
       store.installed[vehicle.id] = migrated;
     }
+    store.installed[vehicle.id] = oneRocker(store.installed[vehicle.id] ?? []);
     store.seeded[vehicle.id] = true;
     store.settings[vehicle.id] = store.settings[vehicle.id] ?? { ...EMPTY_SETTINGS };
   }
+  store.seedVersion = ACCESSORY_SEED_VERSION;
   return store;
 }
 

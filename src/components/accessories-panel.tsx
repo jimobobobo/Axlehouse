@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
   CircleDot,
   Cog,
@@ -28,6 +28,7 @@ import {
   type CategoryId,
 } from "@/lib/accessory-catalog";
 import {
+  currentRocker,
   ownersPaid,
   productLabel,
   type InstalledPart,
@@ -69,6 +70,8 @@ export function AccessoriesPanel({
   onSettings,
   onInstall,
   onRemove,
+  openProductId = null,
+  onProductOpened,
 }: {
   vehicle: Vehicle;
   mods: Mods;
@@ -81,12 +84,21 @@ export function AccessoriesPanel({
   onSettings: (next: { bedLength: "5" | "6" | null; kdss: "yes" | "no" | null; tireSize: string | null }) => void;
   onInstall: (part: InstalledPart) => void;
   onRemove: (id: string) => void;
+  openProductId?: string | null;
+  onProductOpened?: () => void;
 }) {
   const [view, setView] = useState<View>({ kind: "home" });
   const [sort, setSort] = useState<SortId>("popular");
+  const [settingsOpen, setSettingsOpen] = useState(false);
   const truck = vehicle.id === "tacoma" || vehicle.id === "4runner";
   const ctx = { vehicleId: vehicle.id, year: vehicle.year, settings };
   const vehicleDocs = documentsForVehicle(documents, vehicle.id) as StoredDocument[];
+
+  useEffect(() => {
+    if (!openProductId) return;
+    setView({ kind: "product", productId: openProductId });
+    onProductOpened?.();
+  }, [openProductId, onProductOpened]);
 
   const popular = useMemo(() => {
     if (!truck) return [];
@@ -99,19 +111,26 @@ export function AccessoriesPanel({
     <section className="space-y-4" aria-label="Accessories">
       <div className="flex items-center justify-between gap-3">
         <p className={"font-label text-sm tracking-[0.18em] uppercase " + accent}>Accessories</p>
-        {view.kind !== "home" ? (
-          <button type="button" onClick={() => setView({ kind: "home" })} className="min-h-11 text-sm text-brass">
-            Back to shop
-          </button>
-        ) : null}
+        <div className="flex items-center gap-3">
+          {truck ? (
+            <button type="button" onClick={() => setSettingsOpen(true)} className="min-h-11 text-sm text-brass">
+              Truck settings
+            </button>
+          ) : null}
+          {view.kind !== "home" ? (
+            <button type="button" onClick={() => setView({ kind: "home" })} className="min-h-11 text-sm text-brass">
+              Back to shop
+            </button>
+          ) : null}
+        </div>
       </div>
 
       <div className="relative h-36 overflow-hidden rounded-3xl border border-white/15 sm:h-48">
         <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
       </div>
 
-      {truck ? (
-        <SettingsCard vehicle={vehicle} settings={settings} onSettings={onSettings} />
+      {truck && settingsOpen ? (
+        <SettingsSheet vehicle={vehicle} settings={settings} onSettings={onSettings} onClose={() => setSettingsOpen(false)} />
       ) : null}
 
       {!truck ? (
@@ -180,6 +199,7 @@ export function AccessoriesPanel({
           onSort={setSort}
           installedByVehicle={installedByVehicle}
           onOpen={(productId) => setView({ kind: "product", productId })}
+          onOpenSettings={() => setSettingsOpen(true)}
         />
       ) : null}
 
@@ -202,18 +222,26 @@ export function AccessoriesPanel({
   );
 }
 
-function SettingsCard({
+function SettingsSheet({
   vehicle,
   settings,
   onSettings,
+  onClose,
 }: {
   vehicle: Vehicle;
   settings: { bedLength: "5" | "6" | null; kdss: "yes" | "no" | null; tireSize: string | null };
   onSettings: (next: { bedLength: "5" | "6" | null; kdss: "yes" | "no" | null; tireSize: string | null }) => void;
+  onClose: () => void;
 }) {
   return (
-    <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
-      <p className="font-label text-xs tracking-[0.16em] text-brass uppercase">This truck</p>
+    <div className="fixed inset-0 z-40 grid place-items-end bg-black/60 p-4 sm:place-items-center" role="dialog" aria-label="Truck settings">
+      <div className="w-full max-w-md rounded-3xl border border-white/15 bg-[#14110f] p-4">
+      <div className="flex items-center justify-between gap-3">
+        <p className="font-label text-xs tracking-[0.16em] text-brass uppercase">Truck settings</p>
+        <button type="button" onClick={onClose} className="min-h-11 text-sm text-brass">
+          Done
+        </button>
+      </div>
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {vehicle.id === "tacoma" ? (
           <label className="block text-xs text-mute">
@@ -272,6 +300,7 @@ function SettingsCard({
       {settings.tireSize ? null : (
         <p className="mt-2 text-xs text-mute">Tire and wheel cards show every 6x5.5 size as a note until the tire size is set.</p>
       )}
+      </div>
     </div>
   );
 }
@@ -284,6 +313,7 @@ function CategoryPage({
   onSort,
   installedByVehicle,
   onOpen,
+  onOpenSettings,
 }: {
   vehicle: Vehicle;
   category: CategoryId;
@@ -292,6 +322,7 @@ function CategoryPage({
   onSort: (sort: SortId) => void;
   installedByVehicle: Record<string, InstalledPart[]>;
   onOpen: (id: string) => void;
+  onOpenSettings: () => void;
 }) {
   const prompt = settingPrompt(vehicle.id, category, ctx.settings);
   const products = productsFor(ctx, category).slice().sort((a, b) => {
@@ -317,7 +348,14 @@ function CategoryPage({
           </select>
         </label>
       </div>
-      {prompt ? <p className="text-sm text-brass">{prompt}</p> : null}
+      {prompt ? (
+        <p className="text-sm text-brass">
+          {prompt}{" "}
+          <button type="button" onClick={onOpenSettings} className="underline">
+            Truck settings
+          </button>
+        </p>
+      ) : null}
       {category === "tires" || category === "wheels" ? (
         <p className="text-xs text-mute">
           {ctx.settings.tireSize
@@ -396,6 +434,8 @@ function ProductPhoto({ product }: { product: CatalogProduct }) {
     <img
       src={product.imageUrl}
       alt=""
+      loading="lazy"
+      referrerPolicy="no-referrer"
       className="size-20 shrink-0 rounded-xl object-cover"
       onError={() => setFailed(true)}
     />
@@ -499,7 +539,18 @@ function ProductPage({
           }}
         />
       ) : (
-        <button type="button" onClick={() => setForm(true)} className="min-h-11 w-full rounded-full bg-brass text-sm font-medium text-ink">
+        <button
+          type="button"
+          onClick={() => {
+            const rocker = currentRocker(installed);
+            if (product.category === "sliders" && rocker && rocker.productId !== product.id) {
+              const ok = window.confirm(`Installing this replaces ${rocker.label}. Continue?`);
+              if (!ok) return;
+            }
+            setForm(true);
+          }}
+          className="min-h-11 w-full rounded-full bg-brass text-sm font-medium text-ink"
+        >
           Mark as installed
         </button>
       )}

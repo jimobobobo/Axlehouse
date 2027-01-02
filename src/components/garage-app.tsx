@@ -33,6 +33,7 @@ import {
   type Mods,
   type Vehicle,
 } from "@/lib/fleet";
+import { fitsTruck, productsFor, type CatalogProduct } from "@/lib/accessory-catalog";
 import {
   emptyAccessoryStore,
   hydrateAccessories,
@@ -40,6 +41,7 @@ import {
   installedLabels,
   photoMods,
   settingsFor,
+  withInstalledPart,
   type AccessoryStore,
   type InstalledPart,
 } from "@/lib/accessory-state";
@@ -139,6 +141,7 @@ export function GarageApp() {
   const [vehicleId, setVehicleId] = useState(fleet[0]?.id ?? "4runner");
   const [modsById, setModsById] = useState<Record<string, Mods>>({});
   const [accessories, setAccessories] = useState<AccessoryStore>(() => emptyAccessoryStore());
+  const [openProductId, setOpenProductId] = useState<string | null>(null);
   const { documents } = useVehicleDocuments();
   const [done, setDone] = useState<Record<string, number>>({});
   const [logs, setLogs] = useState<MaintenanceLog[]>([]);
@@ -195,7 +198,10 @@ export function GarageApp() {
     [vehicle, usage, lastDone, lastDates, logs, asOf],
   );
   const dueCount = dueCountFor(live, lastDone, lastDates, asOf);
-  const recommended = installedLabels(installed).slice(0, 4);
+  const recommended = productsFor({ vehicleId: vehicle.id, year: vehicle.year, settings })
+    .filter((product) => product.popular && fitsTruck(product, { vehicleId: vehicle.id, year: vehicle.year, settings }))
+    .filter((product) => !installed.some((part) => part.productId === product.id))
+    .slice(0, 4);
   const clearLogFocus = useCallback(() => setLogFocusId(null), []);
 
   useEffect(() => {
@@ -348,6 +354,7 @@ export function GarageApp() {
 
   function chooseVehicle(id: string) {
     setVehicleId(id);
+    setOpenProductId(null);
     setEditingUsage(false);
     setLogFocusId(null);
     setShell("out");
@@ -494,18 +501,26 @@ export function GarageApp() {
                   </button>
                 </div>
                 {recommended.length === 0 ? (
-                  <p className="text-sm text-mute">Nothing is marked installed yet. Open Accessories to shop parts for this rig.</p>
+                  <p className="text-sm text-mute">
+                    {vehicle.id === "tacoma" || vehicle.id === "4runner"
+                      ? "Popular parts that fit this truck are already installed."
+                      : "The catalog for this rig is coming."}
+                  </p>
                 ) : (
                   <div className="grid grid-cols-2 gap-2">
-                    {recommended.map((label) => (
+                    {recommended.map((product: CatalogProduct) => (
                       <button
-                        key={label}
+                        key={product.id}
                         type="button"
-                        onClick={() => setTab("accessories")}
+                        onClick={() => {
+                          setOpenProductId(product.id);
+                          setTab("accessories");
+                        }}
                         className="rounded-2xl border border-white/10 bg-white/5 p-3 text-left"
                       >
-                        <span className="block text-sm text-white">{label}</span>
-                        <span className={"mt-2 block font-label text-xs tracking-[0.12em] uppercase " + accent}>Installed</span>
+                        <span className="block text-xs text-brass">{product.brand}</span>
+                        <span className="mt-1 block text-sm text-white">{product.name}</span>
+                        <span className={"mt-2 block font-label text-xs tracking-[0.12em] uppercase " + accent}>View part</span>
                       </button>
                     ))}
                   </div>
@@ -557,11 +572,16 @@ export function GarageApp() {
                 settings: { ...current.settings, [vehicle.id]: next },
               }))
             }
+            openProductId={openProductId}
+            onProductOpened={() => setOpenProductId(null)}
             onInstall={(part) =>
-              setAccessories((current) => {
-                const list = installedFor(current, vehicle.id).filter((item) => item.productId !== part.productId);
-                return { ...current, installed: { ...current.installed, [vehicle.id]: [...list, part] } };
-              })
+              setAccessories((current) => ({
+                ...current,
+                installed: {
+                  ...current.installed,
+                  [vehicle.id]: withInstalledPart(installedFor(current, vehicle.id), part),
+                },
+              }))
             }
             onRemove={(id) =>
               setAccessories((current) => ({
