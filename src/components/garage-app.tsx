@@ -1,26 +1,11 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
-import {
-  Bell,
-  Cloud,
-  CloudFog,
-  CloudLightning,
-  CloudRain,
-  CloudSnow,
-  Home,
-  MapPin,
-  Menu,
-  Moon,
-  ShoppingBag,
-  Snowflake,
-  Sun,
-  User,
-  Wrench,
-} from "lucide-react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { Bell, Check, Home, Menu, ShoppingBag, User, Wrench } from "lucide-react";
 import { GarageStage } from "@/components/garage-stage";
-import { InspectionPlate } from "@/components/inspection-plate";
+import { InspectionPhoto, InspectionStatus } from "@/components/inspection-plate";
 import { MaintenancePanel } from "@/components/maintenance-panel";
+import { ProfilePanel } from "@/components/profile-panel";
 import { ShareBuild } from "@/components/share-build";
-import { FACE_LABEL, INSIDE, OUTSIDE, type Face } from "@/lib/faces";
+import type { Face } from "@/lib/faces";
 import {
   GRILLES,
   PAINTS,
@@ -30,7 +15,6 @@ import {
   boltLabels,
   dueCountFor,
   fleet,
-  formatUsage,
   healthScore,
   itemStatus,
   partApply,
@@ -42,19 +26,30 @@ import {
   type Stance,
   type Vehicle,
 } from "@/lib/fleet";
-import { DESK_GROUPS, DESK_PROJECTS, type DeskProject } from "@/lib/desk";
 import {
   formatLogDate,
-  lastDateByVehicle,
   lastDateMap,
-  lastDoneByVehicle,
   lastDoneMap,
   latestLogForService,
   parseLogs,
   todayIso,
   type MaintenanceLog,
 } from "@/lib/logs";
-import { ICE_LOT, fetchWeather, placeLabel, searchPlaces, type PlaceHit, type WeatherNow } from "@/lib/weather";
+import {
+  DEFAULT_PROFILE,
+  displayDistance,
+  formatDistance,
+  readProfile,
+  storeDistance,
+  writeProfile,
+  type DistanceUnit,
+  type ProfilePrefs,
+} from "@/lib/profile";
+import { spinTestEnabled } from "@/lib/spin-sets";
+import { photoFacesFor, stripItemsFor } from "@/lib/views";
+import { ICE_LOT, fetchWeather, type WeatherNow } from "@/lib/weather";
+
+const View360 = lazy(() => import("@/components/view-360").then((mod) => ({ default: mod.View360 })));
 
 const STORE_KEY = "axlehouse-lot";
 
@@ -68,18 +63,6 @@ type Saved = {
 };
 
 type Tab = "home" | "maintenance" | "accessories" | "profile";
-
-function weatherIcon(weather: WeatherNow) {
-  const className = "size-4 text-ice";
-  if (weather.kind === "ice") return <Snowflake className={className} />;
-  if (weather.kind === "snow") return <CloudSnow className={className} />;
-  if (weather.kind === "storm") return <CloudLightning className={className} />;
-  if (weather.kind === "rain") return <CloudRain className={className} />;
-  if (weather.kind === "fog") return <CloudFog className={className} />;
-  if (weather.kind === "night") return <Moon className={className} />;
-  if (weather.kind === "clear") return <Sun className={className} />;
-  return <Cloud className={className} />;
-}
 
 function lookLine(vehicle: Vehicle, mods: Mods): string {
   const bolts = boltLabels(vehicle.id);
@@ -135,14 +118,13 @@ function conditionCopy(score: number): { label: string; note: string } {
   return { label: "Needs attention", note: "One or more items are due now." };
 }
 
-function dueCopy(status: ItemStatus, unit: Vehicle["unit"]): string {
+function dueCopy(status: ItemStatus, unit: Vehicle["unit"], distanceUnit: DistanceUnit): string {
   if (status.complete) return "Complete";
-  const amount = Math.abs(Math.round(status.milesLeft)).toLocaleString();
-  const suffix = unit === "hours" ? "hr" : "miles";
+  const shown = unit === "hours" ? Math.abs(status.milesLeft) : Math.abs(displayDistance(status.milesLeft, unit, distanceUnit));
+  const amount = unit === "hours" ? shown.toLocaleString(undefined, { maximumFractionDigits: 1 }) : Math.round(shown).toLocaleString();
+  const suffix = unit === "hours" ? "hr" : distanceUnit === "km" ? "km" : "miles";
   const miles = status.milesLeft < 0 ? `${amount} ${suffix} over` : status.milesLeft === 0 ? "Due now" : `${amount} ${suffix} left`;
-  if (status.monthsLeft === null) {
-    return status.lastDate ? miles : `${miles} · date unknown`;
-  }
+  if (status.monthsLeft === null) return miles;
   const months = Math.abs(status.monthsLeft);
   const monthCopy = `${months} month${months === 1 ? "" : "s"} ${status.monthsLeft >= 0 ? "left" : "over"}`;
   if (status.timeTone === "due" || status.timeTone === "soon") return `${miles} · ${monthCopy}`;
@@ -172,22 +154,20 @@ export function GarageApp() {
   const [logs, setLogs] = useState<MaintenanceLog[]>([]);
   const [usageById, setUsageById] = useState<Record<string, number>>({});
   const [logFocusId, setLogFocusId] = useState<string | null>(null);
+  const [logFocusDate, setLogFocusDate] = useState(false);
   const [editingUsage, setEditingUsage] = useState(false);
   const [usageDraft, setUsageDraft] = useState("");
   const [weather, setWeather] = useState<WeatherNow>(ICE_LOT);
-  const [note, setNote] = useState("Showing the ice outside.");
-  const [query, setQuery] = useState("");
-  const [hits, setHits] = useState<PlaceHit[]>([]);
-  const [finding, setFinding] = useState(false);
   const [tab, setTab] = useState<Tab>("home");
   const [menuOpen, setMenuOpen] = useState(false);
-  const [skyOpen, setSkyOpen] = useState(false);
-  const [shell, setShell] = useState<"out" | "in">("out");
-  const [outside, setOutside] = useState<Face>("side");
-  const [inside, setInside] = useState<Face>("cabin");
+  const [face, setFace] = useState<Face>("side");
   const [ready, setReady] = useState(false);
   const [asOf, setAsOf] = useState(() => new Date());
-  const face = shell === "out" ? outside : inside;
+  const [view360Open, setView360Open] = useState(false);
+  const [spinStart, setSpinStart] = useState(18);
+  const [spinTest, setSpinTest] = useState(false);
+  const [prefs, setPrefs] = useState<ProfilePrefs>(DEFAULT_PROFILE);
+  const swipeRef = useRef<{ x: number; y: number } | null>(null);
 
   const vehicle = fleet.find((v) => v.id === vehicleId) ?? fleet[0]!;
   const usage = usageById[vehicle.id] ?? vehicle.usage;
@@ -196,12 +176,12 @@ export function GarageApp() {
   const bolts = boltLabels(vehicle.id);
   const lastDone = useMemo(() => lastDoneMap(vehicle, logs, done), [vehicle, logs, done]);
   const lastDates = useMemo(() => lastDateMap(vehicle, logs), [vehicle, logs]);
-  const lastDoneAll = useMemo(() => lastDoneByVehicle(logs, done), [logs, done]);
-  const lastDatesAll = useMemo(() => lastDateByVehicle(logs), [logs]);
   const score = healthScore(live, lastDone, lastDates, asOf);
   const street = vehicle.scene === "street";
   const accent = street ? "text-neon" : "text-brass";
   const condition = conditionCopy(score);
+  const photoFaces = useMemo(() => photoFacesFor(vehicle.id), [vehicle.id]);
+  const strip = useMemo(() => stripItemsFor(vehicle.id, spinTest), [vehicle.id, spinTest]);
   const rankedServices = useMemo(
     () =>
       vehicle.services
@@ -223,7 +203,10 @@ export function GarageApp() {
   );
   const dueCount = dueCountFor(live, lastDone, lastDates, asOf);
   const recommended = partsFor(vehicle.id).filter((part) => !part.isOn(mods, vehicle)).slice(0, 4);
-  const clearLogFocus = useCallback(() => setLogFocusId(null), []);
+  const clearLogFocus = useCallback(() => {
+    setLogFocusId(null);
+    setLogFocusDate(false);
+  }, []);
 
   useEffect(() => {
     let saved: Saved | null = null;
@@ -259,17 +242,14 @@ export function GarageApp() {
     if (saved?.done) setDone(saved.done);
     if (saved?.usage) setUsageById(saved.usage);
     if (saved?.logs) setLogs(parseLogs(saved.logs));
+    setPrefs(readProfile());
     setReady(true);
+    setSpinTest(spinTestEnabled(window.location.search));
 
     const apply = (lat: number, lon: number, name: string) => {
       fetchWeather(lat, lon, name)
-        .then((next) => {
-          setWeather(next);
-          setNote(next.live ? "Live conditions behind the vehicle." : "");
-        })
-        .catch(() => {
-          setNote("Weather service missed. The lot stays on ice.");
-        });
+        .then((next) => setWeather(next))
+        .catch(() => undefined);
     };
 
     if (saved?.place) {
@@ -279,7 +259,7 @@ export function GarageApp() {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(
       (pos) => apply(pos.coords.latitude, pos.coords.longitude, "Near you"),
-      () => setNote("Location is off, so the lot is showing the ice outside."),
+      () => undefined,
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 },
     );
   }, []);
@@ -297,6 +277,15 @@ export function GarageApp() {
     };
     localStorage.setItem(STORE_KEY, JSON.stringify(next));
   }, [ready, vehicleId, modsById, done, usageById, logs]);
+
+  useEffect(() => {
+    if (!ready) return;
+    writeProfile(prefs);
+  }, [ready, prefs]);
+
+  useEffect(() => {
+    if (!photoFaces.includes(face)) setFace("side");
+  }, [face, photoFaces]);
 
   useEffect(() => {
     const refresh = () => setAsOf(new Date());
@@ -321,6 +310,16 @@ export function GarageApp() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!ready || !prefs.notifications || dueCount === 0) return;
+    if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
+    try {
+      new Notification("Axlehouse", { body: `${dueCount} service item${dueCount === 1 ? "" : "s"} due on the ${vehicle.short}.` });
+    } catch {
+      // Some browsers block notifications outside a service worker.
+    }
+  }, [ready, prefs.notifications, dueCount, vehicle.short]);
+
   function patch(partial: Partial<Mods>) {
     setModsById((current) => ({
       ...current,
@@ -328,66 +327,11 @@ export function GarageApp() {
     }));
   }
 
-  async function onSearch(event: FormEvent) {
-    event.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    setFinding(true);
-    try {
-      setHits(await searchPlaces(q));
-    } finally {
-      setFinding(false);
-    }
-  }
-
-  function choosePlace(hit: PlaceHit) {
-    const name = placeLabel(hit);
-    const saved = readSaved();
-    localStorage.setItem(
-      STORE_KEY,
-      JSON.stringify({
-        ...saved,
-        vehicleId,
-        mods: modsById,
-        done,
-        usage: usageById,
-        logs,
-        place: { name, lat: hit.latitude, lon: hit.longitude },
-      } satisfies Saved),
-    );
-    setHits([]);
-    setQuery("");
-    fetchWeather(hit.latitude, hit.longitude, name)
-      .then((next) => {
-        setWeather(next);
-        setNote("Live conditions behind the vehicle.");
-      })
-      .catch(() => setNote("That place did not return weather. Ice stays up."));
-  }
-
-  function openProject(project: DeskProject) {
-    if (!project.vehicleId) return;
-    setVehicleId(project.vehicleId);
-    setEditingUsage(false);
-    if (project.face) {
-      if (INSIDE.includes(project.face)) {
-        setShell("in");
-        setInside(project.face);
-      } else {
-        setShell("out");
-        setOutside(project.face);
-      }
-    }
-    setTab(project.panel === "health" ? "maintenance" : project.panel === "lot" ? "accessories" : "home");
-    setMenuOpen(project.face !== undefined && project.face !== "side");
-  }
-
   function saveUsage(event: FormEvent) {
     event.preventDefault();
     const next = Number(usageDraft.replace(/,/g, "").trim());
     if (!Number.isFinite(next) || next < 0) return;
-    const value = vehicle.unit === "hours" ? Math.round(next * 10) / 10 : Math.round(next);
-    setUsageById((current) => ({ ...current, [vehicle.id]: value }));
+    setUsageById((current) => ({ ...current, [vehicle.id]: storeDistance(next, vehicle.unit, prefs.distanceUnit) }));
     setEditingUsage(false);
   }
 
@@ -395,13 +339,50 @@ export function GarageApp() {
     setVehicleId(id);
     setEditingUsage(false);
     setLogFocusId(null);
-    setShell("out");
-    setOutside("side");
+    setLogFocusDate(false);
+    setFace("side");
+  }
+
+  function openSpin(frame: number) {
+    setSpinStart(frame);
+    setView360Open(true);
+  }
+
+  function showFace(next: Face) {
+    if (!photoFaces.includes(next)) return;
+    setFace(next);
+  }
+
+  function stepFace(delta: number) {
+    if (photoFaces.length < 2) return;
+    const index = Math.max(0, photoFaces.indexOf(face));
+    const next = photoFaces[(index + delta + photoFaces.length) % photoFaces.length];
+    if (next) setFace(next);
+  }
+
+  function onSwipeStart(event: ReactPointerEvent<HTMLElement>) {
+    swipeRef.current = { x: event.clientX, y: event.clientY };
+  }
+
+  function onSwipeEnd(event: ReactPointerEvent<HTMLElement>) {
+    const start = swipeRef.current;
+    swipeRef.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    stepFace(dx < 0 ? 1 : -1);
+  }
+
+  function openDateLog(serviceId: string) {
+    setLogFocusId(serviceId);
+    setLogFocusDate(true);
+    setTab("maintenance");
   }
 
   return (
     <main className="relative mx-auto flex min-h-dvh max-w-6xl flex-col bg-ink text-bone">
-      <header className="flex items-start justify-between gap-3 px-4 pt-4 sm:px-8 sm:pt-6">
+      <header className="flex items-start justify-between gap-3 px-4 pt-3 sm:px-8 sm:pt-6">
         <div className="flex min-w-0 items-start gap-3">
           <button
             type="button"
@@ -412,7 +393,7 @@ export function GarageApp() {
             <Menu className="size-5" />
           </button>
           <div className="min-w-0">
-            <h1 className="font-display text-4xl leading-none tracking-wide text-white sm:text-5xl">{vehicle.name}</h1>
+            <h1 className="font-display text-3xl leading-none tracking-wide text-white sm:text-5xl">{vehicle.name}</h1>
             <p className={"mt-1 font-label text-sm tracking-[0.14em] uppercase " + accent}>{finishLine(vehicle, mods)}</p>
           </div>
         </div>
@@ -427,24 +408,68 @@ export function GarageApp() {
         </button>
       </header>
 
-      <div className="flex-1 overflow-y-auto px-4 pt-4 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:px-8">
+      <div className="flex-1 overflow-y-auto px-4 pt-3 pb-[calc(8.5rem+env(safe-area-inset-bottom))] sm:px-8">
         {tab === "home" ? (
-          <div className="grid gap-5 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
             <section>
-              <div className="relative h-56 overflow-hidden rounded-3xl border border-white/15 sm:h-80 lg:h-[28rem]">
+              <div
+                className="relative h-44 overflow-hidden rounded-3xl border border-white/15 sm:h-72 lg:h-[28rem]"
+                onPointerDown={onSwipeStart}
+                onPointerUp={onSwipeEnd}
+                onPointerCancel={() => {
+                  swipeRef.current = null;
+                }}
+              >
                 {face === "side" ? (
-                  <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
-                ) : (
                   <>
-                    <GarageStage vehicle={vehicle} mods={mods} weather={weather} showVehicle={false} />
-                    <div className="absolute inset-0">
-                      <InspectionPlate vehicle={vehicle} mods={mods} done={lastDone} usage={usage} face={face} lastDates={lastDates} asOf={asOf} />
-                    </div>
+                    <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
+                    <button
+                      type="button"
+                      aria-label={`Open 360 view of the ${vehicle.short}`}
+                      onPointerDown={onSwipeStart}
+                      onPointerUp={(event) => {
+                        const start = swipeRef.current;
+                        const dx = start ? event.clientX - start.x : 0;
+                        const dy = start ? event.clientY - start.y : 0;
+                        onSwipeEnd(event);
+                        if (Math.abs(dx) >= 40 && Math.abs(dx) >= Math.abs(dy)) return;
+                        openSpin(18);
+                      }}
+                      className="absolute inset-0 z-10"
+                    />
                   </>
+                ) : (
+                  <InspectionPhoto vehicle={vehicle} face={face} />
                 )}
               </div>
-              <div className="mt-3 flex items-center justify-between gap-3 text-sm text-white/85">
-                <p>{specLine(vehicle)}</p>
+              <div className="mt-2 flex flex-wrap gap-2" role="tablist" aria-label="Vehicle views">
+                {strip.map((item) => {
+                  const selected = item.kind === "photo" ? face === item.id : item.id === "side" && face === "side";
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => {
+                        if (item.kind === "spin" || item.kind === "spin-angle") openSpin(item.frame);
+                        else showFace(item.id);
+                      }}
+                      className={
+                        "inline-flex min-h-11 shrink-0 items-center rounded-full border px-3 text-sm " +
+                        (selected ? "border-brass bg-white/10 text-bone" : "border-white/30 text-mute")
+                      }
+                    >
+                      {item.label}
+                    </button>
+                  );
+                })}
+              </div>
+              {face !== "side" ? (
+                <InspectionStatus vehicle={vehicle} mods={mods} done={lastDone} usage={usage} face={face} lastDates={lastDates} asOf={asOf} />
+              ) : null}
+              <div className="mt-2 flex items-center justify-between gap-3 text-sm text-white/85">
+                <p className="min-w-0">{specLine(vehicle)}</p>
                 {editingUsage ? (
                   <form onSubmit={saveUsage} className="flex items-center gap-2">
                     <label className="sr-only" htmlFor="usage">
@@ -465,33 +490,39 @@ export function GarageApp() {
                   <button
                     type="button"
                     onClick={() => {
-                      setUsageDraft(String(usage));
+                      setUsageDraft(
+                        vehicle.unit === "hours"
+                          ? String(usage)
+                          : String(Math.round(displayDistance(usage, vehicle.unit, prefs.distanceUnit))),
+                      );
                       setEditingUsage(true);
                     }}
-                    className="min-h-11 text-right"
+                    className="min-h-11 shrink-0 text-right"
                   >
-                    {formatUsage(usage, vehicle.unit)}
+                    {formatDistance(usage, vehicle.unit, prefs.distanceUnit)}
                   </button>
                 )}
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {lookPills(vehicle, mods).map((pill) => (
-                  <span key={pill} className="rounded-full border border-white/70 px-3 py-1 font-label text-xs tracking-[0.08em] text-white">
-                    {pill}
-                  </span>
-                ))}
+              <div className="mt-2 flex items-center gap-2">
+                <div className="flex min-w-0 flex-1 flex-wrap gap-2">
+                  {lookPills(vehicle, mods).map((pill) => (
+                    <span key={pill} className="rounded-full border border-white/70 px-3 py-1 font-label text-xs tracking-[0.08em] text-white">
+                      {pill}
+                    </span>
+                  ))}
+                </div>
+                <ShareBuild vehicle={live} mods={mods} done={lastDone} compact />
               </div>
-              {lookLine(vehicle, mods) !== "Stock, nothing bolted on" ? (
-                <p className="mt-2 text-xs text-mute">{lookLine(vehicle, mods)}</p>
-              ) : null}
-              <ShareBuild vehicle={live} mods={mods} done={lastDone} />
             </section>
 
             <section className="space-y-4">
-              <div className="rounded-3xl border border-white/15 bg-black/35 px-4 py-5 text-center">
-                <p className={"font-label text-xs tracking-[0.2em] uppercase " + accent}>Vehicle health score</p>
-                <HealthGauge score={score} accent={street ? "#f0a0c8" : "#e0b15a"} />
-                <p className={"mt-2 font-label text-sm tracking-[0.16em] uppercase " + accent}>{condition.label}</p>
+              <div className="rounded-3xl border border-white/15 bg-black/35 px-4 py-4 text-center">
+                <p className="font-label text-xs tracking-[0.2em] text-[#3dcc6e] uppercase">Vehicle health score</p>
+                <HealthGauge score={score} />
+                <p className={"mt-1 inline-flex items-center gap-1 font-label text-sm tracking-[0.16em] uppercase " + (score >= 85 ? "text-[#3dcc6e]" : score >= 70 ? "text-brass" : "text-amber")}>
+                  <Check className="size-4" />
+                  {condition.label}
+                </p>
                 <p className="mt-1 text-sm text-mute">{condition.note}</p>
               </div>
 
@@ -505,27 +536,39 @@ export function GarageApp() {
                 <ul className="space-y-2">
                   {rankedServices.slice(0, 2).map(({ service, status, latest }) => (
                     <li key={service.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setLogFocusId(service.id);
-                          setTab("maintenance");
-                        }}
-                        className="flex min-h-14 w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-3 text-left"
-                      >
-                        <Wrench className={"size-4 " + (status.tone === "due" ? "text-amber" : accent)} />
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-sm text-white">{service.name}</span>
-                          <span className="block text-xs text-mute">
-                            {latest
-                              ? `Last logged ${formatLogDate(latest.date)} · ${dueCopy(status, vehicle.unit)}`
-                              : dueCopy(status, vehicle.unit)}
+                      <div className="rounded-2xl border border-white/10 bg-white/5 px-3 py-2">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setLogFocusId(service.id);
+                            setLogFocusDate(false);
+                            setTab("maintenance");
+                          }}
+                          className="flex min-h-12 w-full items-center gap-3 text-left"
+                        >
+                          <Wrench className={"size-4 " + (status.tone === "due" ? "text-amber" : accent)} />
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-sm text-white">{service.name}</span>
+                            <span className="block text-xs text-mute">
+                              {latest
+                                ? `Last logged ${formatLogDate(latest.date)} · ${dueCopy(status, vehicle.unit, prefs.distanceUnit)}`
+                                : dueCopy(status, vehicle.unit, prefs.distanceUnit)}
+                            </span>
                           </span>
-                        </span>
-                        <span className={"text-sm " + (status.tone === "ok" ? "text-mute" : accent)}>
-                          {status.tone === "due" ? "Due now" : status.tone === "soon" ? "Due soon" : "On schedule"}
-                        </span>
-                      </button>
+                          <span className={"text-sm " + (status.tone === "ok" ? "text-mute" : accent)}>
+                            {status.tone === "due" ? "Due now" : status.tone === "soon" ? "Due soon" : "On schedule"}
+                          </span>
+                        </button>
+                        {!status.lastDate ? (
+                          <button
+                            type="button"
+                            onClick={() => openDateLog(service.id)}
+                            className="mt-1 min-h-11 w-full rounded-full px-2 text-left text-sm text-brass"
+                          >
+                            No service date logged
+                          </button>
+                        ) : null}
+                      </div>
                     </li>
                   ))}
                 </ul>
@@ -576,6 +619,8 @@ export function GarageApp() {
             accent={accent}
             asOf={asOf}
             focusServiceId={logFocusId}
+            focusDate={logFocusDate}
+            distanceUnit={prefs.distanceUnit}
             onFocusHandled={clearLogFocus}
             onSave={(log) => {
               setLogs((current) => {
@@ -605,24 +650,14 @@ export function GarageApp() {
         {tab === "profile" ? (
           <ProfilePanel
             vehicle={vehicle}
-            usage={usage}
             usageById={usageById}
-            lastDoneAll={lastDoneAll}
-            lastDatesAll={lastDatesAll}
-            asOf={asOf}
-            weather={weather}
-            note={note}
-            query={query}
-            hits={hits}
-            finding={finding}
-            skyOpen={skyOpen}
+            prefs={prefs}
             accent={accent}
-            onChoose={chooseVehicle}
-            onOpenProject={openProject}
-            onToggleSky={() => setSkyOpen((open) => !open)}
-            onQuery={setQuery}
-            onSearch={onSearch}
-            onChoosePlace={choosePlace}
+            onPrefs={setPrefs}
+            onChoose={(id) => {
+              chooseVehicle(id);
+              setTab("home");
+            }}
           />
         ) : null}
       </div>
@@ -651,6 +686,12 @@ export function GarageApp() {
         })}
       </nav>
 
+      {view360Open ? (
+        <Suspense fallback={<div className="fixed inset-0 z-40 grid place-items-center bg-ink text-sm text-mute">Opening 360…</div>}>
+          <View360 key={`${vehicle.id}-${spinStart}-${spinTest ? "test" : "live"}`} vehicle={vehicle} mods={mods} testMode={spinTest} startFrame={spinStart} onClose={() => setView360Open(false)} />
+        </Suspense>
+      ) : null}
+
       {menuOpen ? (
         <div className="fixed inset-0 z-30 bg-black/55" onClick={() => setMenuOpen(false)}>
           <div
@@ -666,41 +707,19 @@ export function GarageApp() {
             <p className="mb-2 font-label text-xs tracking-[0.18em] text-brass uppercase">Vehicles</p>
             <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
               {fleet.map((item) => (
-                <Chip key={item.id} pressed={item.id === vehicle.id} onClick={() => chooseVehicle(item.id)}>
+                <Chip
+                  key={item.id}
+                  pressed={item.id === vehicle.id}
+                  onClick={() => {
+                    chooseVehicle(item.id);
+                    setMenuOpen(false);
+                    setTab("home");
+                  }}
+                >
                   {item.short}
                 </Chip>
               ))}
             </div>
-            <div className="mb-3 flex flex-wrap gap-2">
-              <Chip pressed={shell === "out"} onClick={() => setShell("out")}>
-                Outside
-              </Chip>
-              <Chip pressed={shell === "in"} onClick={() => setShell("in")}>
-                Inside
-              </Chip>
-              {shell === "out" ? (
-                <Chip pressed={false} onClick={() => setOutside(OUTSIDE[(OUTSIDE.indexOf(outside) + 1) % OUTSIDE.length] ?? "side")}>
-                  Rotate
-                </Chip>
-              ) : null}
-            </div>
-            <div className="mb-4 flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Vehicle angle">
-              {(shell === "out" ? OUTSIDE : INSIDE).map((id) => (
-                <Chip key={id} pressed={face === id} onClick={() => (shell === "out" ? setOutside(id) : setInside(id))}>
-                  {FACE_LABEL[id]}
-                </Chip>
-              ))}
-            </div>
-            <button
-              type="button"
-              onClick={() => {
-                setMenuOpen(false);
-                setTab("home");
-              }}
-              className="min-h-11 w-full rounded-full border border-white/30 text-sm text-white"
-            >
-              Show this view on Home
-            </button>
           </div>
         </div>
       ) : null}
@@ -708,28 +727,34 @@ export function GarageApp() {
   );
 }
 
-function HealthGauge({ score, accent }: { score: number; accent: string }) {
+function HealthGauge({ score }: { score: number }) {
   const radius = 54;
   const circ = 2 * Math.PI * radius;
-  const pct = Math.max(0, Math.min(100, score)) / 100;
   return (
-    <div className="relative mx-auto size-36 sm:size-44">
-      <svg viewBox="0 0 140 140" className="size-full -rotate-90">
-        <circle cx="70" cy="70" r={radius} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="10" />
+    <div className="relative mx-auto size-32 sm:size-40">
+      <svg viewBox="0 0 140 140" className="size-full -rotate-[220deg]">
+        <defs>
+          <linearGradient id="health-ring" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#3dcc6e" />
+            <stop offset="50%" stopColor="#b7d24a" />
+            <stop offset="100%" stopColor="#e07a2f" />
+          </linearGradient>
+        </defs>
+        <circle cx="70" cy="70" r={radius} fill="none" stroke="rgba(255,255,255,0.12)" strokeWidth="10" strokeDasharray={`${circ * 0.78} ${circ}`} strokeLinecap="round" />
         <circle
           cx="70"
           cy="70"
           r={radius}
           fill="none"
-          stroke={accent}
+          stroke="url(#health-ring)"
           strokeWidth="10"
           strokeLinecap="round"
-          strokeDasharray={`${circ * pct} ${circ}`}
+          strokeDasharray={`${circ * 0.78} ${circ}`}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">
         <div>
-          <p className="font-display text-6xl leading-none text-white">{score}</p>
+          <p className="font-display text-5xl leading-none text-white sm:text-6xl">{score}</p>
           <p className="text-sm text-mute">/100</p>
         </div>
       </div>
@@ -906,143 +931,6 @@ function AccessoriesPanel({
       <p className="text-xs text-mute">
         {vehicle.mpg} · {vehicle.fuel}. Changes show on the preview and on Home.
       </p>
-    </section>
-  );
-}
-
-function ProfilePanel({
-  vehicle,
-  usage,
-  usageById,
-  lastDoneAll,
-  lastDatesAll,
-  asOf,
-  weather,
-  note,
-  query,
-  hits,
-  finding,
-  skyOpen,
-  accent,
-  onChoose,
-  onOpenProject,
-  onToggleSky,
-  onQuery,
-  onSearch,
-  onChoosePlace,
-}: {
-  vehicle: Vehicle;
-  usage: number;
-  usageById: Record<string, number>;
-  lastDoneAll: Record<string, Record<string, number>>;
-  lastDatesAll: Record<string, Record<string, string>>;
-  asOf: Date;
-  weather: WeatherNow;
-  note: string;
-  query: string;
-  hits: PlaceHit[];
-  finding: boolean;
-  skyOpen: boolean;
-  accent: string;
-  onChoose: (id: string) => void;
-  onOpenProject: (project: DeskProject) => void;
-  onToggleSky: () => void;
-  onQuery: (value: string) => void;
-  onSearch: (event: FormEvent) => void;
-  onChoosePlace: (hit: PlaceHit) => void;
-}) {
-  return (
-    <section className="space-y-5" aria-label="Profile">
-      <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
-        <p className={"font-label text-sm tracking-[0.18em] uppercase " + accent}>Axlehouse lot</p>
-        <p className="mt-2 text-sm text-mute">Saved on this device. Open a project to stand on that vehicle.</p>
-        <p className="mt-3 text-sm text-white">
-          {vehicle.name} · {formatUsage(usage, vehicle.unit)}
-        </p>
-      </div>
-
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        {fleet.map((item) => (
-          <Chip key={item.id} pressed={item.id === vehicle.id} onClick={() => onChoose(item.id)}>
-            {item.short}
-          </Chip>
-        ))}
-      </div>
-
-      <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
-        <button type="button" onClick={onToggleSky} className="flex min-h-11 items-center gap-2 text-sm text-white">
-          {weatherIcon(weather)}
-          <span>{weather.live ? weather.label : "Sky"}</span>
-          {weather.tempF !== null ? <span className="text-ice">{weather.tempF}°</span> : null}
-        </button>
-        <p className="mt-1 flex items-center gap-1 text-xs text-mute">
-          <MapPin className="size-3" />
-          {weather.place}
-          {weather.windMph !== null ? ` · ${weather.windMph} mph` : ""}
-        </p>
-        <p className="mt-1 text-xs text-ice">{note}</p>
-        {skyOpen ? (
-          <form onSubmit={onSearch} className="mt-3 flex gap-2">
-            <label className="sr-only" htmlFor="place">
-              City for live weather
-            </label>
-            <input
-              id="place"
-              value={query}
-              onChange={(event) => onQuery(event.target.value)}
-              placeholder="City for the sky behind it"
-              className="min-h-11 flex-1 rounded-full border border-white/25 bg-black/40 px-3 text-sm text-bone outline-none"
-            />
-            <button type="submit" className="min-h-11 rounded-full bg-brass px-4 text-sm font-medium text-ink">
-              {finding ? "…" : "Set sky"}
-            </button>
-          </form>
-        ) : null}
-        {hits.length > 0 ? (
-          <ul className="mt-2 overflow-hidden rounded-xl border border-white/20">
-            {hits.map((hit) => (
-              <li key={hit.id}>
-                <button type="button" onClick={() => onChoosePlace(hit)} className="min-h-11 w-full px-3 text-left text-sm hover:bg-white/10">
-                  {placeLabel(hit)}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </div>
-
-      {DESK_GROUPS.map((group) => (
-        <div key={group}>
-          <p className="mb-2 font-label text-xs tracking-[0.18em] text-brass uppercase">{group}</p>
-          <ul className="space-y-2">
-            {DESK_PROJECTS.filter((project) => project.group === group).map((project) => {
-              const rig = project.vehicleId ? fleet.find((item) => item.id === project.vehicleId) : undefined;
-              const rigUsage = rig ? (usageById[rig.id] ?? rig.usage) : 0;
-              const due = rig
-                ? dueCountFor({ ...rig, usage: rigUsage }, lastDoneAll[rig.id] ?? {}, lastDatesAll[rig.id] ?? {}, asOf)
-                : 0;
-              return (
-                <li key={project.id}>
-                  {project.vehicleId ? (
-                    <button type="button" onClick={() => onOpenProject(project)} className="w-full rounded-2xl border border-white/15 bg-white/5 p-4 text-left">
-                      <span className="flex items-baseline justify-between gap-3">
-                        <span className="text-sm">{project.title}</span>
-                        <span className="shrink-0 text-xs text-brass">{due > 0 ? `${due} due` : "Clear"}</span>
-                      </span>
-                      <span className="mt-1 block text-xs text-mute">{project.note}</span>
-                    </button>
-                  ) : (
-                    <div className="rounded-2xl border border-white/15 bg-white/5 p-4">
-                      <p className="text-sm">{project.title}</p>
-                      <p className="mt-1 text-xs text-mute">{project.note}</p>
-                    </div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      ))}
     </section>
   );
 }

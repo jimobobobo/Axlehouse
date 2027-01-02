@@ -1,9 +1,9 @@
 import { boltLabels, itemStatus, type Mods, type Vehicle } from "@/lib/fleet";
 
-export type Face = "front" | "side" | "rear" | "top" | "bottom" | "cabin" | "engine" | "chassis";
+export type Face = "front" | "side" | "rear" | "top" | "bottom" | "cabin" | "engine" | "chassis" | "trunk";
 
 export const OUTSIDE: Face[] = ["front", "side", "rear", "top", "bottom"];
-export const INSIDE: Face[] = ["cabin", "engine", "chassis"];
+export const INSIDE: Face[] = ["cabin", "engine", "chassis", "trunk"];
 
 export const FACE_LABEL: Record<Face, string> = {
   front: "Front",
@@ -14,6 +14,7 @@ export const FACE_LABEL: Record<Face, string> = {
   cabin: "Cabin",
   engine: "Engine bay",
   chassis: "Chassis",
+  trunk: "Trunk",
 };
 
 export type Station = {
@@ -146,6 +147,9 @@ export function stations(
       vehicle.id === "tacoma" ? tacomaSuspension : mods.stance === "lifted" ? "Lifted suspension" : "Stock suspension",
       vehicle.id === "tacoma" || mods.stance === "lifted" ? "on" : "stock",
     );
+  }
+  if (face === "trunk") {
+    add("brace", "Rear strut brace", "Rear strut brace (red), installed", "on");
   }
   return list;
 }
