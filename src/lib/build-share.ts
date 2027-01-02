@@ -33,6 +33,7 @@ export type BuildSnapshot = {
   usage: number;
   mods: Mods;
   done: Record<string, number>;
+  installed?: string[];
 };
 
 export type CardCopy = {
@@ -71,6 +72,7 @@ export function snapshotFrom(
   mods: Mods,
   done: Record<string, number>,
   usage: number,
+  installed: string[] = [],
 ): BuildSnapshot {
   const serviceDone: Record<string, number> = {};
   for (const service of vehicle.services) {
@@ -83,6 +85,7 @@ export function snapshotFrom(
     usage,
     mods: { ...startingMods(vehicle.id), ...mods },
     done: serviceDone,
+    installed: installed.filter((label) => typeof label === "string" && label.trim()).slice(0, 12),
   };
 }
 
@@ -130,7 +133,7 @@ export function cardCopy(snapshot: BuildSnapshot): CardCopy | null {
   return {
     name: vehicle.id === "4runner" ? "2023 Toyota 4Runner TRD Off-Road Premium" : vehicle.name,
     paint: paintLine(vehicle, snapshot.mods),
-    tags: modTags(vehicle, snapshot.mods),
+    tags: snapshot.installed && snapshot.installed.length > 0 ? snapshot.installed.slice(0, 8) : modTags(vehicle, snapshot.mods),
     mileage: formatUsage(snapshot.usage, vehicle.unit),
     nextService: service.label,
     serviceDue: service.due,
@@ -152,9 +155,8 @@ export function applySharedBuild(snapshot: BuildSnapshot): void {
 }
 
 function paintLine(vehicle: Vehicle, mods: Mods): string {
-  if (mods.paint === "stock") return stockPaintLabel(vehicle);
-  const paint = PAINTS.find((item) => item.id === mods.paint);
-  return `${paint?.label ?? "Custom"} paint`;
+  void mods;
+  return stockPaintLabel(vehicle);
 }
 
 function modTags(vehicle: Vehicle, mods: Mods): string[] {
@@ -241,6 +243,7 @@ function pack(snapshot: BuildSnapshot) {
     u: snapshot.usage,
     m: snapshot.mods,
     d: snapshot.done,
+    p: snapshot.installed ?? [],
   };
 }
 
@@ -255,7 +258,10 @@ function unpack(raw: unknown): BuildSnapshot | null {
   if (!mods) return null;
   const done = readDone(data.d, vehicle);
   if (!done) return null;
-  return { v: SHARE_VERSION, vehicleId: vehicle.id, usage: data.u, mods, done };
+  const installed = Array.isArray(data.p)
+    ? data.p.filter((item): item is string => typeof item === "string" && item.trim().length > 0).slice(0, 12)
+    : undefined;
+  return { v: SHARE_VERSION, vehicleId: vehicle.id, usage: data.u, mods, done, installed };
 }
 
 function readMods(raw: unknown, vehicleId: string): Mods | null {

@@ -615,7 +615,9 @@ export function fitFor(id: string): Fit {
 }
 
 export function vehiclePhoto(vehicle: Vehicle, mods: Mods): string {
-  if (mods.armor && vehicle.imageArmor) return vehicle.imageArmor;
+  // Only the 4Runner tube rock sliders use the approved slider photo.
+  // Other slider styles, running boards, and trail or kick-out setups keep the base photo.
+  if (vehicle.id === "4runner" && mods.armor && vehicle.imageArmor) return vehicle.imageArmor;
   return vehicle.image;
 }
 

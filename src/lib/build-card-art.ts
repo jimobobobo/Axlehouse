@@ -18,7 +18,7 @@ export async function prepareVehicleArt(vehicle: Vehicle, mods: Mods): Promise<H
       : (CUTOUTS[vehicle.id] ?? vehicle.image);
   const img = await loadImage(src);
   const keyed = CUTOUTS[vehicle.id] || vehicle.imageArmor ? copyImage(img) : cutoutFrom(img);
-  return cropToBounds(bakeLook(keyed, boundsOf(keyed), mods, vehicle.id));
+  return cropToBounds(bakeLook(keyed));
 }
 
 function cropToBounds(source: HTMLCanvasElement): HTMLCanvasElement {
