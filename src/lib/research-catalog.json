@@ -1626,7 +1626,7 @@
       "bedLength": null,
       "kdss": null
     },
-    "installedOnJimmy": true,
+    "installedOnJimmy": false,
     "productUrl": "https://excellenttire.com/product/falken-wildpeak-a-t4w-265-70r17/",
     "imageUrl": "https://excellenttire.com/wp-content/uploads/2026/10/prod_tire_falken_wildpeak-at-4w_1368522_sidewall.jpg",
     "sourceUrls": [
@@ -1646,7 +1646,7 @@
     ],
     "installedOnJimmyByVehicle": {
       "2016 Toyota Tacoma": false,
-      "2023 Toyota 4Runner TRD Off-Road Premium": true
+      "2023 Toyota 4Runner TRD Off-Road Premium": false
     },
     "priceUnit": "per tire",
     "boltPattern": null,

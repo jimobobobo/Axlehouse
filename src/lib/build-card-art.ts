@@ -13,7 +13,7 @@ const CARD_H = 1350;
 
 export async function prepareVehicleArt(vehicle: Vehicle, mods: Mods): Promise<HTMLCanvasElement> {
   const src =
-    vehicle.id === "4runner" && mods.armor && vehicle.imageArmor
+    vehicle.id === "4runner" && mods.armor && mods.sliderStyle === "tube" && vehicle.imageArmor
       ? vehiclePhoto(vehicle, mods)
       : (CUTOUTS[vehicle.id] ?? vehicle.image);
   const img = await loadImage(src);
