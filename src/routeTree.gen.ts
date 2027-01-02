@@ -10,11 +10,38 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AffiliateDisclosureRouteImport } from './routes/affiliate-disclosure'
+import { Route as FeatureYourShopRouteImport } from './routes/feature-your-shop'
+import { Route as ProRouteImport } from './routes/pro'
+import { Route as AdminClicksRouteImport } from './routes/admin.clicks'
 import { Route as BTokenRouteImport } from './routes/b.$token'
+import { Route as ApiCommerceClickRouteImport } from './routes/api.commerce.click'
+import { Route as ApiPartnersLeadRouteImport } from './routes/api.partners.lead'
+import { Route as ApiStripeWebhookRouteImport } from './routes/api.stripe.webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AffiliateDisclosureRoute = AffiliateDisclosureRouteImport.update({
+  id: '/affiliate-disclosure',
+  path: '/affiliate-disclosure',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FeatureYourShopRoute = FeatureYourShopRouteImport.update({
+  id: '/feature-your-shop',
+  path: '/feature-your-shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProRoute = ProRouteImport.update({
+  id: '/pro',
+  path: '/pro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminClicksRoute = AdminClicksRouteImport.update({
+  id: '/admin/clicks',
+  path: '/admin/clicks',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BTokenRoute = BTokenRouteImport.update({
@@ -22,31 +49,102 @@ const BTokenRoute = BTokenRouteImport.update({
   path: '/b/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiCommerceClickRoute = ApiCommerceClickRouteImport.update({
+  id: '/api/commerce/click',
+  path: '/api/commerce/click',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPartnersLeadRoute = ApiPartnersLeadRouteImport.update({
+  id: '/api/partners/lead',
+  path: '/api/partners/lead',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiStripeWebhookRoute = ApiStripeWebhookRouteImport.update({
+  id: '/api/stripe/webhook',
+  path: '/api/stripe/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/feature-your-shop': typeof FeatureYourShopRoute
+  '/pro': typeof ProRoute
+  '/admin/clicks': typeof AdminClicksRoute
   '/b/$token': typeof BTokenRoute
+  '/api/commerce/click': typeof ApiCommerceClickRoute
+  '/api/partners/lead': typeof ApiPartnersLeadRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/feature-your-shop': typeof FeatureYourShopRoute
+  '/pro': typeof ProRoute
+  '/admin/clicks': typeof AdminClicksRoute
   '/b/$token': typeof BTokenRoute
+  '/api/commerce/click': typeof ApiCommerceClickRoute
+  '/api/partners/lead': typeof ApiPartnersLeadRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/affiliate-disclosure': typeof AffiliateDisclosureRoute
+  '/feature-your-shop': typeof FeatureYourShopRoute
+  '/pro': typeof ProRoute
+  '/admin/clicks': typeof AdminClicksRoute
   '/b/$token': typeof BTokenRoute
+  '/api/commerce/click': typeof ApiCommerceClickRoute
+  '/api/partners/lead': typeof ApiPartnersLeadRoute
+  '/api/stripe/webhook': typeof ApiStripeWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/b/$token'
+  fullPaths:
+    | '/'
+    | '/affiliate-disclosure'
+    | '/feature-your-shop'
+    | '/pro'
+    | '/admin/clicks'
+    | '/b/$token'
+    | '/api/commerce/click'
+    | '/api/partners/lead'
+    | '/api/stripe/webhook'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/b/$token'
-  id: '__root__' | '/' | '/b/$token'
+  to:
+    | '/'
+    | '/affiliate-disclosure'
+    | '/feature-your-shop'
+    | '/pro'
+    | '/admin/clicks'
+    | '/b/$token'
+    | '/api/commerce/click'
+    | '/api/partners/lead'
+    | '/api/stripe/webhook'
+  id:
+    | '__root__'
+    | '/'
+    | '/affiliate-disclosure'
+    | '/feature-your-shop'
+    | '/pro'
+    | '/admin/clicks'
+    | '/b/$token'
+    | '/api/commerce/click'
+    | '/api/partners/lead'
+    | '/api/stripe/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AffiliateDisclosureRoute: typeof AffiliateDisclosureRoute
+  FeatureYourShopRoute: typeof FeatureYourShopRoute
+  ProRoute: typeof ProRoute
+  AdminClicksRoute: typeof AdminClicksRoute
   BTokenRoute: typeof BTokenRoute
+  ApiCommerceClickRoute: typeof ApiCommerceClickRoute
+  ApiPartnersLeadRoute: typeof ApiPartnersLeadRoute
+  ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +156,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/affiliate-disclosure': {
+      id: '/affiliate-disclosure'
+      path: '/affiliate-disclosure'
+      fullPath: '/affiliate-disclosure'
+      preLoaderRoute: typeof AffiliateDisclosureRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/feature-your-shop': {
+      id: '/feature-your-shop'
+      path: '/feature-your-shop'
+      fullPath: '/feature-your-shop'
+      preLoaderRoute: typeof FeatureYourShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pro': {
+      id: '/pro'
+      path: '/pro'
+      fullPath: '/pro'
+      preLoaderRoute: typeof ProRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/clicks': {
+      id: '/admin/clicks'
+      path: '/admin/clicks'
+      fullPath: '/admin/clicks'
+      preLoaderRoute: typeof AdminClicksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/b/$token': {
       id: '/b/$token'
       path: '/b/$token'
@@ -65,12 +191,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/commerce/click': {
+      id: '/api/commerce/click'
+      path: '/api/commerce/click'
+      fullPath: '/api/commerce/click'
+      preLoaderRoute: typeof ApiCommerceClickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/partners/lead': {
+      id: '/api/partners/lead'
+      path: '/api/partners/lead'
+      fullPath: '/api/partners/lead'
+      preLoaderRoute: typeof ApiPartnersLeadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/stripe/webhook': {
+      id: '/api/stripe/webhook'
+      path: '/api/stripe/webhook'
+      fullPath: '/api/stripe/webhook'
+      preLoaderRoute: typeof ApiStripeWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AffiliateDisclosureRoute: AffiliateDisclosureRoute,
+  FeatureYourShopRoute: FeatureYourShopRoute,
+  ProRoute: ProRoute,
+  AdminClicksRoute: AdminClicksRoute,
   BTokenRoute: BTokenRoute,
+  ApiCommerceClickRoute: ApiCommerceClickRoute,
+  ApiPartnersLeadRoute: ApiPartnersLeadRoute,
+  ApiStripeWebhookRoute: ApiStripeWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

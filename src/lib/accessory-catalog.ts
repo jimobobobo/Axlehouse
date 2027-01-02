@@ -1,4 +1,17 @@
 import researchCatalog from "@/lib/research-catalog.json";
+import { alternatesFor } from "@/lib/affiliate/alternate-offers";
+
+export type SellerOffer = {
+  id: string;
+  seller: string;
+  url: string;
+  kind: "product" | "search";
+  priceUsd?: number | null;
+  checkedOn?: string;
+  showAsPlainLink?: boolean;
+  programId?: string;
+  sourceUrl?: string;
+};
 
 export type TruckId = "tacoma" | "4runner";
 
@@ -32,6 +45,7 @@ export type CatalogProduct = {
   name: string;
   vehicles: TruckId[];
   shopUrl: string;
+  offers: SellerOffer[];
   imageUrl: string | null;
   sourceUrls: string[];
   checkedOn: string;
@@ -131,6 +145,15 @@ type ResearchProduct = {
   offset: string | null;
 };
 
+function sellerFromUrl(url: string): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    return host;
+  } catch {
+    return "seller";
+  }
+}
+
 function truckIds(vehicles: string[]): TruckId[] {
   const ids: TruckId[] = [];
   if (vehicles.includes(TACOMA_LABEL)) ids.push("tacoma");
@@ -199,6 +222,15 @@ function mapProduct(raw: ResearchProduct): CatalogProduct {
     name: raw.productName,
     vehicles,
     shopUrl: raw.productUrl,
+    offers: [
+      {
+        id: "primary",
+        seller: sellerFromUrl(raw.productUrl),
+        url: raw.productUrl,
+        kind: "product",
+      },
+      ...alternatesFor(raw.id, raw.brand, raw.productName),
+    ],
     imageUrl: raw.imageUrl,
     sourceUrls: raw.sourceUrls,
     checkedOn: CATALOG_CHECKED_ON,

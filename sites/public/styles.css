@@ -1,0 +1,31 @@
+:root {
+  --ink: #0b0908;
+  --bone: #f6f3ee;
+  --mute: #c9c0b2;
+  --brass: #e0b15a;
+  --panel: #161210;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ink); color: var(--bone); font-family: Outfit, ui-sans-serif, system-ui, sans-serif; }
+a { color: var(--brass); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(960px, calc(100% - 2rem)); margin: 0 auto; }
+header, footer { border-bottom: 1px solid rgba(255,255,255,.15); }
+footer { border-top: 1px solid rgba(255,255,255,.15); border-bottom: 0; margin-top: 3rem; padding: 1.5rem 0 2rem; }
+nav { display: flex; flex-wrap: wrap; gap: .75rem 1rem; padding: 1rem 0; }
+.hero { padding: 2rem 0 1rem; }
+.kicker { letter-spacing: .18em; text-transform: uppercase; color: var(--brass); font-size: .8rem; }
+h1, h2 { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .04em; margin: .3rem 0 .8rem; }
+h1 { font-size: 3.4rem; line-height: .9; }
+.muted { color: var(--mute); }
+.grid { display: grid; gap: 1rem; }
+@media (min-width: 720px) { .grid.two { grid-template-columns: 1fr 1fr; } .grid.three { grid-template-columns: 1fr 1fr 1fr; } }
+.card { border: 1px solid rgba(255,255,255,.15); background: rgba(0,0,0,.35); border-radius: 1.25rem; padding: 1rem; }
+.shot { border-radius: 1.25rem; overflow: hidden; border: 1px solid rgba(255,255,255,.15); background: #000; }
+.btn { display: inline-flex; min-height: 44px; align-items: center; border-radius: 999px; padding: 0 1rem; background: var(--brass); color: #0b0908; text-decoration: none; font-weight: 600; }
+.btn.ghost { background: transparent; color: var(--bone); border: 1px solid rgba(255,255,255,.3); }
+.price { color: var(--bone); }
+label { display: block; font-size: .8rem; color: var(--mute); margin-top: .75rem; }
+input, textarea { width: 100%; min-height: 44px; margin-top: .3rem; border-radius: .75rem; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.4); color: var(--bone); padding: .6rem .75rem; }
+.hp { position: absolute; left: -9999px; }
+.note { font-size: 13px; line-height: 1.45; }

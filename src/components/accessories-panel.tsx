@@ -12,7 +12,9 @@ import {
   Truck,
   Warehouse,
 } from "lucide-react";
+import { AffiliateDisclosure } from "@/components/affiliate-disclosure";
 import { GarageStage } from "@/components/garage-stage";
+import { SellerLink } from "@/components/seller-link";
 import {
   CATEGORIES,
   TIRE_SIZE_CHOICES,
@@ -41,6 +43,10 @@ import { documentsForVehicle, kindLabel, type StoredDocument } from "@/lib/docum
 import type { Mods, Vehicle } from "@/lib/fleet";
 import { todayIso } from "@/lib/logs";
 import type { WeatherNow } from "@/lib/weather";
+import { amazonAffiliateActive, displayedOfferIsAffiliate, visibleOffers } from "@/lib/affiliate/links";
+import { useAffiliateConfig } from "@/lib/commerce/use-affiliate-config";
+import { sponsoredForScreen } from "@/lib/partners";
+import type { AffiliateConfig } from "@/lib/affiliate/config";
 
 type SortId = "popular" | "price" | "rating";
 type View =
@@ -100,6 +106,8 @@ export function AccessoriesPanel({
   const truck = vehicle.id === "tacoma" || vehicle.id === "4runner";
   const ctx = { vehicleId: vehicle.id, year: vehicle.year, settings };
   const vehicleDocs = documentsForVehicle(documents, vehicle.id) as StoredDocument[];
+  const affiliateConfig = useAffiliateConfig();
+  const sponsored = truck ? sponsoredForScreen(vehicle.id) : null;
 
   useEffect(() => {
     if (!openProductId) return;
@@ -175,10 +183,14 @@ export function AccessoriesPanel({
             <p className="mb-2 font-label text-xs tracking-[0.16em] text-brass uppercase">
               Most popular for your {vehicle.year} {vehicle.short}
             </p>
+            <AffiliateDisclosure
+              show={popular.some((product) => displayedOfferIsAffiliate(product, affiliateConfig))}
+              amazon={amazonAffiliateActive(affiliateConfig) && popular.some((product) => visibleOffers(product, affiliateConfig).some((offer) => offer.programId === "amazon" || offer.seller === "Amazon"))}
+            />
             {popular.length === 0 ? (
               <p className="text-sm text-mute">Popular picks for this truck are already on the build, or they need a setting first.</p>
             ) : (
-              <div className="grid gap-2 sm:grid-cols-2">
+              <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {popular.map((product) => (
                   <ProductCard
                     key={product.id}
@@ -193,6 +205,17 @@ export function AccessoriesPanel({
                 ))}
               </div>
             )}
+            {sponsored ? (
+              <a
+                href={sponsored.destinationUrl}
+                target="_blank"
+                rel="sponsored nofollow noopener"
+                className="mt-3 block rounded-2xl border border-brass/40 bg-white/5 p-3"
+              >
+                <span className="text-[11px] tracking-[0.16em] text-brass uppercase">Sponsored</span>
+                <span className="mt-1 block text-sm text-white">{sponsored.name}</span>
+              </a>
+            ) : null}
           </div>
 
           <InstalledList
@@ -216,6 +239,7 @@ export function AccessoriesPanel({
           installedByVehicle={installedByVehicle}
           onOpen={(productId) => setView({ kind: "product", productId })}
           onOpenSettings={() => setSettingsOpen(true)}
+          affiliateConfig={affiliateConfig}
         />
       ) : null}
 
@@ -228,6 +252,7 @@ export function AccessoriesPanel({
           documents={vehicleDocs}
           onInstall={onInstall}
           onRemove={onRemove}
+          affiliateConfig={affiliateConfig}
         />
       ) : null}
 
@@ -338,6 +363,7 @@ function CategoryPage({
   installedByVehicle,
   onOpen,
   onOpenSettings,
+  affiliateConfig,
 }: {
   vehicle: Vehicle;
   category: CategoryId;
@@ -347,6 +373,7 @@ function CategoryPage({
   installedByVehicle: Record<string, InstalledPart[]>;
   onOpen: (id: string) => void;
   onOpenSettings: () => void;
+  affiliateConfig: AffiliateConfig;
 }) {
   const prompt = settingPrompt(vehicle.id, category, ctx.settings);
   const products = productsFor(ctx, category).slice().sort((a, b) => {
@@ -387,6 +414,10 @@ function CategoryPage({
             : "Sizes are notes. Both trucks use a 6x5.5 bolt pattern."}
         </p>
       ) : null}
+      <AffiliateDisclosure
+        show={products.some((product) => displayedOfferIsAffiliate(product, affiliateConfig))}
+        amazon={amazonAffiliateActive(affiliateConfig) && products.some((product) => visibleOffers(product, affiliateConfig).some((offer) => offer.seller === "Amazon"))}
+      />
       {products.length === 0 ? (
         <p className="text-sm text-mute">No catalog parts in this category for the current settings.</p>
       ) : (
@@ -480,6 +511,7 @@ function ProductPage({
   documents,
   onInstall,
   onRemove,
+  affiliateConfig,
 }: {
   product: CatalogProduct | undefined;
   ctx: { vehicleId: string; year: number; settings: { bedLength: "5" | "6" | null; kdss: "yes" | "no" | null; tireSize: string | null } };
@@ -488,6 +520,7 @@ function ProductPage({
   documents: StoredDocument[];
   onInstall: (part: InstalledPart) => void;
   onRemove: (id: string) => void;
+  affiliateConfig: AffiliateConfig;
 }) {
   const [form, setForm] = useState(false);
   if (!product || !productVisible(product, ctx)) {
@@ -546,14 +579,20 @@ function ProductPage({
         </ul>
       </div>
       {product.shopUrl ? (
-        <a
-          href={product.shopUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex min-h-11 items-center rounded-full border border-white/30 px-4 text-sm text-white"
-        >
-          Shop
-        </a>
+        <div className="space-y-2">
+          <AffiliateDisclosure
+            show={displayedOfferIsAffiliate(product, affiliateConfig)}
+            amazon={
+              amazonAffiliateActive(affiliateConfig) &&
+              visibleOffers(product, affiliateConfig).some((offer) => offer.seller === "Amazon")
+            }
+          />
+          <div className="flex flex-wrap gap-2">
+            {visibleOffers(product, affiliateConfig).map((offer) => (
+              <SellerLink key={offer.id} product={product} offer={offer} placement="product" config={affiliateConfig} />
+            ))}
+          </div>
+        </div>
       ) : (
         <p className="text-sm text-mute">No seller page is on file for this installed part.</p>
       )}

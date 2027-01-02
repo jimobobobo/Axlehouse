@@ -254,7 +254,18 @@ export function MaintenancePanel({
                 Log
               </button>
               {vehicle.rockauto ? (
-                <a className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 text-sm text-white" href={vehicle.rockauto} target="_blank" rel="noreferrer">
+                <a
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/25 px-4 text-sm text-white"
+                  href={vehicle.rockauto}
+                  target="_blank"
+                  rel="noopener"
+                  referrerPolicy="strict-origin"
+                  onClick={() => {
+                    void import("@/lib/commerce/track-click").then(({ trackSellerClick }) => {
+                      trackSellerClick(vehicle.id, "rockauto", "maintenance");
+                    });
+                  }}
+                >
                   Parts
                 </a>
               ) : null}

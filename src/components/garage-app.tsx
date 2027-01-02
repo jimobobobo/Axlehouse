@@ -793,6 +793,11 @@ function ProfilePanel({
         <p className="mt-3 text-sm text-white">
           {vehicle.name} · {formatUsage(usage, vehicle.unit)}
         </p>
+        <div className="mt-3 flex flex-wrap gap-3 text-sm text-brass">
+          <a href="/pro">Axlehouse Pro</a>
+          <a href="/feature-your-shop">Feature your shop</a>
+          <a href="/affiliate-disclosure">Affiliate disclosure</a>
+        </div>
       </div>
 
       <div className="flex gap-2 overflow-x-auto pb-1">
