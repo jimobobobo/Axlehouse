@@ -973,7 +973,7 @@ export function healthScore(
     if (status.tone === "due") penalty += 12;
     else if (status.tone === "soon") penalty += 5;
   }
-  return Math.max(48, 96 - penalty);
+  return Math.max(0, Math.min(100, 96 - penalty));
 }
 
 export function dueCountFor(

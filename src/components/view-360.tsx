@@ -10,10 +10,11 @@ type View360Props = {
   vehicle: Vehicle;
   mods: Mods;
   testMode: boolean;
+  startFrame?: number;
   onClose: () => void;
 };
 
-export function View360({ vehicle, mods, testMode, onClose }: View360Props) {
+export function View360({ vehicle, mods, testMode, startFrame, onClose }: View360Props) {
   const [tab, setTab] = useState<"out" | "in">("out");
   const spin = spinSetFor(vehicle.id, testMode);
   const pano = panoFor(vehicle.id, testMode);
@@ -77,7 +78,7 @@ export function View360({ vehicle, mods, testMode, onClose }: View360Props) {
           spin ? (
             <SpinViewer
               frames={spin.frames}
-              startFrame={spin.startFrame}
+              startFrame={startFrame ?? spin.startFrame}
               width={spin.width}
               height={spin.height}
               fallbackSrc={exteriorFallback}

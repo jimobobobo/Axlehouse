@@ -4,13 +4,13 @@ import { LinkedDocuments, VehicleDocuments } from "@/components/vehicle-document
 import { logDocuments, serviceDocuments } from "@/lib/documents";
 import { useVehicleDocuments } from "@/lib/use-vehicle-documents";
 import {
-  formatUsage,
   itemStatus,
   nextDueReading,
   type ItemStatus,
   type Service,
   type Vehicle,
 } from "@/lib/fleet";
+import { displayDistance, distanceUnitLabel, formatDistance, type DistanceUnit } from "@/lib/profile";
 import {
   buildLog,
   draftFromLog,
@@ -27,23 +27,23 @@ import {
   type MaintenanceLog,
 } from "@/lib/logs";
 
-function unitShort(unit: Vehicle["unit"]): string {
-  return unit === "hours" ? "hr" : "mi";
+function unitShort(unit: Vehicle["unit"], distanceUnit: DistanceUnit): string {
+  if (unit === "hours") return "hr";
+  return distanceUnit === "km" ? "km" : "mi";
 }
 
-function formatLeft(value: number, unit: Vehicle["unit"]): string {
-  const amount = unit === "hours" ? Math.abs(value).toLocaleString(undefined, { maximumFractionDigits: 1 }) : Math.abs(Math.round(value)).toLocaleString();
-  return `${amount} ${unitShort(unit)}`;
+function formatLeft(value: number, unit: Vehicle["unit"], distanceUnit: DistanceUnit): string {
+  const shown = unit === "hours" ? Math.abs(value) : Math.abs(displayDistance(value, unit, distanceUnit));
+  const amount = unit === "hours" ? shown.toLocaleString(undefined, { maximumFractionDigits: 1 }) : Math.round(shown).toLocaleString();
+  return `${amount} ${unitShort(unit, distanceUnit)}`;
 }
 
-function dueLine(status: ItemStatus, unit: Vehicle["unit"]): string {
+function dueLine(status: ItemStatus, unit: Vehicle["unit"], distanceUnit: DistanceUnit): string {
   if (status.complete) return "On schedule · this checkpoint is complete";
-  const miles = `${formatLeft(status.milesLeft, unit)} ${status.milesLeft >= 0 ? "left" : "over"}`;
+  const miles = `${formatLeft(status.milesLeft, unit, distanceUnit)} ${status.milesLeft >= 0 ? "left" : "over"}`;
   const months =
     status.monthsLeft === null
-      ? status.lastDate
-        ? null
-        : "date unknown"
+      ? null
       : `${Math.abs(status.monthsLeft)} month${Math.abs(status.monthsLeft) === 1 ? "" : "s"} ${status.monthsLeft >= 0 ? "left" : "over"}`;
   const label = status.tone === "due" ? "Due now" : status.tone === "soon" ? "Due soon" : "On schedule";
   return months ? `${label} · ${miles} · ${months}` : `${label} · ${miles}`;
@@ -70,6 +70,8 @@ export function MaintenancePanel({
   accent,
   asOf,
   focusServiceId,
+  focusDate = false,
+  distanceUnit,
   onFocusHandled,
   onSave,
   onDelete,
@@ -84,6 +86,8 @@ export function MaintenancePanel({
   accent: string;
   asOf: Date;
   focusServiceId: string | null;
+  focusDate?: boolean;
+  distanceUnit: DistanceUnit;
   onFocusHandled: () => void;
   onSave: (log: MaintenanceLog) => void;
   onDelete: (id: string) => void;
@@ -95,7 +99,9 @@ export function MaintenancePanel({
   const [error, setError] = useState("");
   const [pendingDelete, setPendingDelete] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState(vehicle.services[0]?.id ?? "");
-  const unitLabel = vehicle.unit === "hours" ? "Hours" : "Mileage";
+  const [dateFocus, setDateFocus] = useState(false);
+  const unitLabel = distanceUnitLabel(vehicle.unit, distanceUnit);
+  const showUsage = (value: number) => formatDistance(value, vehicle.unit, distanceUnit);
   const selected = vehicle.services.find((item) => item.id === selectedId) ?? vehicle.services[0];
   const { documents, loadError, save: saveDocument, remove: removeDocument, unlinkLog } = useVehicleDocuments();
   const [openDocumentId, setOpenDocumentId] = useState<string | null>(null);
@@ -118,10 +124,41 @@ export function MaintenancePanel({
     const service = vehicle.services.find((item) => item.id === focusServiceId);
     if (service) setSelectedId(service.id);
     setEditingId(null);
-    setFormOpen(false);
     setError("");
+    if (service && focusDate) {
+      setDraft({
+        ...emptyDraft(usage),
+        serviceId: service.id,
+        service: service.name,
+      });
+      setFormOpen(true);
+      setDateFocus(true);
+    } else {
+      setFormOpen(false);
+      setDateFocus(false);
+    }
     onFocusHandled();
-  }, [focusServiceId, vehicle.services, onFocusHandled]);
+  }, [focusServiceId, focusDate, vehicle.services, onFocusHandled, usage]);
+
+  useEffect(() => {
+    if (!formOpen || !dateFocus) return;
+    const field = document.getElementById("log-date");
+    field?.focus();
+    setDateFocus(false);
+  }, [formOpen, dateFocus]);
+
+  function openDateLog(service: Service) {
+    setSelectedId(service.id);
+    setEditingId(null);
+    setDraft({
+      ...emptyDraft(usage),
+      serviceId: service.id,
+      service: service.name,
+    });
+    setFormOpen(true);
+    setError("");
+    setDateFocus(true);
+  }
 
   function openNew() {
     const first = selected ?? vehicle.services[0];
@@ -195,7 +232,7 @@ export function MaintenancePanel({
         </div>
         <div className="text-right">
           <p className="max-w-40 text-sm text-mute">{dueCount === 0 ? "Nothing overdue." : `${dueCount} item${dueCount === 1 ? "" : "s"} due.`}</p>
-          <p className="mt-1 text-xs text-mute">{formatUsage(usage, vehicle.unit)}</p>
+          <p className="mt-1 text-xs text-mute">{showUsage(usage)}</p>
         </div>
       </div>
 
@@ -230,7 +267,16 @@ export function MaintenancePanel({
               <Wrench className={"mt-1 size-4 shrink-0 " + (selectedStatus.tone === "due" ? "text-amber" : accent)} />
               <div className="min-w-0 flex-1">
                 <p className="text-base text-white">{selected.name}</p>
-                <p className="mt-1 text-sm text-mute">{dueLine(selectedStatus, vehicle.unit)}</p>
+                <p className="mt-1 text-sm text-mute">{dueLine(selectedStatus, vehicle.unit, distanceUnit)}</p>
+                {!selectedStatus.lastDate ? (
+                  <button
+                    type="button"
+                    onClick={() => openDateLog(selected)}
+                    className="mt-2 min-h-11 rounded-full border border-brass/50 px-3 text-left text-sm text-brass"
+                  >
+                    No service date logged
+                  </button>
+                ) : null}
               </div>
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -267,17 +313,23 @@ export function MaintenancePanel({
               <div>
                 <dt className="text-xs text-mute">Last service</dt>
                 <dd className="mt-1 text-white">
-                  {formatUsage(selectedStatus.last, vehicle.unit)}
+                  {showUsage(selectedStatus.last)}
                   {" · "}
-                  {selectedStatus.lastDate ? formatLogDate(selectedStatus.lastDate) : "Date unknown"}
+                  {selectedStatus.lastDate ? (
+                    formatLogDate(selectedStatus.lastDate)
+                  ) : (
+                    <button type="button" onClick={() => openDateLog(selected)} className="min-h-11 text-brass">
+                      No service date logged
+                    </button>
+                  )}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs text-mute">{vehicle.unit === "hours" ? "Hours left" : "Miles left"}</dt>
+                <dt className="text-xs text-mute">{vehicle.unit === "hours" ? "Hours left" : distanceUnit === "km" ? "Km left" : "Miles left"}</dt>
                 <dd className="mt-1 text-white">
                   {selectedStatus.complete
                     ? "Complete"
-                    : `${formatLeft(selectedStatus.milesLeft, vehicle.unit)} ${selectedStatus.milesLeft >= 0 ? "left" : "over"}`}
+                    : `${formatLeft(selectedStatus.milesLeft, vehicle.unit, distanceUnit)} ${selectedStatus.milesLeft >= 0 ? "left" : "over"}`}
                 </dd>
               </div>
               <div>
@@ -288,7 +340,11 @@ export function MaintenancePanel({
                       ? selectedStatus.monthsLeft === null
                         ? "—"
                         : `${Math.abs(selectedStatus.monthsLeft)} ${selectedStatus.monthsLeft >= 0 ? "left" : "over"}`
-                      : "Date unknown"
+                      : (
+                        <button type="button" onClick={() => openDateLog(selected)} className="min-h-11 text-brass">
+                          No service date logged
+                        </button>
+                      )
                     : "No month limit"}
                 </dd>
               </div>
@@ -297,14 +353,14 @@ export function MaintenancePanel({
             {selectedStatus.complete ? (
               <p className="mt-2 text-xs text-mute">This first checkpoint is complete.</p>
             ) : (
-              <p className="mt-2 text-xs text-mute">Next due at {formatUsage(nextDueReading(selected, selectedStatus.last), vehicle.unit)}</p>
+              <p className="mt-2 text-xs text-mute">Next due at {showUsage(nextDueReading(selected, selectedStatus.last))}</p>
             )}
             {selectedLog ? (
               <p className="mt-1 text-xs text-mute">
-                Last logged {formatLogDate(selectedLog.date)} at {formatUsage(selectedLog.mileage, vehicle.unit)}
+                Last logged {formatLogDate(selectedLog.date)} at {showUsage(selectedLog.mileage)}
               </p>
             ) : (
-              <p className="mt-1 text-xs text-mute">No dated log yet. Last reading on file is {formatUsage(selectedStatus.last, vehicle.unit)}.</p>
+              <p className="mt-1 text-xs text-mute">No dated log yet. Last reading on file is {showUsage(selectedStatus.last)}.</p>
             )}
             <LinkedDocuments documents={serviceDocuments(documents, vehicle.id, selected.id)} onOpen={setOpenDocumentId} />
           </div>
@@ -440,7 +496,7 @@ export function MaintenancePanel({
                   <div className="min-w-0 flex-1">
                     <p className="text-sm text-white">{log.service}</p>
                     <p className="text-xs text-mute">
-                      {formatLogDate(log.date)} · {formatUsage(log.mileage, vehicle.unit)}
+                      {formatLogDate(log.date)} · {showUsage(log.mileage)}
                       {log.cost !== null ? ` · ${formatCost(log.cost)}` : ""}
                     </p>
                     {log.notes ? <p className="mt-1 text-xs text-mute">{log.notes}</p> : null}
@@ -502,26 +558,32 @@ export function MaintenancePanel({
       <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
         <p className="mb-3 font-label text-sm tracking-[0.18em] text-white uppercase">Care</p>
         {careNotes.length === 0 ? (
-          <p className="text-sm text-mute">Every scheduled item on this rig is outside the due window at {formatUsage(usage, vehicle.unit)}.</p>
+          <p className="text-sm text-mute">Every scheduled item on this rig is outside the due window at {showUsage(usage)}.</p>
         ) : (
           <ul className="space-y-2">
             {careNotes.map(({ service, status }) => (
               <li key={service.id}>
-                <button type="button" onClick={() => setSelectedId(service.id)} className="w-full text-left text-sm text-mute">
-                  <span className="text-white">{service.name}</span>
-                  {" · "}
-                  {status.tone === "due" ? "due now" : "due soon"}
-                  {" at "}
-                  {formatUsage(usage, vehicle.unit)}
-                  {status.milesLeft < 0 ? ` (${formatLeft(status.milesLeft, vehicle.unit)} over)` : ""}
-                  {!status.lastDate && (service.months || service.firstMonths) ? " · date unknown" : ""}.
-                </button>
+                <div className="w-full text-left text-sm text-mute">
+                  <button type="button" onClick={() => setSelectedId(service.id)} className="w-full text-left">
+                    <span className="text-white">{service.name}</span>
+                    {" · "}
+                    {status.tone === "due" ? "due now" : "due soon"}
+                    {" at "}
+                    {showUsage(usage)}
+                    {status.milesLeft < 0 ? ` (${formatLeft(status.milesLeft, vehicle.unit, distanceUnit)} over)` : ""}.
+                  </button>
+                  {!status.lastDate ? (
+                    <button type="button" onClick={() => openDateLog(service)} className="mt-1 min-h-11 text-brass">
+                      No service date logged
+                    </button>
+                  ) : null}
+                </div>
               </li>
             ))}
           </ul>
         )}
         <p className="mt-3 text-xs text-mute">
-          Each item uses this rig’s current reading, today’s date, the manufacturer interval, and the logs you add. A missing service date stays unknown, so months are not counted from a guessed date.
+          Each item uses this rig’s current reading, today’s date, the manufacturer interval, and the logs you add. A missing service date is left blank, so months are not counted from a guessed date.
         </p>
       </div>
     </section>

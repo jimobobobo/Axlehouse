@@ -9,7 +9,6 @@ const CUTOUTS: Record<string, string> = {
 };
 
 const CARD_W = 1080;
-const CARD_H = 1350;
 
 export async function prepareVehicleArt(vehicle: Vehicle, mods: Mods): Promise<HTMLCanvasElement> {
   const src =
@@ -31,10 +30,37 @@ function cropToBounds(source: HTMLCanvasElement): HTMLCanvasElement {
   return canvas;
 }
 
+type TagRow = { tags: { text: string; width: number }[]; height: number };
+
+function wrapTags(ctx: CanvasRenderingContext2D, tags: string[], maxWidth: number): TagRow[] {
+  ctx.font = "500 22px Outfit, sans-serif";
+  const rows: TagRow[] = [];
+  let current: { text: string; width: number }[] = [];
+  let used = 0;
+  for (const tag of tags) {
+    const width = Math.min(maxWidth, ctx.measureText(tag).width + 32);
+    if (current.length && used + width > maxWidth) {
+      rows.push({ tags: current, height: 52 });
+      current = [];
+      used = 0;
+    }
+    current.push({ text: tag, width });
+    used += width + 12;
+  }
+  if (current.length) rows.push({ tags: current, height: 52 });
+  return rows;
+}
+
 export async function renderBuildCard(snapshot: BuildSnapshot): Promise<HTMLCanvasElement> {
   const vehicle = vehicleById(snapshot.vehicleId);
   const copy = cardCopy(snapshot);
   if (!vehicle || !copy) throw new Error("Unknown build");
+
+  const measure = document.createElement("canvas").getContext("2d");
+  if (!measure) throw new Error("Canvas unavailable");
+  const tagRows = wrapTags(measure, copy.tags, CARD_W - 160);
+  const panelH = 108 + tagRows.length * 52 + 28;
+  const CARD_H = 1008 + panelH + 86;
 
   const canvas = document.createElement("canvas");
   canvas.width = CARD_W;
@@ -44,10 +70,10 @@ export async function renderBuildCard(snapshot: BuildSnapshot): Promise<HTMLCanv
 
   const [, art] = await Promise.all([document.fonts.ready, prepareVehicleArt(vehicle, snapshot.mods)]);
 
-  drawStudio(ctx);
+  drawStudio(ctx, CARD_H);
   drawHeader(ctx, copy);
   drawVehicle(ctx, art, vehicle);
-  drawPanel(ctx, copy);
+  drawPanel(ctx, copy, tagRows, panelH, CARD_H);
   return canvas;
 }
 
@@ -67,24 +93,24 @@ function copyImage(img: HTMLImageElement): HTMLCanvasElement {
   return canvas;
 }
 
-function drawStudio(ctx: CanvasRenderingContext2D) {
-  const bg = ctx.createLinearGradient(0, 0, 0, CARD_H);
-  bg.addColorStop(0, "#0b1a28");
-  bg.addColorStop(0.46, "#071018");
-  bg.addColorStop(1, "#050b12");
+function drawStudio(ctx: CanvasRenderingContext2D, height: number) {
+  const bg = ctx.createLinearGradient(0, 0, 0, height);
+  bg.addColorStop(0, "#1c140e");
+  bg.addColorStop(0.46, "#120e0c");
+  bg.addColorStop(1, "#0b0908");
   ctx.fillStyle = bg;
-  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  ctx.fillRect(0, 0, CARD_W, height);
 
-  const glow = ctx.createRadialGradient(CARD_W / 2, CARD_H * 0.4, 40, CARD_W / 2, CARD_H * 0.4, 460);
-  glow.addColorStop(0, "rgba(34,211,238,0.18)");
-  glow.addColorStop(1, "rgba(34,211,238,0)");
+  const glow = ctx.createRadialGradient(CARD_W / 2, height * 0.4, 40, CARD_W / 2, height * 0.4, 460);
+  glow.addColorStop(0, "rgba(224,177,90,0.2)");
+  glow.addColorStop(1, "rgba(224,177,90,0)");
   ctx.fillStyle = glow;
-  ctx.fillRect(0, 0, CARD_W, CARD_H);
+  ctx.fillRect(0, 0, CARD_W, height);
 }
 
 function drawHeader(ctx: CanvasRenderingContext2D, copy: NonNullable<ReturnType<typeof cardCopy>>) {
   ctx.textBaseline = "alphabetic";
-  ctx.fillStyle = "#67e8f9";
+  ctx.fillStyle = "#e0b15a";
   ctx.font = "600 22px Outfit, sans-serif";
   ctx.letterSpacing = "0.22em";
   ctx.fillText("AXLEHOUSE", 64, 78);
@@ -101,7 +127,7 @@ function drawHeader(ctx: CanvasRenderingContext2D, copy: NonNullable<ReturnType<
     ctx.fillText(line, 64, nameY + index * 46);
   });
 
-  ctx.fillStyle = "#a5f3fc";
+  ctx.fillStyle = "#f0d7a4";
   ctx.font = "500 28px Outfit, sans-serif";
   ctx.fillText(copy.paint, 64, nameY + (lines.length > 1 ? 46 * lines.length : 46));
 }
@@ -132,15 +158,20 @@ function drawVehicle(ctx: CanvasRenderingContext2D, art: HTMLCanvasElement, vehi
   ctx.drawImage(art, dx, dy, dw, dh);
 }
 
-function drawPanel(ctx: CanvasRenderingContext2D, copy: NonNullable<ReturnType<typeof cardCopy>>) {
+function drawPanel(
+  ctx: CanvasRenderingContext2D,
+  copy: NonNullable<ReturnType<typeof cardCopy>>,
+  tagRows: TagRow[],
+  panelH: number,
+  cardH: number,
+) {
   const x = 48;
   const y = 1008;
   const w = CARD_W - 96;
-  const h = 228;
-  roundRect(ctx, x, y, w, h, 28);
-  ctx.fillStyle = "rgba(13,28,40,0.94)";
+  roundRect(ctx, x, y, w, panelH, 28);
+  ctx.fillStyle = "rgba(26,20,15,0.94)";
   ctx.fill();
-  ctx.strokeStyle = "#1d3b4a";
+  ctx.strokeStyle = "#5a4324";
   ctx.lineWidth = 2;
   ctx.stroke();
 
@@ -148,37 +179,34 @@ function drawPanel(ctx: CanvasRenderingContext2D, copy: NonNullable<ReturnType<t
   ctx.font = "500 28px Outfit, sans-serif";
   ctx.fillText(copy.mileage, x + 32, y + 58);
 
-  ctx.fillStyle = copy.serviceDue ? "#fb923c" : "#a5f3fc";
+  ctx.fillStyle = copy.serviceDue ? "#e07a2f" : "#f0d7a4";
   ctx.font = "500 26px Outfit, sans-serif";
   ctx.textAlign = "right";
   ctx.fillText(`Next: ${copy.nextService}`, x + w - 32, y + 58);
   ctx.textAlign = "left";
 
-  let tagX = x + 32;
   let tagY = y + 92;
   ctx.font = "500 22px Outfit, sans-serif";
-  for (const tag of copy.tags) {
-    const width = ctx.measureText(tag).width + 32;
-    if (tagX + width > x + w - 32) {
-      tagX = x + 32;
-      tagY += 52;
+  for (const row of tagRows) {
+    let tagX = x + 32;
+    for (const tag of row.tags) {
+      roundRect(ctx, tagX, tagY, tag.width, 40, 20);
+      ctx.fillStyle = "rgba(224,177,90,0.12)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(224,177,90,0.45)";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.fillStyle = "#f6f3ee";
+      ctx.fillText(tag.text, tagX + 16, tagY + 27);
+      tagX += tag.width + 12;
     }
-    if (tagY > y + h - 52) break;
-    roundRect(ctx, tagX, tagY, width, 40, 20);
-    ctx.fillStyle = "rgba(34,211,238,0.08)";
-    ctx.fill();
-    ctx.strokeStyle = "rgba(103,232,249,0.4)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = "#ecfeff";
-    ctx.fillText(tag, tagX + 16, tagY + 27);
-    tagX += width + 12;
+    tagY += row.height;
   }
 
-  ctx.fillStyle = "#8aa0b2";
+  ctx.fillStyle = "#c9c0b2";
   ctx.font = "500 22px Outfit, sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText("Shared from Axlehouse", CARD_W / 2, 1304);
+  ctx.fillText("Shared from Axlehouse", CARD_W / 2, cardH - 46);
   ctx.textAlign = "left";
 }
 
