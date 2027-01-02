@@ -13,6 +13,8 @@ export type InstalledPart = {
   id: string;
   productId: string;
   label: string;
+  brand: string;
+  custom: boolean;
   installedOn: string;
   pricePaid: number | null;
   shop: string;
@@ -26,7 +28,11 @@ export type AccessoryStore = {
   seedVersion: number;
 };
 
-export const ACCESSORY_SEED_VERSION = 2;
+export const ACCESSORY_SEED_VERSION = 3;
+
+export const CUSTOM_TACOMA_SLIDERS = "custom-taco-tube-sliders";
+export const CUSTOM_TACOMA_WHEELS = "custom-taco-black-wheels";
+export const CUSTOM_4RUNNER_SLIDERS = "custom-4r-tube-sliders";
 
 export const EMPTY_SETTINGS: VehicleSettings = {
   bedLength: null,
@@ -34,17 +40,18 @@ export const EMPTY_SETTINGS: VehicleSettings = {
   tireSize: null,
 };
 
-const STARTING: Record<string, { productId: string; label: string }[]> = {
+const STARTING: Record<string, { productId: string; label: string; custom?: boolean }[]> = {
   tacoma: [
-    { productId: "taco-rhino-sliders", label: "Rhino Liner coated tube rock sliders" },
-    { productId: "taco-bilstein-5100", label: "Bilstein 5100, 2 inch lift, Eibach springs" },
-    { productId: "tire-baja-boss", label: "Mickey Thompson Baja Boss A/T tires" },
-    { productId: "wheel-black", label: "Black wheels" },
-    { productId: "taco-trd-grille", label: "TRD Pro-style grille" },
+    { productId: CUSTOM_TACOMA_SLIDERS, label: "Tube rock sliders, Rhino Liner bedliner coating", custom: true },
+    { productId: "su-bilstein-5100-tacoma", label: "Bilstein 5100, 2 inch lift, Eibach springs" },
+    { productId: "ti-baja-boss-at", label: "Mickey Thompson Baja Boss A/T tires" },
+    { productId: CUSTOM_TACOMA_WHEELS, label: "Black wheels", custom: true },
+    { productId: "gr-trd-pro-style-tacoma", label: "TRD Pro-style grille" },
   ],
   "4runner": [
-    { productId: "4r-tube-sliders", label: "Tube rock sliders" },
-    { productId: "tire-wildpeak", label: "Falken Wildpeak A/T tires" },
+    { productId: CUSTOM_4RUNNER_SLIDERS, label: "Tube rock sliders", custom: true },
+    { productId: "ti-wildpeak-at4w", label: "Falken Wildpeak A/T tires" },
+    { productId: "sk-trd-front-4runner", label: "TRD front skid plate" },
   ],
 };
 
@@ -57,6 +64,8 @@ export function startingInstalled(vehicleId: string): InstalledPart[] {
     id: `start-${vehicleId}-${index}`,
     productId: item.productId,
     label: item.label,
+    brand: "",
+    custom: item.custom === true,
     installedOn: "",
     pricePaid: null,
     shop: "",
@@ -73,13 +82,23 @@ export function installedFor(store: AccessoryStore, vehicleId: string): Installe
 }
 
 export function tubeSlidersInstalled(parts: InstalledPart[]): boolean {
-  return parts.some((part) => part.productId === "4r-tube-sliders" || part.productId === "taco-rhino-sliders");
+  return parts.some((part) => part.productId === CUSTOM_4RUNNER_SLIDERS || part.productId === CUSTOM_TACOMA_SLIDERS);
+}
+
+export function isCustomInstalledPart(part: InstalledPart): boolean {
+  return part.custom || part.productId.startsWith("custom-");
 }
 
 export function isRockerPart(part: InstalledPart): boolean {
   const product = productById(part.productId);
   if (product) return product.category === "sliders";
-  return /slider|running board|rock rail/i.test(part.label) || part.productId.includes("slider") || part.productId === "legacy-4runner-armor";
+  return (
+    part.productId === CUSTOM_TACOMA_SLIDERS ||
+    part.productId === CUSTOM_4RUNNER_SLIDERS ||
+    /slider|running board|rock rail/i.test(part.label) ||
+    part.productId.includes("slider") ||
+    part.productId === "legacy-4runner-armor"
+  );
 }
 
 export function currentRocker(parts: InstalledPart[]): InstalledPart | undefined {
@@ -100,7 +119,7 @@ function oneRocker(parts: InstalledPart[]): InstalledPart[] {
 }
 
 export function installedLabels(parts: InstalledPart[]): string[] {
-  return parts.map((part) => part.label);
+  return parts.map((part) => (part.brand.trim() ? `${part.label} · ${part.brand.trim()}` : part.label));
 }
 
 export function ownersPaid(partsByVehicle: Record<string, InstalledPart[]>, productId: string): number | null {
@@ -139,6 +158,8 @@ function readPart(raw: unknown): InstalledPart | null {
     id: data.id,
     productId: data.productId,
     label: data.label,
+    brand: typeof data.brand === "string" ? data.brand : "",
+    custom: data.custom === true || data.productId.startsWith("custom-"),
     installedOn: typeof data.installedOn === "string" ? data.installedOn : "",
     pricePaid: price !== null && Number.isFinite(price) && price >= 0 ? price : null,
     shop: typeof data.shop === "string" ? data.shop : "",
@@ -178,6 +199,8 @@ function legacyParts(vehicleId: string, mods: Partial<Mods> | undefined): Instal
       id: `legacy-${vehicleId}-${productId}`,
       productId,
       label,
+      brand: "",
+      custom: productId.startsWith("custom-"),
       installedOn: "",
       pricePaid: null,
       shop: "",
@@ -185,15 +208,15 @@ function legacyParts(vehicleId: string, mods: Partial<Mods> | undefined): Instal
     });
   };
   if (vehicleId === "4runner" && mods.armor && (mods.sliderStyle === "tube" || mods.sliderStyle == null) && !mods.sliderAngle) {
-    add("4r-tube-sliders", "Tube rock sliders");
+    add(CUSTOM_4RUNNER_SLIDERS, "Tube rock sliders");
   } else if (vehicleId === "4runner" && mods.armor) {
     add("legacy-4runner-armor", "Rock sliders");
   }
-  if (mods.tires === "wildpeak") add("tire-wildpeak", "Falken Wildpeak A/T tires");
-  if (mods.tires === "baja-boss") add("tire-baja-boss", "Mickey Thompson Baja Boss A/T tires");
-  if (mods.wheels === "black") add("wheel-black", "Black wheels");
-  if (mods.wheels === "bronze") add("wheel-trd-bronze", "TRD bronze wheels");
-  if (mods.grille === "trd-pro" && vehicleId === "tacoma") add("taco-trd-grille", "TRD Pro-style grille");
+  if (mods.tires === "wildpeak") add("ti-wildpeak-at4w", "Falken Wildpeak A/T tires");
+  if (mods.tires === "baja-boss") add("ti-baja-boss-at", "Mickey Thompson Baja Boss A/T tires");
+  if (mods.wheels === "black") add(CUSTOM_TACOMA_WHEELS, "Black wheels");
+  if (mods.wheels === "bronze") add("wh-trd-pro-bronze", "TRD bronze wheels");
+  if (mods.grille === "trd-pro" && vehicleId === "tacoma") add("gr-trd-pro-style-tacoma", "TRD Pro-style grille");
   if (mods.rack) add("legacy-rack", "Roof rack");
   if (mods.lights) add("legacy-lights", "Lighting");
   if (mods.bed) add("legacy-bed", "Bed extender");
@@ -248,17 +271,21 @@ export function hydrateAccessories(
 
 export function photoMods(vehicleId: string, parts: InstalledPart[]): Mods {
   const base = startingMods(vehicleId);
-  const tube = vehicleId === "4runner" && parts.some((part) => part.productId === "4r-tube-sliders");
+  const tube = vehicleId === "4runner" && parts.some((part) => part.productId === CUSTOM_4RUNNER_SLIDERS);
   return { ...base, armor: tube, paint: "stock", tint: 0, stance: "stock", wheels: "stock" };
 }
 
 export function productLabel(product: CatalogProduct): string {
-  if (product.id === "tire-baja-boss") return "Mickey Thompson Baja Boss A/T tires";
-  if (product.id === "tire-wildpeak") return "Falken Wildpeak A/T tires";
-  if (product.id === "tire-ko3") return "BFGoodrich KO3 tires";
-  if (product.id === "taco-trd-grille") return "TRD Pro-style grille";
-  if (product.id === "wheel-trd-bronze") return "TRD bronze wheels";
+  if (product.id === "ti-baja-boss-at") return "Mickey Thompson Baja Boss A/T tires";
+  if (product.id === "ti-wildpeak-at4w") return "Falken Wildpeak A/T tires";
+  if (product.id === "su-bilstein-5100-tacoma") return "Bilstein 5100, 2 inch lift, Eibach springs";
+  if (product.id === "gr-trd-pro-style-tacoma") return "TRD Pro-style grille";
+  if (product.id === "sk-trd-front-4runner") return "TRD front skid plate";
   return product.name;
+}
+
+export function withInstalledBrand(parts: InstalledPart[], id: string, brand: string): InstalledPart[] {
+  return parts.map((part) => (part.id === id ? { ...part, brand } : part));
 }
 
 export function catalogHasVehicle(vehicleId: string): boolean {

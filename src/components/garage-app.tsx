@@ -41,6 +41,7 @@ import {
   installedLabels,
   photoMods,
   settingsFor,
+  withInstalledBrand,
   withInstalledPart,
   type AccessoryStore,
   type InstalledPart,
@@ -132,9 +133,12 @@ function msUntilNextDay(now = new Date()): number {
 }
 
 function lookPills(vehicle: Vehicle, parts: InstalledPart[]): string[] {
-  const labels = installedLabels(parts);
+  const custom = parts.filter((part) => part.custom || part.productId.startsWith("custom-"));
+  const rest = parts.filter((part) => !custom.includes(part));
+  const labels = installedLabels([...custom, ...rest]);
   if (labels.length === 0) return [vehicle.mpg];
-  return labels.slice(0, 6);
+  const customCount = custom.length;
+  return labels.slice(0, Math.max(6, customCount));
 }
 
 export function GarageApp() {
@@ -589,6 +593,15 @@ export function GarageApp() {
                 installed: {
                   ...current.installed,
                   [vehicle.id]: installedFor(current, vehicle.id).filter((item) => item.id !== id),
+                },
+              }))
+            }
+            onBrand={(id, brand) =>
+              setAccessories((current) => ({
+                ...current,
+                installed: {
+                  ...current.installed,
+                  [vehicle.id]: withInstalledBrand(installedFor(current, vehicle.id), id, brand),
                 },
               }))
             }

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import {
+  CarFront,
   CircleDot,
   Cog,
   Lamp,
@@ -15,6 +16,7 @@ import { GarageStage } from "@/components/garage-stage";
 import {
   CATEGORIES,
   TIRE_SIZE_CHOICES,
+  bedOrderNote,
   catalogPriceLabel,
   categoryLabel,
   fitsTruck,
@@ -22,8 +24,10 @@ import {
   productById,
   productVisible,
   productsFor,
+  ratingLabel,
   settingPrompt,
   sortPrice,
+  wheelFitLabel,
   type CatalogProduct,
   type CategoryId,
 } from "@/lib/accessory-catalog";
@@ -52,6 +56,7 @@ const ICONS: Record<CategoryId, typeof Shield> = {
   tires: CircleDot,
   wheels: CircleDot,
   skids: Package,
+  bumpers: CarFront,
   lighting: Lamp,
   grille: Truck,
   bed: Warehouse,
@@ -70,6 +75,7 @@ export function AccessoriesPanel({
   onSettings,
   onInstall,
   onRemove,
+  onBrand,
   openProductId = null,
   onProductOpened,
 }: {
@@ -84,6 +90,7 @@ export function AccessoriesPanel({
   onSettings: (next: { bedLength: "5" | "6" | null; kdss: "yes" | "no" | null; tireSize: string | null }) => void;
   onInstall: (part: InstalledPart) => void;
   onRemove: (id: string) => void;
+  onBrand: (id: string, brand: string) => void;
   openProductId?: string | null;
   onProductOpened?: () => void;
 }) {
@@ -174,6 +181,8 @@ export function AccessoriesPanel({
                     fits={fitsTruck(product, ctx)}
                     paid={ownersPaid(installedByVehicle, product.id)}
                     tireSize={settings.tireSize}
+                    vehicleId={vehicle.id}
+                    bedNote={bedOrderNote(product, settings)}
                     onOpen={() => setView({ kind: "product", productId: product.id })}
                   />
                 ))}
@@ -185,6 +194,7 @@ export function AccessoriesPanel({
             parts={installed}
             onOpen={() => setView({ kind: "installed" })}
             onRemove={onRemove}
+            onBrand={onBrand}
             compact
           />
         </>
@@ -216,7 +226,12 @@ export function AccessoriesPanel({
       ) : null}
 
       {truck && view.kind === "installed" ? (
-        <InstalledList parts={installed} onRemove={onRemove} onOpenProduct={(id) => setView({ kind: "product", productId: id })} />
+        <InstalledList
+            parts={installed}
+            onRemove={onRemove}
+            onBrand={onBrand}
+            onOpenProduct={(id) => setView({ kind: "product", productId: id })}
+          />
       ) : null}
     </section>
   );
@@ -297,8 +312,11 @@ function SettingsSheet({
           </select>
         </label>
       </div>
+      {vehicle.id === "4runner" ? (
+        <p className="mt-3 text-xs text-mute">The TRD front skid installed on this 4Runner doesn't fit KDSS trucks, so it most likely has no KDSS.</p>
+      ) : null}
       {settings.tireSize ? null : (
-        <p className="mt-2 text-xs text-mute">Tire and wheel cards show every 6x5.5 size as a note until the tire size is set.</p>
+        <p className="mt-2 text-xs text-mute">Tire cards list the 17 and 18 inch sizes. Wheel cards show 6x5.5 and the offset when the seller lists one.</p>
       )}
       </div>
     </div>
@@ -374,6 +392,8 @@ function CategoryPage({
               fits={fitsTruck(product, ctx)}
               paid={ownersPaid(installedByVehicle, product.id)}
               tireSize={ctx.settings.tireSize}
+              vehicleId={vehicle.id}
+              bedNote={bedOrderNote(product, ctx.settings)}
               onOpen={() => onOpen(product.id)}
             />
           ))}
@@ -388,14 +408,20 @@ function ProductCard({
   fits,
   paid,
   tireSize,
+  vehicleId,
+  bedNote,
   onOpen,
 }: {
   product: CatalogProduct;
   fits: boolean;
   paid: number | null;
   tireSize: string | null;
+  vehicleId: string;
+  bedNote: string | null;
   onOpen: () => void;
 }) {
+  const rating = ratingLabel(product);
+  const wheelFit = wheelFitLabel(product, vehicleId);
   return (
     <button type="button" onClick={onOpen} className="flex w-full gap-3 rounded-2xl border border-white/10 bg-white/5 p-3 text-left">
       <ProductPhoto product={product} />
@@ -403,17 +429,15 @@ function ProductCard({
         <span className="block text-xs text-brass">{product.brand}</span>
         <span className="block text-sm text-white">{product.name}</span>
         <span className="mt-1 block text-sm text-bone">{paid !== null ? `Owners paid ${formatMoney(paid)}` : catalogPriceLabel(product)}</span>
-        {product.rating !== null ? (
-          <span className="mt-1 block text-xs text-mute">
-            {product.rating.toFixed(1)} stars{product.reviewCount !== null ? ` · ${product.reviewCount} reviews` : ""}
-          </span>
-        ) : null}
+        {rating ? <span className="mt-1 block text-xs text-mute">{rating}</span> : null}
         <span className="mt-1 block text-xs text-mute">{product.reviewSummary[0]}</span>
         {product.category === "tires" ? (
           <span className="mt-1 block text-xs text-mute">
             {tireSize ? `Size ${tireSize}` : `Sizes: ${(product.tireSizes ?? []).join(", ") || "see seller"}`}
           </span>
         ) : null}
+        {wheelFit ? <span className="mt-1 block text-xs text-mute">{wheelFit}</span> : null}
+        {bedNote ? <span className="mt-1 block text-xs text-brass">{bedNote}</span> : null}
         {fits ? <span className="mt-2 inline-flex rounded-full border border-brass/60 px-2 py-0.5 text-[11px] text-brass">Fits your truck</span> : null}
       </span>
     </button>
@@ -483,13 +507,13 @@ function ProductPage({
         <p className="mt-2 text-sm text-bone">
           {paid !== null ? `What owners paid: ${formatMoney(paid)} average` : `What owners paid: ${catalogPriceLabel(product)} typical range`}
         </p>
-        {product.rating !== null ? (
-          <p className="mt-1 text-xs text-mute">
-            {product.rating.toFixed(1)} stars{product.reviewCount !== null ? ` · ${product.reviewCount} reviews` : ""}
-          </p>
-        ) : (
-          <p className="mt-1 text-xs text-mute">Seller rating not listed.</p>
-        )}
+        {ratingLabel(product) ? <p className="mt-1 text-xs text-mute">{ratingLabel(product)}</p> : null}
+        {product.ratingNote ? <p className="mt-1 text-xs text-mute">{product.ratingNote}</p> : null}
+        {wheelFitLabel(product, ctx.vehicleId) ? <p className="mt-1 text-xs text-mute">{wheelFitLabel(product, ctx.vehicleId)}</p> : null}
+        {product.category === "tires" ? (
+          <p className="mt-1 text-xs text-mute">Sizes: {(product.tireSizes ?? []).join(", ")}</p>
+        ) : null}
+        {bedOrderNote(product, ctx.settings) ? <p className="mt-1 text-xs text-brass">{bedOrderNote(product, ctx.settings)}</p> : null}
       </div>
       <div>
         <p className="font-label text-xs tracking-[0.16em] text-brass uppercase">Review summary</p>
@@ -504,7 +528,10 @@ function ProductPage({
       <div>
         <p className="font-label text-xs tracking-[0.16em] text-brass uppercase">Fitment</p>
         <ul className="mt-2 space-y-1">
-          {product.fitmentNotes.map((line) => (
+          {(product.id === "wh-scs-f5" && ctx.vehicleId === "tacoma"
+            ? ["SCS F5 for this Tacoma is the 17x8.5 6x139.7 wheel with a -10 mm offset."]
+            : product.fitmentNotes
+          ).map((line) => (
             <li key={line} className="text-sm text-mute">
               {line}
             </li>
@@ -590,6 +617,8 @@ function InstallForm({
       id: typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `part-${Date.now()}`,
       productId: product.id,
       label: productLabel(product),
+      brand: product.brand,
+      custom: false,
       installedOn: date,
       pricePaid: paid,
       shop: shop.trim(),
@@ -659,12 +688,14 @@ function InstallForm({
 function InstalledList({
   parts,
   onRemove,
+  onBrand,
   onOpen,
   onOpenProduct,
   compact = false,
 }: {
   parts: InstalledPart[];
   onRemove: (id: string) => void;
+  onBrand: (id: string, brand: string) => void;
   onOpen?: () => void;
   onOpenProduct?: (productId: string) => void;
   compact?: boolean;
@@ -685,18 +716,34 @@ function InstalledList({
         <ul className="space-y-2">
           {parts.map((part) => (
             <li key={part.id} className="flex items-start justify-between gap-3 rounded-2xl border border-white/10 bg-white/5 p-3">
-              <button
-                type="button"
-                className="min-w-0 flex-1 text-left"
-                onClick={() => onOpenProduct?.(part.productId)}
-              >
-                <span className="block text-sm text-white">{part.label}</span>
-                <span className="block text-xs text-mute">
-                  {part.installedOn ? `Installed ${part.installedOn}` : "On the truck"}
-                  {part.pricePaid !== null ? ` · paid ${formatMoney(part.pricePaid)}` : ""}
-                  {part.shop ? ` · ${part.shop}` : ""}
-                </span>
-              </button>
+              <div className="min-w-0 flex-1">
+                <button
+                  type="button"
+                  className="w-full text-left"
+                  onClick={() => {
+                    if (part.custom || part.productId.startsWith("custom-")) return;
+                    onOpenProduct?.(part.productId);
+                  }}
+                >
+                  <span className="block text-sm text-white">{part.label}</span>
+                  <span className="block text-xs text-mute">
+                    {part.installedOn ? `Installed ${part.installedOn}` : "On the truck"}
+                    {part.pricePaid !== null ? ` · paid ${formatMoney(part.pricePaid)}` : ""}
+                    {part.shop ? ` · ${part.shop}` : ""}
+                  </span>
+                </button>
+                {part.custom || part.productId.startsWith("custom-") ? (
+                  <label className="mt-2 block text-xs text-mute">
+                    Brand
+                    <input
+                      value={part.brand}
+                      onChange={(event) => onBrand(part.id, event.target.value)}
+                      placeholder="Optional"
+                      className="mt-1 min-h-11 w-full rounded-xl border border-white/25 bg-black/40 px-3 text-sm text-bone"
+                    />
+                  </label>
+                ) : null}
+              </div>
               <button type="button" onClick={() => onRemove(part.id)} className="min-h-11 shrink-0 text-sm text-mute">
                 Remove
               </button>
