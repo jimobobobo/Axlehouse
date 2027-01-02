@@ -16,32 +16,37 @@ import {
   User,
   Wrench,
 } from "lucide-react";
+import { AccessoriesPanel } from "@/components/accessories-panel";
 import { GarageStage } from "@/components/garage-stage";
 import { InspectionPlate } from "@/components/inspection-plate";
 import { MaintenancePanel } from "@/components/maintenance-panel";
 import { ShareBuild } from "@/components/share-build";
 import { FACE_LABEL, INSIDE, OUTSIDE, type Face } from "@/lib/faces";
 import {
-  GRILLES,
-  PAINTS,
-  SLIDER_STYLES,
-  TIRES,
-  WHEELS,
-  boltLabels,
   dueCountFor,
   fleet,
   formatUsage,
   healthScore,
   itemStatus,
-  partApply,
-  partsFor,
   startingMods,
   type ItemStatus,
   type Mods,
-  type PartSource,
-  type Stance,
   type Vehicle,
 } from "@/lib/fleet";
+import { fitsTruck, productsFor, type CatalogProduct } from "@/lib/accessory-catalog";
+import {
+  emptyAccessoryStore,
+  hydrateAccessories,
+  installedFor,
+  installedLabels,
+  photoMods,
+  settingsFor,
+  withInstalledBrand,
+  withInstalledPart,
+  type AccessoryStore,
+  type InstalledPart,
+} from "@/lib/accessory-state";
+import { useVehicleDocuments } from "@/lib/use-vehicle-documents";
 import { DESK_GROUPS, DESK_PROJECTS, type DeskProject } from "@/lib/desk";
 import {
   formatLogDate,
@@ -65,6 +70,7 @@ type Saved = {
   usage: Record<string, number>;
   logs: MaintenanceLog[];
   place: { name: string; lat: number; lon: number } | null;
+  accessories?: AccessoryStore;
 };
 
 type Tab = "home" | "maintenance" | "accessories" | "profile";
@@ -81,41 +87,13 @@ function weatherIcon(weather: WeatherNow) {
   return <Cloud className={className} />;
 }
 
-function lookLine(vehicle: Vehicle, mods: Mods): string {
-  const bolts = boltLabels(vehicle.id);
-  const bits: string[] = [];
-  const paint = PAINTS.find((p) => p.id === mods.paint);
-  if (mods.paint !== "stock" && paint) bits.push(`${paint.label} paint`);
-  if (mods.tint === 0.45) bits.push("tint");
-  if (mods.tint === 0.75) bits.push("limo tint");
-  if (mods.stance === "lifted") bits.push("lifted");
-  if (mods.stance === "slammed") bits.push("slammed");
-  const wheel = WHEELS.find((w) => w.id === mods.wheels);
-  if (mods.wheels !== "stock" && wheel) bits.push(`${wheel.label.toLowerCase()} wheels`);
-  if (mods.lights) bits.push("light bar");
-  if (mods.rack) bits.push(mods.rackKind === "basket" ? "basket rack" : bolts.rack.toLowerCase());
-  if (mods.awning) bits.push("awning");
-  if (mods.bed) bits.push("bed extender");
-  if (mods.armor) {
-    if (vehicle.id === "tacoma") bits.push("Rhino Liner tube sliders");
-    else {
-      const angle = mods.sliderAngle ? ` ${mods.sliderAngle}°` : "";
-      bits.push(`${bolts.armor.toLowerCase()}${angle}`);
-    }
-  }
-  if (vehicle.id === "tacoma") bits.push("Bilstein 5100, 2 inch lift, Eibach springs");
-  if (mods.skid === "front") bits.push("TRD front skid plate");
-  if (mods.skid === "full") bits.push("underbody skids");
-  if (mods.tires === "baja-boss") bits.push("Mickey Thompson Baja Boss A/T tires");
-  if (mods.tires === "wildpeak") bits.push("Falken Wildpeak A/T4W tires");
-  if (mods.grille === "trd-pro") bits.push("TRD Pro grille");
-  return bits.length ? bits.join(" · ") : "Stock, nothing bolted on";
+function lookLine(parts: InstalledPart[]): string {
+  const labels = installedLabels(parts);
+  return labels.length ? labels.join(" · ") : "Stock, nothing bolted on";
 }
 
-function finishLine(vehicle: Vehicle, mods: Mods): string {
-  const paint = PAINTS.find((p) => p.id === mods.paint);
-  if (mods.paint !== "stock" && paint) return `${paint.label} paint`;
-  if (vehicle.id === "4runner") return "TRD Off-Road Premium";
+function finishLine(vehicle: Vehicle, _mods: Mods): string {
+  if (vehicle.id === "4runner") return "Magnetic Gray Metallic";
   if (vehicle.id === "tacoma") return "Gunmetal Gray Metallic";
   if (vehicle.id === "elantra") return "Sports N";
   return vehicle.fuel;
@@ -154,20 +132,21 @@ function msUntilNextDay(now = new Date()): number {
   return Math.max(1000, next.getTime() - now.getTime());
 }
 
-function lookPills(vehicle: Vehicle, mods: Mods): string[] {
-  const wheel = WHEELS.find((item) => item.id === mods.wheels);
-  const pills = [mods.wheels === "stock" || !wheel ? "Stock wheels" : `${wheel.label} wheels`];
-  if (mods.tint === 0.45) pills.push("Tint");
-  else if (mods.tint === 0.75) pills.push("Limo tint");
-  else if (mods.stance !== "stock") pills.push(mods.stance === "lifted" ? "Lifted" : "Slammed");
-  else pills.push(vehicle.mpg);
-  if (mods.armor) pills.push(boltLabels(vehicle.id).armor);
-  return pills;
+function lookPills(vehicle: Vehicle, parts: InstalledPart[]): string[] {
+  const custom = parts.filter((part) => part.custom || part.productId.startsWith("custom-"));
+  const rest = parts.filter((part) => !custom.includes(part));
+  const labels = installedLabels([...custom, ...rest]);
+  if (labels.length === 0) return [vehicle.mpg];
+  const customCount = custom.length;
+  return labels.slice(0, Math.max(6, customCount));
 }
 
 export function GarageApp() {
   const [vehicleId, setVehicleId] = useState(fleet[0]?.id ?? "4runner");
   const [modsById, setModsById] = useState<Record<string, Mods>>({});
+  const [accessories, setAccessories] = useState<AccessoryStore>(() => emptyAccessoryStore());
+  const [openProductId, setOpenProductId] = useState<string | null>(null);
+  const { documents } = useVehicleDocuments();
   const [done, setDone] = useState<Record<string, number>>({});
   const [logs, setLogs] = useState<MaintenanceLog[]>([]);
   const [usageById, setUsageById] = useState<Record<string, number>>({});
@@ -192,8 +171,9 @@ export function GarageApp() {
   const vehicle = fleet.find((v) => v.id === vehicleId) ?? fleet[0]!;
   const usage = usageById[vehicle.id] ?? vehicle.usage;
   const live = { ...vehicle, usage };
-  const mods = { ...startingMods(vehicle.id), ...(modsById[vehicle.id] ?? {}) };
-  const bolts = boltLabels(vehicle.id);
+  const installed = installedFor(accessories, vehicle.id);
+  const settings = settingsFor(accessories, vehicle.id);
+  const mods = photoMods(vehicle.id, installed);
   const lastDone = useMemo(() => lastDoneMap(vehicle, logs, done), [vehicle, logs, done]);
   const lastDates = useMemo(() => lastDateMap(vehicle, logs), [vehicle, logs]);
   const lastDoneAll = useMemo(() => lastDoneByVehicle(logs, done), [logs, done]);
@@ -222,7 +202,10 @@ export function GarageApp() {
     [vehicle, usage, lastDone, lastDates, logs, asOf],
   );
   const dueCount = dueCountFor(live, lastDone, lastDates, asOf);
-  const recommended = partsFor(vehicle.id).filter((part) => !part.isOn(mods, vehicle)).slice(0, 4);
+  const recommended = productsFor({ vehicleId: vehicle.id, year: vehicle.year, settings })
+    .filter((product) => product.popular && fitsTruck(product, { vehicleId: vehicle.id, year: vehicle.year, settings }))
+    .filter((product) => !installed.some((part) => part.productId === product.id))
+    .slice(0, 4);
   const clearLogFocus = useCallback(() => setLogFocusId(null), []);
 
   useEffect(() => {
@@ -234,28 +217,15 @@ export function GarageApp() {
       saved = null;
     }
     if (saved?.vehicleId && fleet.some((v) => v.id === saved.vehicleId)) setVehicleId(saved.vehicleId);
-    if (saved?.mods) {
-      const migrated: Record<string, Mods> = { ...saved.mods };
+    if (saved?.mods && typeof saved.mods === "object") {
+      const migrated: Record<string, Mods> = {};
       for (const rig of fleet) {
-        const current = migrated[rig.id];
-        if (current && (current.tires == null || current.grille == null)) {
-          migrated[rig.id] = rig.id === "tacoma" || rig.id === "4runner" ? startingMods(rig.id) : { ...startingMods(rig.id), ...current };
-        } else if (
-          rig.id === "tacoma" &&
-          current &&
-          current.armor &&
-          current.sliderStyle === "step" &&
-          (current.wheels == null || current.wheels === "stock")
-        ) {
-          migrated[rig.id] = {
-            ...startingMods("tacoma"),
-            paint: current.paint ?? "stock",
-            tint: current.tint ?? 0,
-          };
-        }
+        const current = saved.mods[rig.id];
+        migrated[rig.id] = current && typeof current === "object" ? { ...startingMods(rig.id), ...current } : startingMods(rig.id);
       }
       setModsById(migrated);
     }
+    setAccessories(hydrateAccessories(saved?.accessories, saved?.mods));
     if (saved?.done) setDone(saved.done);
     if (saved?.usage) setUsageById(saved.usage);
     if (saved?.logs) setLogs(parseLogs(saved.logs));
@@ -294,9 +264,10 @@ export function GarageApp() {
       usage: usageById,
       logs,
       place: previous.place ?? null,
+      accessories,
     };
     localStorage.setItem(STORE_KEY, JSON.stringify(next));
-  }, [ready, vehicleId, modsById, done, usageById, logs]);
+  }, [ready, vehicleId, modsById, done, usageById, logs, accessories]);
 
   useEffect(() => {
     const refresh = () => setAsOf(new Date());
@@ -320,13 +291,6 @@ export function GarageApp() {
       window.clearTimeout(midnight);
     };
   }, []);
-
-  function patch(partial: Partial<Mods>) {
-    setModsById((current) => ({
-      ...current,
-      [vehicle.id]: { ...startingMods(vehicle.id), ...(current[vehicle.id] ?? {}), ...partial },
-    }));
-  }
 
   async function onSearch(event: FormEvent) {
     event.preventDefault();
@@ -353,6 +317,7 @@ export function GarageApp() {
         usage: usageById,
         logs,
         place: { name, lat: hit.latitude, lon: hit.longitude },
+        accessories,
       } satisfies Saved),
     );
     setHits([]);
@@ -393,6 +358,7 @@ export function GarageApp() {
 
   function chooseVehicle(id: string) {
     setVehicleId(id);
+    setOpenProductId(null);
     setEditingUsage(false);
     setLogFocusId(null);
     setShell("out");
@@ -438,7 +404,7 @@ export function GarageApp() {
                   <>
                     <GarageStage vehicle={vehicle} mods={mods} weather={weather} showVehicle={false} />
                     <div className="absolute inset-0">
-                      <InspectionPlate vehicle={vehicle} mods={mods} done={lastDone} usage={usage} face={face} lastDates={lastDates} asOf={asOf} />
+                      <InspectionPlate vehicle={vehicle} mods={mods} done={lastDone} usage={usage} face={face} lastDates={lastDates} asOf={asOf} installed={installedLabels(installed)} />
                     </div>
                   </>
                 )}
@@ -475,16 +441,16 @@ export function GarageApp() {
                 )}
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                {lookPills(vehicle, mods).map((pill) => (
+                {lookPills(vehicle, installed).map((pill) => (
                   <span key={pill} className="rounded-full border border-white/70 px-3 py-1 font-label text-xs tracking-[0.08em] text-white">
                     {pill}
                   </span>
                 ))}
               </div>
-              {lookLine(vehicle, mods) !== "Stock, nothing bolted on" ? (
-                <p className="mt-2 text-xs text-mute">{lookLine(vehicle, mods)}</p>
+              {lookLine(installed) !== "Stock, nothing bolted on" ? (
+                <p className="mt-2 text-xs text-mute">{lookLine(installed)}</p>
               ) : null}
-              <ShareBuild vehicle={live} mods={mods} done={lastDone} />
+              <ShareBuild vehicle={live} mods={mods} done={lastDone} installed={installedLabels(installed)} />
             </section>
 
             <section className="space-y-4">
@@ -539,22 +505,26 @@ export function GarageApp() {
                   </button>
                 </div>
                 {recommended.length === 0 ? (
-                  <p className="text-sm text-mute">No unused catalog parts for this rig. Open Accessories to change paint, wheels, or stance.</p>
+                  <p className="text-sm text-mute">
+                    {vehicle.id === "tacoma" || vehicle.id === "4runner"
+                      ? "Popular parts that fit this truck are already installed."
+                      : "The catalog for this rig is coming."}
+                  </p>
                 ) : (
                   <div className="grid grid-cols-2 gap-2">
-                    {recommended.map((part) => (
+                    {recommended.map((product: CatalogProduct) => (
                       <button
-                        key={part.id}
+                        key={product.id}
                         type="button"
                         onClick={() => {
-                          patch(partApply(part, vehicle));
+                          setOpenProductId(product.id);
                           setTab("accessories");
                         }}
                         className="rounded-2xl border border-white/10 bg-white/5 p-3 text-left"
                       >
-                        <span className="block text-sm text-white">{part.label}</span>
-                        <span className="mt-1 block text-xs text-mute">{part.detail}</span>
-                        <span className={"mt-2 block font-label text-xs tracking-[0.12em] uppercase " + accent}>Add to build</span>
+                        <span className="block text-xs text-brass">{product.brand}</span>
+                        <span className="mt-1 block text-sm text-white">{product.name}</span>
+                        <span className={"mt-2 block font-label text-xs tracking-[0.12em] uppercase " + accent}>View part</span>
                       </button>
                     ))}
                   </div>
@@ -595,10 +565,46 @@ export function GarageApp() {
             vehicle={vehicle}
             mods={mods}
             weather={weather}
-            bolts={bolts}
             accent={accent}
-            patch={patch}
-            onReset={() => setModsById((current) => ({ ...current, [vehicle.id]: startingMods(vehicle.id) }))}
+            installed={installed}
+            installedByVehicle={accessories.installed}
+            settings={settings}
+            documents={documents}
+            onSettings={(next) =>
+              setAccessories((current) => ({
+                ...current,
+                settings: { ...current.settings, [vehicle.id]: next },
+              }))
+            }
+            openProductId={openProductId}
+            onProductOpened={() => setOpenProductId(null)}
+            onInstall={(part) =>
+              setAccessories((current) => ({
+                ...current,
+                installed: {
+                  ...current.installed,
+                  [vehicle.id]: withInstalledPart(installedFor(current, vehicle.id), part),
+                },
+              }))
+            }
+            onRemove={(id) =>
+              setAccessories((current) => ({
+                ...current,
+                installed: {
+                  ...current.installed,
+                  [vehicle.id]: installedFor(current, vehicle.id).filter((item) => item.id !== id),
+                },
+              }))
+            }
+            onBrand={(id, brand) =>
+              setAccessories((current) => ({
+                ...current,
+                installed: {
+                  ...current.installed,
+                  [vehicle.id]: withInstalledBrand(installedFor(current, vehicle.id), id, brand),
+                },
+              }))
+            }
           />
         ) : null}
 
@@ -737,178 +743,6 @@ function HealthGauge({ score, accent }: { score: number; accent: string }) {
   );
 }
 
-function AccessoriesPanel({
-  vehicle,
-  mods,
-  weather,
-  bolts,
-  accent,
-  patch,
-  onReset,
-}: {
-  vehicle: Vehicle;
-  mods: Mods;
-  weather: WeatherNow;
-  bolts: { rack: string; armor: string };
-  accent: string;
-  patch: (partial: Partial<Mods>) => void;
-  onReset: () => void;
-}) {
-  const truck = vehicle.id === "4runner" || vehicle.id === "tacoma";
-  return (
-    <section className="space-y-4" aria-label="Modifications">
-      <p className={"font-label text-sm tracking-[0.18em] uppercase " + accent}>Accessories</p>
-      <div className="relative h-40 overflow-hidden rounded-3xl border border-white/15 sm:h-52">
-        <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
-      </div>
-      <p className="text-xs text-mute">{lookLine(vehicle, mods)}</p>
-      {truck ? (
-        <div className="rounded-3xl border border-white/15 bg-black/35 p-4">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <p className="font-label text-xs tracking-[0.16em] text-brass uppercase">{bolts.armor}</p>
-            <Chip
-              pressed={mods.armor}
-              onClick={() =>
-                patch(
-                  mods.armor
-                    ? { armor: false, sliderAngle: 0 }
-                    : { armor: true, sliderStyle: mods.sliderStyle, sliderAngle: mods.sliderAngle },
-                )
-              }
-            >
-              {mods.armor ? "On" : "Off"}
-            </Chip>
-          </div>
-          {mods.armor ? (
-            <>
-              <ModRow label="Slider style">
-                {SLIDER_STYLES.map((style) => (
-                  <Chip
-                    key={style.id}
-                    pressed={mods.sliderStyle === style.id}
-                    onClick={() => patch({ armor: true, sliderStyle: style.id })}
-                  >
-                    {style.label}
-                  </Chip>
-                ))}
-              </ModRow>
-              <p className="mt-3 mb-2 font-label text-xs tracking-[0.16em] text-brass uppercase">Slider angle {mods.sliderAngle}°</p>
-              <input
-                type="range"
-                min={-15}
-                max={35}
-                value={mods.sliderAngle}
-                aria-label="Slider angle"
-                onChange={(event) => patch({ sliderAngle: Number(event.target.value) })}
-                className="h-11 w-full accent-brass"
-              />
-              <p className="text-xs text-mute">
-                {vehicle.id === "tacoma"
-                  ? "0° is the Rhino Liner tube slider, straight along the rocker."
-                  : `0° is the Toyota step. Trail tuck is ${vehicle.trailAngle}° on this truck.`}
-              </p>
-            </>
-          ) : (
-            <p className="text-sm text-mute">Turn rock sliders on to set the style and angle. The preview above updates with the truck.</p>
-          )}
-        </div>
-      ) : null}
-      <ModRow label="Paint">
-        {PAINTS.map((paint) => (
-          <Chip key={paint.id} pressed={mods.paint === paint.id} onClick={() => patch({ paint: paint.id })}>
-            <Swatch hex={paint.hex} />
-            {paint.label}
-          </Chip>
-        ))}
-      </ModRow>
-      <ModRow label="Glass">
-        <Chip pressed={mods.tint === 0} onClick={() => patch({ tint: 0 })}>
-          Clear
-        </Chip>
-        <Chip pressed={mods.tint === 0.45} onClick={() => patch({ tint: 0.45 })}>
-          Tint
-        </Chip>
-        <Chip pressed={mods.tint === 0.75} onClick={() => patch({ tint: 0.75 })}>
-          Limo
-        </Chip>
-      </ModRow>
-      <ModRow label="Stance">
-        {(["slammed", "stock", "lifted"] as Stance[]).map((stance) => (
-          <Chip key={stance} pressed={mods.stance === stance} onClick={() => patch({ stance })}>
-            {stance === "slammed" ? "Slammed" : stance === "lifted" ? "Lifted" : "Stock"}
-          </Chip>
-        ))}
-      </ModRow>
-      <ModRow label="Wheels">
-        {WHEELS.map((wheel) => (
-          <Chip key={wheel.id} pressed={mods.wheels === wheel.id} onClick={() => patch({ wheels: wheel.id })}>
-            <Swatch hex={wheel.hex} />
-            {wheel.label}
-          </Chip>
-        ))}
-      </ModRow>
-      {TIRES.some((tire) => tire.vehicles.includes(vehicle.id)) ? (
-        <ModRow label="Tires">
-          {TIRES.filter((tire) => tire.vehicles.includes(vehicle.id)).map((tire) => (
-            <Chip key={tire.id} pressed={mods.tires === tire.id} onClick={() => patch({ tires: tire.id })}>
-              {tire.label}
-            </Chip>
-          ))}
-        </ModRow>
-      ) : null}
-      {vehicle.id === "tacoma" ? (
-        <ModRow label="Grille">
-          {GRILLES.map((grille) => (
-            <Chip key={grille.id} pressed={mods.grille === grille.id} onClick={() => patch({ grille: grille.id })}>
-              {grille.label}
-            </Chip>
-          ))}
-        </ModRow>
-      ) : null}
-      <ModRow label="Bolt-ons">
-        {partsFor(vehicle.id).length === 0 ? (
-          <>
-            <Chip pressed={mods.lights} onClick={() => patch({ lights: !mods.lights })}>
-              Light bar
-            </Chip>
-            <Chip pressed={mods.rack} onClick={() => patch({ rack: !mods.rack })}>
-              {bolts.rack}
-            </Chip>
-            <Chip pressed={mods.armor} onClick={() => patch({ armor: !mods.armor })}>
-              {bolts.armor}
-            </Chip>
-          </>
-        ) : truck ? (
-          <Chip
-            pressed={mods.armor}
-            onClick={() => patch(mods.armor ? { armor: false, sliderAngle: 0 } : { armor: true, sliderStyle: "tube", sliderAngle: 0 })}
-          >
-            {bolts.armor}
-          </Chip>
-        ) : null}
-        <button type="button" onClick={onReset} className="min-h-11 shrink-0 rounded-full border border-white/30 px-3 text-sm text-mute">
-          Reset look
-        </button>
-      </ModRow>
-      {(["Toyota form", "Overland", "Street", "Inside"] as PartSource[]).map((source) => {
-        const parts = partsFor(vehicle.id).filter((part) => part.source === source);
-        if (!parts.length) return null;
-        return (
-          <ModRow key={source} label={source}>
-            {parts.map((part) => (
-              <Chip key={part.id} pressed={part.isOn(mods, vehicle)} onClick={() => patch(part.isOn(mods, vehicle) ? part.off : partApply(part, vehicle))}>
-                {part.label}
-              </Chip>
-            ))}
-          </ModRow>
-        );
-      })}
-      <p className="text-xs text-mute">
-        {vehicle.mpg} · {vehicle.fuel}. Changes show on the preview and on Home.
-      </p>
-    </section>
-  );
-}
 
 function ProfilePanel({
   vehicle,
@@ -1062,15 +896,6 @@ function readSaved(): Partial<Saved> {
   }
 }
 
-function ModRow({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div>
-      <p className="mb-2 font-label text-xs tracking-[0.18em] text-brass uppercase">{label}</p>
-      <div className="flex flex-wrap gap-2">{children}</div>
-    </div>
-  );
-}
-
 function Chip({
   pressed,
   onClick,
@@ -1092,14 +917,5 @@ function Chip({
     >
       {children}
     </button>
-  );
-}
-
-function Swatch({ hex }: { hex: string | null }) {
-  return (
-    <span
-      className="size-3 rounded-full border border-white/30"
-      style={hex ? { background: hex } : { background: "transparent" }}
-    />
   );
 }

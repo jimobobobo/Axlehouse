@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Mods, Vehicle } from "@/lib/fleet";
-import { fitFor, vehiclePhoto } from "@/lib/fleet";
+import { vehiclePhoto } from "@/lib/fleet";
 import { bakeLook, boundsOf, cutoutFrom, type BBox } from "@/lib/cutout";
 import type { WeatherKind, WeatherNow } from "@/lib/weather";
 
@@ -95,146 +95,6 @@ function precip(ctx: CanvasRenderingContext2D, w: number, h: number, kind: Weath
   }
 }
 
-function drawBolts(
-  ctx: CanvasRenderingContext2D,
-  vehicle: Vehicle,
-  mods: Mods,
-  dx: number,
-  dy: number,
-  dw: number,
-  dh: number,
-) {
-  const fit = fitFor(vehicle.id);
-  const along = (line: { x0: number; y0: number; x1: number; y1: number }, extraDeg: number, draw: (len: number) => void) => {
-    const x0 = dx + dw * line.x0;
-    const y0 = dy + dh * line.y0;
-    const x1 = dx + dw * line.x1;
-    const y1 = dy + dh * line.y1;
-    ctx.save();
-    ctx.translate((x0 + x1) / 2, (y0 + y1) / 2);
-    ctx.rotate(Math.atan2(y1 - y0, x1 - x0) + (extraDeg * Math.PI) / 180);
-    draw(Math.hypot(x1 - x0, y1 - y0));
-    ctx.restore();
-  };
-
-  ctx.fillStyle = mods.lights ? "rgba(255, 214, 150, 0.7)" : "rgba(255, 226, 186, 0.22)";
-  ctx.beginPath();
-  ctx.ellipse(dx + dw * fit.lamp.x, dy + dh * fit.lamp.y, dw * 0.045, dh * 0.03, 0, 0, Math.PI * 2);
-  ctx.fill();
-
-  if (mods.lights) {
-    const bx = dx + dw * fit.bar.x;
-    const by = dy + dh * fit.bar.y;
-    ctx.fillStyle = "#141414";
-    ctx.fillRect(bx, by, dw * 0.28, Math.max(4, dh * 0.02));
-    const glow = ctx.createLinearGradient(bx, by, bx + dw * 0.28, by);
-    glow.addColorStop(0, "rgba(255,220,160,0)");
-    glow.addColorStop(0.5, "rgba(255,236,200,0.95)");
-    glow.addColorStop(1, "rgba(255,220,160,0)");
-    ctx.fillStyle = glow;
-    ctx.fillRect(bx, by - dh * 0.012, dw * 0.28, Math.max(3, dh * 0.012));
-  }
-
-  if (mods.rack) {
-    along(fit.roof, 0, (len) => {
-      ctx.strokeStyle = "#1a1e1c";
-      ctx.fillStyle = "#1a1e1c";
-      ctx.lineCap = "round";
-      ctx.lineWidth = Math.max(3, dh * 0.012);
-      if (vehicle.id === "elantra") {
-        ctx.beginPath();
-        ctx.moveTo(-len / 2, 0);
-        ctx.lineTo(len / 2, -dh * 0.06);
-        ctx.lineTo(len / 2, 0);
-        ctx.fill();
-        return;
-      }
-      const rise = mods.rackKind === "basket" ? -dh * 0.055 : -dh * 0.02;
-      ctx.strokeRect(-len / 2, rise, len, -rise);
-      for (let i = -1; i <= 1; i++) {
-        ctx.beginPath();
-        ctx.moveTo((i * len) / 4, rise);
-        ctx.lineTo((i * len) / 4, 0);
-        ctx.stroke();
-      }
-    });
-  }
-
-  if (mods.awning && vehicle.id !== "elantra") {
-    along(fit.roof, 0, (len) => {
-      ctx.fillStyle = "rgba(186, 154, 104, 0.9)";
-      ctx.beginPath();
-      ctx.moveTo(-len * 0.35, -dh * 0.02);
-      ctx.lineTo(-len * 0.15, -dh * 0.14);
-      ctx.lineTo(len * 0.45, -dh * 0.12);
-      ctx.lineTo(len * 0.35, -dh * 0.02);
-      ctx.fill();
-    });
-  }
-
-  if (mods.bed && vehicle.id === "tacoma") {
-    ctx.strokeStyle = "#c5c8c2";
-    ctx.lineWidth = Math.max(3, dh * 0.012);
-    const x = dx + dw * 0.9;
-    const y = dy + dh * 0.4;
-    ctx.strokeRect(x, y, dw * 0.1, dh * 0.16);
-  }
-
-  if (!mods.armor) return;
-
-  // The Tacoma build photo already shows the Rhino Liner tube sliders.
-  if (vehicle.id === "tacoma") return;
-
-  // The 4Runner uses the build-card photo, or imageArmor when sliders are on.
-  // Never paint slider lines or bars over either shot.
-  if (vehicle.id === "4runner") return;
-
-  if (vehicle.id === "mower" || vehicle.id === "moped") {
-    along(fit.rocker, 0, (len) => {
-      ctx.strokeStyle = "#1c201c";
-      ctx.lineWidth = Math.max(4, dh * 0.02);
-      ctx.strokeRect(-len / 2, 0, len, dh * 0.08);
-    });
-    return;
-  }
-
-  along(fit.rocker, mods.sliderAngle, (len) => {
-    const drop = dh * 0.045;
-    ctx.strokeStyle = "#141816";
-    ctx.fillStyle = "#141816";
-    ctx.lineCap = "round";
-    ctx.lineWidth = Math.max(2, dh * 0.01);
-    for (const x of [-len * 0.32, len * 0.28]) {
-      ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, drop);
-      ctx.stroke();
-    }
-    if (mods.sliderStyle === "step" || mods.sliderStyle === "plate" || vehicle.id === "elantra") {
-      const h = mods.sliderStyle === "step" ? dh * 0.04 : dh * 0.028;
-      ctx.fillRect(-len / 2, drop - h / 2, len, h);
-      ctx.fillStyle = "#8d9288";
-      for (let i = -3; i <= 3; i++) {
-        ctx.beginPath();
-        ctx.arc((i * len) / 8, drop, Math.max(1.5, dh * 0.006), 0, Math.PI * 2);
-        ctx.fill();
-      }
-      return;
-    }
-    ctx.lineWidth = Math.max(4, dh * 0.018);
-    ctx.beginPath();
-    ctx.moveTo(-len / 2, drop);
-    ctx.lineTo(len / 2, drop);
-    ctx.stroke();
-    if (mods.sliderStyle === "kickout") {
-      ctx.beginPath();
-      ctx.moveTo(len * 0.22, drop);
-      ctx.lineTo(len * 0.55, drop + dh * 0.05);
-      ctx.stroke();
-    }
-  });
-}
-
 export function GarageStage({
   vehicle,
   mods,
@@ -313,10 +173,8 @@ export function GarageStage({
         const dw = box.w * scale;
         const dh = box.h * scale;
         const dx = (w - dw) / 2;
-        const lift =
-          vehicle.id === "tacoma" ? 0 : mods.stance === "lifted" ? -h * 0.03 : mods.stance === "slammed" ? h * 0.018 : 0;
         const ground = h * (wide ? 0.9 : 0.9);
-        const dy = ground - dh + lift;
+        const dy = ground - dh;
 
         ctx.save();
         ctx.fillStyle = "rgba(8, 6, 5, 0.28)";
@@ -334,7 +192,6 @@ export function GarageStage({
         ctx.drawImage(styled, box.x, box.y, box.w, box.h, dx, dy, dw, dh);
         ctx.filter = "none";
         ctx.restore();
-        drawBolts(ctx, vehicle, mods, dx, dy, dw, dh);
       }
 
       if (liveWeather) precip(ctx, w, h, weather.kind, drops, dt * 60, true);
