@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   Bell,
   Cloud,
@@ -54,7 +54,10 @@ import {
   todayIso,
   type MaintenanceLog,
 } from "@/lib/logs";
+import { spinTestEnabled } from "@/lib/spin-sets";
 import { ICE_LOT, fetchWeather, placeLabel, searchPlaces, type PlaceHit, type WeatherNow } from "@/lib/weather";
+
+const View360 = lazy(() => import("@/components/view-360").then((mod) => ({ default: mod.View360 })));
 
 const STORE_KEY = "axlehouse-lot";
 
@@ -187,6 +190,8 @@ export function GarageApp() {
   const [inside, setInside] = useState<Face>("cabin");
   const [ready, setReady] = useState(false);
   const [asOf, setAsOf] = useState(() => new Date());
+  const [view360Open, setView360Open] = useState(false);
+  const [spinTest, setSpinTest] = useState(false);
   const face = shell === "out" ? outside : inside;
 
   const vehicle = fleet.find((v) => v.id === vehicleId) ?? fleet[0]!;
@@ -260,6 +265,7 @@ export function GarageApp() {
     if (saved?.usage) setUsageById(saved.usage);
     if (saved?.logs) setLogs(parseLogs(saved.logs));
     setReady(true);
+    setSpinTest(spinTestEnabled(window.location.search));
 
     const apply = (lat: number, lon: number, name: string) => {
       fetchWeather(lat, lon, name)
@@ -433,7 +439,22 @@ export function GarageApp() {
             <section>
               <div className="relative h-56 overflow-hidden rounded-3xl border border-white/15 sm:h-80 lg:h-[28rem]">
                 {face === "side" ? (
-                  <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
+                  <>
+                    <GarageStage vehicle={vehicle} mods={mods} weather={weather} />
+                    <button
+                      type="button"
+                      aria-label={`Open 360 view of the ${vehicle.short}`}
+                      onClick={() => setView360Open(true)}
+                      className="absolute inset-0 z-10"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setView360Open(true)}
+                      className="absolute right-3 bottom-3 z-20 min-h-11 rounded-full border border-white/30 bg-black/60 px-4 font-label text-sm tracking-[0.14em] text-white uppercase"
+                    >
+                      360
+                    </button>
+                  </>
                 ) : (
                   <>
                     <GarageStage vehicle={vehicle} mods={mods} weather={weather} showVehicle={false} />
@@ -650,6 +671,12 @@ export function GarageApp() {
           );
         })}
       </nav>
+
+      {view360Open ? (
+        <Suspense fallback={<div className="fixed inset-0 z-40 grid place-items-center bg-ink text-sm text-mute">Opening 360…</div>}>
+          <View360 vehicle={vehicle} mods={mods} testMode={spinTest} onClose={() => setView360Open(false)} />
+        </Suspense>
+      ) : null}
 
       {menuOpen ? (
         <div className="fixed inset-0 z-30 bg-black/55" onClick={() => setMenuOpen(false)}>
