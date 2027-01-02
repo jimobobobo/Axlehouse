@@ -107,6 +107,7 @@ export function panoFor(vehicleId: string, test: boolean): PanoSet | null {
 export function cabinFallbackSrc(vehicleId: string): string | null {
   if (vehicleId === "tacoma") return "/fleet/tacoma-cabin.jpg";
   if (vehicleId === "4runner") return "/fleet/4runner-cabin.jpg";
+  if (vehicleId === "elantra") return "/fleet/elantra-cabin.jpg";
   return null;
 }
 

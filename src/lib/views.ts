@@ -12,6 +12,7 @@ const PHOTO_FACES: { face: Face; label: string }[] = [
   { face: "engine", label: "Engine" },
   { face: "bottom", label: "Underbody" },
   { face: "chassis", label: "Chassis" },
+  { face: "trunk", label: "Trunk" },
 ];
 
 export function hasSpinFrames(vehicleId: string, testMode: boolean): boolean {
@@ -52,6 +53,7 @@ export function viewLabel(face: Face): string {
   if (face === "cabin") return "Cabin";
   if (face === "engine") return "Engine";
   if (face === "chassis") return "Chassis";
+  if (face === "trunk") return "Trunk";
   if (face === "top") return "Top";
   return face;
 }

@@ -15,6 +15,11 @@ const VIEW_PHOTOS: Record<string, Partial<Record<Face, string>>> = {
     chassis: "/fleet/tacoma-bottom.jpg",
     bottom: "/fleet/tacoma-bottom.jpg",
   },
+  elantra: {
+    cabin: "/fleet/elantra-cabin.jpg",
+    engine: "/fleet/elantra-engine.jpg",
+    trunk: "/fleet/elantra-trunk.jpg",
+  },
 };
 
 export function viewPhoto(vehicleId: string, face: Face): string | null {
